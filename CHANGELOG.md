@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The suite map follows the newest releases of the Gerber viewer and the stencil program**; no words of the map change.
+
 - **The suite map follows the releases of the drilling, routing, CAM, server and client programs**; no words of the map change.
 - **The Release column of the suite map follows the newest releases** of 30 repositories; no words of the map change.
 
