@@ -292,6 +292,12 @@ class PrivacyRuleTests(unittest.TestCase):
     def test_the_eight_language_files_are_listed(self) -> None:
         self.assertEqual(set(cv.LANGUAGES.values()), {"en", "es", "de", "fr", "it", "ja", "zh", "pt"})
 
+    def test_the_address_of_the_real_machine_is_refused_and_its_neighbours_are_not(self) -> None:
+        real = b"192.168.0." + b"180"
+        self.assertIsNotNone(cv.PRIVATE_ADDRESS.search(b"server_address = " + real + b":18200"))
+        for other in (b"192.0.2.10", b"10.20.30.40", real + b"0", b"1" + real, b"192.168.0.18"):
+            self.assertIsNone(cv.PRIVATE_ADDRESS.search(other), other)
+
 
 if __name__ == "__main__":
     unittest.main()

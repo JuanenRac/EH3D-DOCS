@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The shared validation refuses the address of a real machine of the workshop:** the canonical `tools/ci_validate.py` fails when a tracked file holds it and asks for an address of the documentation range (192.0.2.0/24); the copies of the suite take it with `sync_shared_tools.py --write`, and `docs/vendored.lock` describes the new copy. 1 new test.
+
 ## [0.1.7] - Shared documentation and checks brought up to date
 
 - **The suite map follows the newest releases of the Gerber viewer and the stencil program**; no words of the map change.
