@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-DOCS - tools/test_changelog_pr_check.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 """Tests of tools/changelog_pr_check.py on small throwaway git repositories."""
 import subprocess
 import sys

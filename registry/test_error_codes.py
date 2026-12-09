@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-DOCS - registry/test_error_codes.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 """Coherence of the registry of container codes (EH3D-PKG.md).
 
 The registry must list the codes 001..N without gaps or repeats, every row must be complete, and,

@@ -1,3 +1,8 @@
+# =============================================================================
+# EH3D-DOCS - tools/test_lessons_lint.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 """Light tests of lessons_lint.py: toy repositories in temporary folders. Every rule has a positive case, a clean case and its documented false positive."""
 import contextlib
 import io
