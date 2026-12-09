@@ -35,6 +35,11 @@ class HeaderTests(unittest.TestCase):
         self.assertNotIn("(Electro Hobby 3D)\n", out)
         self.assertTrue(out.endswith("fn a() {}\n"))
 
+    def test_an_inner_attribute_of_rust_is_not_taken_for_a_shebang(self) -> None:
+        out = h.with_header("#![forbid(unsafe_code)]\nfn a() {}\n", "EH3D-X", "src/lib.rs", "//")
+        self.assertTrue(out.startswith("// " + h.RULE))
+        self.assertIn("#![forbid(unsafe_code)]\nfn a() {}", out)
+
     def test_the_line_endings_of_the_file_are_kept(self) -> None:
         out = h.with_header("fn a() {}\r\n", "EH3D-X", "src/a.rs", "//")
         self.assertNotIn("\n", out.replace("\r\n", ""))

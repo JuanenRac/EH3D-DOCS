@@ -77,8 +77,8 @@ def with_header(text: str, repo: str, name: str, mark: str) -> str:
     newline = "\r\n" if "\r\n" in text else "\n"
     lines = text.split("\n")
     keep = 0
-    # a `#!` line and a Python encoding line stay first
-    if lines and lines[0].startswith("#!"):
+    # a `#!` line (of a script; `#![...]` of Rust is code) and a Python encoding line stay first
+    if mark == "#" and lines and lines[0].startswith("#!"):
         keep = 1
     if mark == "#" and len(lines) > keep and "coding" in lines[keep] and lines[keep].startswith("#"):
         keep += 1
