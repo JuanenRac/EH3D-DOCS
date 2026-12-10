@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The listing of the files of the header check has a time limit:** `tools/headers.py` gives `git ls-files` 60 seconds instead of waiting without end.
+- **The header of authorship goes above the inner attributes of Rust (fix):** a file that started with `#![...]` had it taken for a `#!` line of a script, so the header was written below it; only a script keeps its `#!` line first. One new test.
 - **Every code file carries the header of authorship with the mail of the author:** the new `tools/headers.py` lists the code files of a repository without it and writes it (`--write`) in the format of the family: the name of the repository and the path of the file, the author with his mail and the licence, between two rules (an old banner gets the mail and the licence instead of a second one; generated and vendored files are left alone). The shared `tools/ci_validate.py` fails on a file without it in a repository that has the tool, and this repository has it. 5 new tests.
 - **The shared validation refuses the address of a real machine of the workshop:** the canonical `tools/ci_validate.py` fails when a tracked file holds it and asks for an address of the documentation range (192.0.2.0/24); the copies of the suite take it with `sync_shared_tools.py --write`, and `docs/vendored.lock` describes the new copy. 1 new test.
 
