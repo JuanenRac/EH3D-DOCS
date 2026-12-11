@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.8] - Working without GitHub: local releases, their check and the capability matrix
+
 - **`headers.py` ends a wrong option with exit code 64 (fix),** as the conventions say for the tools of the suite.
 
 - **A page for working without GitHub:** the new `docs/LOCAL_WORK.md` says where a release lives (the `dist` folder of each repository), how one is made and checked on the computer, how a PC is updated from a folder of releases, how the server and the phones are updated by uploading the files and how the builds are run without the CI; the update guide, the release guide, the capability matrix and the eight READMEs point to it.
