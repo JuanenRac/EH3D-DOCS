@@ -137,6 +137,19 @@
           "name": "UPDATING.md"
         },
         {
+          "name": "LOCAL_WORK.md",
+          "desc": {
+            "en": "making, keeping and installing releases without GitHub",
+            "es": "hacer, guardar e instalar releases sin GitHub",
+            "de": "Releases ohne GitHub erstellen, ablegen und installieren",
+            "fr": "faire, garder et installer des releases sans GitHub",
+            "it": "fare, conservare e installare release senza GitHub",
+            "ja": "GitHub なしでリリースを作成・保管・導入する",
+            "zh": "不依赖 GitHub 制作、保存和安装发布版本",
+            "pt": "fazer, guardar e instalar versões sem o GitHub"
+          }
+        },
+        {
           "name": "RELEASING.md",
           "desc": {
             "en": "raise a version and publish a release with the scripts",

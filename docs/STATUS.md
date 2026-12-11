@@ -6,7 +6,7 @@ EH3D-DOCS works on a computer: the repository check, the check of the links, the
 
 ## Capabilities
 
-The official state of each capability is in `REQUIREMENTS.md`. The register has 33 requirements: 29 implemented, 0 prototype, 4 planned and 0 validated. By progress: 29 done, 0 partial, 1 pending and 3 blocked. This page never states a state that `REQUIREMENTS.md` does not.
+The official state of each capability is in `REQUIREMENTS.md`. The register has 34 requirements: 31 implemented, 0 prototype, 3 planned and 0 validated. By progress: 31 done, 0 partial, 0 pending and 3 blocked. This page never states a state that `REQUIREMENTS.md` does not.
 
 ## Open questions
 
@@ -20,6 +20,6 @@ The official state of each capability is in `REQUIREMENTS.md`. The register has 
 
 ## Known technical debt and omitted tests
 
-* The map and the matrix are written by hand and are checked only in part (the versions and the releases).
+* The map and the matrix are written by hand and are checked only in part (the versions and the releases of the map; the names and the claims of evidence of the matrix).
 * The release tools, the workspace script and the new-repository script have only run on toy repositories.
 * Some tools differ between the repositories that carry them until `sync_shared_tools.py` is run in each one.

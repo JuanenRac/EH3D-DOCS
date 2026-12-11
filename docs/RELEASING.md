@@ -1,5 +1,7 @@
 # Raising a version and publishing a release
 
+While GitHub is not used, a release is made and checked on the computer and kept in the `dist` folder of the repository: [LOCAL_WORK.md](LOCAL_WORK.md) says the steps that replace the ones of this page that ask GitHub.
+
 Three scripts of this repository do the mechanical part. They are Python with no dependencies and run on Windows and Linux. They find the repositories next to this one; `--workspace FOLDER` says where they are when they are elsewhere, and a path can be given instead of a name.
 
 ## The version number: the odometer

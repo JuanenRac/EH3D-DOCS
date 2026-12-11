@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because these are documents and tools that run on a computer and nowhere else, the tools have been tried on toy repositories and on the repositories of the suite, and no repository has published a release with the release tools.
 
-The register has 33 requirements: 29 implemented, 0 prototype, 4 planned and 0 validated. By progress: 29 done, 0 partial, 1 pending and 3 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 34 requirements: 31 implemented, 0 prototype, 3 planned and 0 validated. By progress: 31 done, 0 partial, 0 pending and 3 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -74,11 +74,22 @@ The check is `tools/test_requirements.py`: it reads this table, finds each test 
 | DOCS-028 | The error codes are numbered without gaps or repeats and every row is complete. | implemented | done | host-test | `registry/test_error_codes::test_codes_are_numbered_without_gaps_or_repeats` | - |
 | DOCS-029 | The identifier codes are numbered without gaps or repeats. | implemented | done | host-test | `registry/test_id_codes::test_codes_are_numbered_without_gaps_or_repeats` | - |
 
+## The capability matrix
+
+| ID | Requirement | State | Progress | Evidence | Test | Limits |
+|---|---|---|---|---|---|---|
+| DOCS-030 | The capability matrix is checked against the manifests of the repositories. | implemented | done | host-test | `test_matrix_check::test_the_capability_matrix_follows_the_manifests` | Checks the names, the answers and the claims of a machine or of tests against the manifests; whether a capability does what its row says is still read by a person. Skipped when the other repositories are not next to this one. |
+
 ## Not written yet
 
 | ID | Requirement | State | Progress | Evidence | Test | Limits |
 |---|---|---|---|---|---|---|
-| DOCS-030 | The capability matrix is checked against the manifests of the repositories. | planned | pending | none | `planned:matrix_check::the_capability_matrix_follows_the_manifests` | Written by hand today; only the versions and the releases of the map are checked. |
 | DOCS-031 | A repository publishes a release with the release tools. | planned | blocked | none | `planned:real_release::a_repository_publishes_a_release_with_the_tools` | Needs a repository that is ready to release. |
 | DOCS-032 | The workspace script sets up a real workspace and the new-repository script makes a real repository. | planned | blocked | none | `planned:real_workspace::a_real_workspace_is_set_up_and_a_real_repository_is_made` | Needs a clean computer and a new project of the suite. |
 | DOCS-033 | The daily contract check reports no warning. | planned | blocked | none | `planned:contract_clean::the_suite_contract_has_no_warning` | Waits for the repositories it names to be brought up to date. |
+
+## Releases without GitHub
+
+| ID | Requirement | State | Progress | Evidence | Test | Limits |
+|---|---|---|---|---|---|---|
+| DOCS-034 | The releases of a folder of releases are checked without GitHub. | implemented | done | simulator | `test_verify_release::test_the_newest_release_of_a_folder_of_releases_is_checked_without_github` | Tried with releases made and signed by the test. |

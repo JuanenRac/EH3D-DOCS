@@ -116,8 +116,15 @@ def run_in_ci(root: Path) -> list[str]:
     return [f"{name} has no header of authorship with the mail of the author: run tools/headers.py --write" for name in missing(root)]
 
 
+class UsageParser(argparse.ArgumentParser):
+    """A wrong use ends with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
+
+    def error(self, message: str):
+        self.exit(64, f"{self.prog}: error: {message}\n")
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="The header of authorship of the code files.")
+    parser = UsageParser(description="The header of authorship of the code files.")
     parser.add_argument("--write", action="store_true", help="write the header in the files that miss it")
     parser.add_argument("--root", default=str(ROOT), help="the repository (default: the one of this tool)")
     args = parser.parse_args(argv)

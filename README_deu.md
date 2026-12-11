@@ -30,7 +30,7 @@
 |---|---|
 | Version | `0.1.7` |
 | Reifegrad | Funktionsfähig |
-| Tests | 643 |
+| Tests | 661 |
 | Technologie-Stack | Markdown, mit Python-3.10+-Werkzeugen |
 | Auf echter Hardware | Nicht zutreffend: Dokumentation |
 
@@ -45,7 +45,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Links zwischen den Dokumenten und die Tests der Werkzeuge laufen in der CI und bestehen. |
-| Tests | 🟠 | 643 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
+| Tests | 🟠 | 661 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
 | Vertrag der Suite | 🟡 | Der Vertrag zwischen den Repositories liest jedes Manifest mit dem Parser des Updaters und meldet Abweichungen (Ports, README-Sprachen, gemeinsame Werkzeuge, Issue-Formulare); er läuft täglich in der CI: Eine Karte, die hinter einem veröffentlichten Release zurückliegt, lässt den Lauf fehlschlagen, alles andere sind Warnungen, und die Repositories, die er nennt, werden eines nach dem anderen nachgezogen. |
 | Werkzeuge für Version und Veröffentlichung | 🟠 | Die Skripte, die eine Version erhöhen, die Notizen schreiben und eine Veröffentlichung prüfen, und der wiederverwendbare Validierungs-Workflow sind an Spielzeug-Repositories getestet; noch kein Repository hat damit eine Version veröffentlicht. |
 | Arbeitsbereich und neue Repositories | 🟠 | Die Skripte, die auflisten und klonen, was ein Repository braucht, und die ein neues Repository anlegen, sind an Spielzeug-Repositories in einem temporären Ordner getestet; keines hat bisher einen echten Arbeitsbereich eingerichtet oder ein echtes Repository angelegt. |
@@ -62,7 +62,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 * **Die Prüfungen und die Werkzeuge:** die Repository-Prüfung, die Prüfung der Links zwischen den Dokumenten, die Zeichner der beiden README-Bilder und die Statusampeln, von hier in jedes Repository kopiert (`tools/sync_shared_tools.py` sagt, wer zurückliegt), und die Prüfung der Konvention für Exit-Codes; `banner_check.py` prüft, dass der Text jedes Banners sagt, was das Manifest sagt, und `docs/vendored.lock` hält Herkunft und Version jedes gemeinsamen Werkzeugs fest.
 * **Der Vertrag der Suite:** `tools/suite_contract.py` prüft die Beziehungen, die kein Repository allein prüfen kann: Jedes Manifest ist mit dem Parser des Updaters lesbar und trägt den Namen seines Ordners, eine Abhängigkeit von einem Nachbarn über einen Pfad nennt die benötigte Version, die Versionen der Karte sind die neuesten Releases, Bildschirme und Server sind sich über den Port einig, der gemeinsame Validator ist überall derselbe, `docs/suite.json` stimmt mit den Stellen überein, die seine Werte wiederholen, und jedes Repository hat die Issue-Formulare. Die meisten Befunde sind Warnungen; eine Karte hinter einem veröffentlichten Release oder ein unlesbares Manifest ist ein Fehler.
 * **Versionen, Veröffentlichungen und neue Arbeit:** `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py` und `vendored_tools_report.py` ([docs/RELEASING.md](docs/RELEASING.md)), ein wiederverwendbarer Validierungs-Workflow ([docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md)), `bootstrap_workspace.py`, um zu holen, was ein Repository braucht, und `new_repo.py`, um ein neues Repository anzulegen. `bump_version.py` erhöht außerdem die internen Abhängigkeiten, die eine Mindestversion verlangen, die `Cargo.lock`-Einträge der Pakete eines Workspace und das Manifest des Aktualisierers der ganzen Familie.
-* **Wie aktualisiert wird:** Die CM5 der Werkstatt wird **per Releases** aktualisiert (`deploy/eh3d-update.py` von EH3D-SERVER lädt das Release von GitHub nach `/opt`); EH3D-UPDATER ist für **Entwicklungs-PCs, per Git** ([docs/UPDATING.md](docs/UPDATING.md)).
+* **Wie aktualisiert wird:** Ein Entwicklungs-PC nimmt mit EH3D-UPDATER die **signierten Releases aus einem Ordner**, ohne GitHub; die CM5 der Werkstatt wird **per Releases** aktualisiert, die auf der Seite von Studio hochgeladen oder von GitHub geladen werden ([docs/UPDATING.md](docs/UPDATING.md)). Wie Releases entstehen, in `dist` liegen und ohne GitHub geprüft werden, steht in [docs/LOCAL_WORK.md](docs/LOCAL_WORK.md).
 * **Die gemeinsamen Leitfäden:** Was mehrere Repositorys teilen, steht hier einmal und die Repositorys verlinken darauf: der Panel-Rahmen der Programme, der Einstellungsvertrag und die Clients, die ihm folgen, die Fehlercodes und ihre Tabellen, der Umstieg auf einen einzigen Gerber- und Excellon-Leser, die gemeinsamen Datenbanken, die Release-Kette und die Lehren der CI, die Entwurfsregeln, die fünf Dokumente jedes Repositorys, das Namensglossar, die Projektdatei `.eh3d` und das gemeinsame Erscheinungsbild der PHOENIX-Programme.
 
 ## 🧩 Rolle in EH3D
@@ -133,7 +133,7 @@ Zum Lesen der Dokumente beginne mit [der Karte der Suite](docs/SUITE_MAP.md).
 
 ## 🧪 Tests
 
-Die Werkzeuge haben 643 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
+Die Werkzeuge haben 661 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -160,6 +160,7 @@ EH3D-DOCS/
 │   ├── CAPABILITY_MATRIX.md                     was getestet wurde und was auf einer Maschine lief
 │   ├── CONVENTIONS.md                           das Manifest, die Prüfung, die README-Dateien
 │   ├── UPDATING.md                              wie CM5 und PC aktualisiert werden
+│   ├── LOCAL_WORK.md                            Releases ohne GitHub erstellen, ablegen und installieren
 │   ├── RELEASING.md                             eine Version erhöhen und mit den Skripten veröffentlichen
 │   ├── REUSABLE_VALIDATION.md                   der Validierungs-Workflow, den die Repositories aufrufen können
 │   ├── VENDORED_TOOLS_REPORT.md                 die in die Repositories kopierten Werkzeuge, die niemand benutzt

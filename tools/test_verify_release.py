@@ -177,6 +177,26 @@ class RecordTests(unittest.TestCase):
         self.assertIn("named for the version 0.1.2, not for 0.1.5", self._problems(repo="EH3D-AUTOLEVEL", version="0.1.5"))
         self.assertIn("named for EH3D-AUTOLEVEL, not for EH3D-ISOCAM", self._problems(repo="EH3D-ISOCAM", version="0.1.2"))
 
+    def test_the_newest_release_of_a_folder_of_releases_is_checked_without_github(self) -> None:
+        releases = self.root / "releases"
+        self.work = releases / "EH3D-AUTOLEVEL" / "dist" / "release-0.1.10"
+        self.work.mkdir(parents=True)
+        (releases / "EH3D-AUTOLEVEL" / "dist" / "release-0.1.9").mkdir()
+        (releases / "EH3D-EMPTY").mkdir()
+        self._record(self._package("0.1.10"), version="0.1.10")
+        self.assertEqual(vr.local_release(releases, "EH3D-AUTOLEVEL"), ("0.1.10", self.work))
+        self.assertEqual(vr.local_repositories(releases), ["EH3D-AUTOLEVEL"])
+        signers = ["--signers", str(self.signers), "--dist", str(releases)]
+        self.assertEqual(vr.main(["--all", *signers]), 0)
+        self.assertEqual(vr.main(["--repo", "EH3D-AUTOLEVEL", *signers]), 0)
+        self.assertEqual(vr.main(["--repo", "EH3D-AUTOLEVEL", "--version", "0.1.9", *signers]), 1)
+        self.assertEqual(vr.main(["--repo", "EH3D-EMPTY", *signers]), 1)
+        next(self.work.glob("*.tar.gz")).write_bytes(b"changed")
+        self.assertEqual(vr.main(["--all", *signers]), 1)
+
+    def test_a_folder_of_releases_that_is_not_there_is_a_wrong_use(self) -> None:
+        self.assertEqual(vr.main(["--all", "--signers", str(self.signers), "--dist", str(self.root / "nothing")]), 64)
+
     def test_an_application_package_is_signed_by_the_record(self) -> None:
         path = package(self.work, "EH3D-ANDROID-CONTROL-release.apk")
         self.assertIn("no .sig", self._problems())

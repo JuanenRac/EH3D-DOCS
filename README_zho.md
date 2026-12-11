@@ -30,7 +30,7 @@
 |---|---|
 | 版本 | `0.1.7` |
 | 成熟度 | 可用 |
-| 测试 | 643 |
+| 测试 | 661 |
 | 技术栈 | Markdown，附带 Python 3.10+ 工具 |
 | 真实硬件 | 不适用：文档 |
 
@@ -45,7 +45,7 @@
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 仓库检查 | 🟡 | 仓库检查、文档之间的链接检查以及工具的测试都在 CI 中运行并通过。 |
-| 测试 | 🟠 | 工具的 643 个测试在计算机上通过，其中一些在小型玩具仓库上运行；文档及其中的说法靠手工和脚本阅读与核对。 |
+| 测试 | 🟠 | 工具的 661 个测试在计算机上通过，其中一些在小型玩具仓库上运行；文档及其中的说法靠手工和脚本阅读与核对。 |
 | 套件契约 | 🟡 | 仓库之间的契约用 Updater 的解析器读取每个清单，并对偏差发出警告（端口、README 语言、共享工具、问题表单）；它每天在 CI 中运行：地图落后于已发布的版本会使运行失败，其余只是警告，被点名的仓库会逐个更新。 |
 | 版本与发布工具 | 🟠 | 提升版本、撰写说明和检查发布的脚本，以及可复用的验证工作流，都在玩具仓库上测试过；还没有任何仓库用它们发布过版本。 |
 | 工作区与新仓库 | 🟠 | 列出并克隆仓库所需内容的脚本和创建新仓库的脚本，都在临时文件夹中的玩具仓库上测试过；两者都还没有建立过真实的工作区或创建过真实的仓库。 |
@@ -62,7 +62,7 @@
 * **检查与工具：** 仓库检查、文档之间的链接检查、两张 README 图片的绘制工具和状态灯，由本仓库复制到每个仓库（`tools/sync_shared_tools.py` 会指出谁落后了），以及退出码约定的检查器。`banner_check.py` 检查每个横幅的文字是否与清单一致，`docs/vendored.lock` 记录每个共享工具的来源和版本。
 * **套件契约：** `tools/suite_contract.py` 检查任何单个仓库都无法自行检查的关系：每个清单都能被 Updater 的解析器读取并带有其文件夹的名称，按路径依赖同级仓库时要写明所需版本，地图中的版本是最新发布的版本，屏幕和服务器在端口上一致，共享验证器处处相同，`docs/suite.json` 与重复其取值的位置一致，并且每个仓库都有问题表单。多数发现只是警告；地图落后于已发布的版本或清单无法读取则是错误。
 * **版本、发布与新工作：** `bump_version.py`、`release_notes.py`、`prerelease_check.py`、`readme_staleness.py` 和 `vendored_tools_report.py`（[docs/RELEASING.md](docs/RELEASING.md)），可复用的验证工作流（[docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md)），用于获取仓库所需内容的 `bootstrap_workspace.py`，以及用于创建新仓库的 `new_repo.py`。`bump_version.py` 还会更新要求最低版本的内部依赖、工作区各软件包在 `Cargo.lock` 中的条目，以及整个家族更新器的清单。
-* **如何更新：** 车间的 CM5 **通过发布版本**更新（EH3D-SERVER 的 `deploy/eh3d-update.py` 把 GitHub 的发布版本下载到 `/opt`）；EH3D-UPDATER 供**开发电脑使用，通过 git**（[docs/UPDATING.md](docs/UPDATING.md)）。
+* **如何更新：** 开发电脑用 EH3D-UPDATER 从**某个文件夹中的已签名发布版本**更新，无需 GitHub；车间的 CM5 **通过发布版本**更新，发布文件可在 Studio 页面上传或从 GitHub 下载（[docs/UPDATING.md](docs/UPDATING.md)）。如何在没有 GitHub 的情况下制作发布版本、保存在 `dist` 并验证，见 [docs/LOCAL_WORK.md](docs/LOCAL_WORK.md)。
 * **通用指南：** 多个仓库共用的内容在这里只写一次，各仓库链接到这里：程序的面板框架、设置契约及遵循它的客户端、错误代码及其对照表、迁移到统一的 Gerber 和 Excellon 读取器、共用数据库、发布链与 CI 的经验教训、设计规则、每个仓库的五份文档、名称术语表、`.eh3d` 项目文件以及 PHOENIX 程序共有的外观。
 
 ## 🧩 在 EH3D 中的角色
@@ -133,7 +133,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 测试
 
-工具有 643 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查（`tools/ci_validate.py`）、文档之间的链接检查（`tools/check_links.py`）、两张图片的检查和这些测试；每日工作流运行套件契约。文档本身除此之外没有测试：它们的说法靠能力矩阵和人工阅读来保持诚实。CI 还会测量这些测试执行了工具代码的多少，低于 85% 即失败。
+工具有 661 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查（`tools/ci_validate.py`）、文档之间的链接检查（`tools/check_links.py`）、两张图片的检查和这些测试；每日工作流运行套件契约。文档本身除此之外没有测试：它们的说法靠能力矩阵和人工阅读来保持诚实。CI 还会测量这些测试执行了工具代码的多少，低于 85% 即失败。
 
 ## 🏗️ 构建与发布
 
@@ -160,6 +160,7 @@ EH3D-DOCS/
 │   ├── CAPABILITY_MATRIX.md                     已测试的内容和在机床上运行过的内容
 │   ├── CONVENTIONS.md                           清单、检查和 README
 │   ├── UPDATING.md                              CM5 与电脑的更新方式
+│   ├── LOCAL_WORK.md                            不依赖 GitHub 制作、保存和安装发布版本
 │   ├── RELEASING.md                             用脚本提升版本并发布
 │   ├── REUSABLE_VALIDATION.md                   各仓库可调用的验证工作流
 │   ├── VENDORED_TOOLS_REPORT.md                 复制到各仓库但无人使用的工具

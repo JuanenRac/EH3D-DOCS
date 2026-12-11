@@ -9,6 +9,7 @@
     python tools/verify_release.py --dir DOWNLOADS --signers allowed_signers      # every package in a folder
     python tools/verify_release.py --repo EH3D-AUTOLEVEL --signers allowed_signers  # download the newest release of one repository and check it
     python tools/verify_release.py --all --signers allowed_signers                # the same for the desktop programs of the suite
+    python tools/verify_release.py --all --dist .. --signers allowed_signers      # without GitHub: the newest release of every repository in the folder of releases
 
 A package is every file that has a `.sha256` next to it. The sum must match; the `.sig` must be a good signature of the namespace `eh3d-release` made by a signer
 of the file given with --signers. A package without a `.sig` is a failure (nothing signed it).
@@ -217,6 +218,24 @@ def download_latest(repo: str, target: Path) -> str:
     return tag.removeprefix("v")
 
 
+def local_release(root: Path, repo: str) -> tuple[str, Path] | None:
+    """The newest release of a repository in a folder of releases (`<root>/<repo>/dist/release-X.Y.Z`, or `<root>/<repo>/release-X.Y.Z` on a share): (version, folder)."""
+    found: dict[tuple[int, ...], tuple[str, Path]] = {}
+    for base in (root / repo / "dist", root / repo):
+        if not base.is_dir():
+            continue
+        for child in base.iterdir():
+            match = re.fullmatch(r"release-(\d+(?:\.\d+){2,3})", child.name)
+            if match and child.is_dir():
+                found.setdefault(numbers(match.group(1)), (match.group(1), child))
+    return found[max(found)] if found else None
+
+
+def local_repositories(root: Path) -> list[str]:
+    """The repositories of the suite that have a release in the folder of releases."""
+    return sorted(child.name for child in root.iterdir() if child.is_dir() and child.name.startswith("EH3D-") and local_release(root, child.name))
+
+
 class UsageParser(argparse.ArgumentParser):
     """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
 
@@ -232,9 +251,12 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--repo", help="download the newest release of this repository and check it")
     group.add_argument("--all", action="store_true", help="the desktop programs of the suite, one after the other")
     parser.add_argument("--version", help="the version the packages have to be (with --repo the release must also be tagged with it); not with --all")
+    parser.add_argument("--dist", metavar="FOLDER", help="with --repo or --all: check the newest release in this folder of releases (the repositories with their dist folder, or a copy on a share) instead of asking GitHub; --all is then every repository that has a release there")
     args = parser.parse_args(argv)
     if args.version and args.all:
         parser.error("--version is not used with --all")
+    if args.dist and args.dir:
+        parser.error("--dist is used with --repo or --all, not with --dir")
     signers = Path(args.signers)
     if not signers.is_file():
         print(f"VERIFY_RELEASE=FAIL no signers file {signers}", file=sys.stderr)
@@ -242,6 +264,25 @@ def main(argv: list[str] | None = None) -> int:
     problems: list[str] = []
     if args.dir:
         problems = verify_folder(Path(args.dir), signers, version=args.version)
+    elif args.dist:
+        root = Path(args.dist)
+        if not root.is_dir():
+            print(f"VERIFY_RELEASE=FAIL no folder of releases {root}", file=sys.stderr)
+            return 64
+        repos = local_repositories(root) if args.all else [args.repo]
+        if not repos:
+            problems.append(f"{root}: no repository with a release in it")
+        for repo in repos:
+            found = local_release(root, repo)
+            if found is None:
+                problems.append(f"{repo}: no release folder in {root}")
+                continue
+            version, folder = found
+            if args.version and args.version != version:
+                problems.append(f"{repo}: the newest release is {version}, not {args.version}")
+            of_this = [f"{repo} {version}: {line}" for line in verify_folder(folder, signers, repo=repo, version=version)]
+            print(f"{repo} {version}: {'FAIL' if of_this else 'ok'}")
+            problems.extend(of_this)
     else:
         for repo in (DESKTOP_TOOLS if args.all else (args.repo,)):
             with tempfile.TemporaryDirectory() as tmp:

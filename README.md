@@ -30,7 +30,7 @@
 |---|---|
 | Version | `0.1.7` |
 | Maturity | Functional |
-| Tests | 643 |
+| Tests | 661 |
 | Stack | Markdown, with Python 3.10+ tools |
 | On real hardware | Not applicable: documentation |
 
@@ -45,7 +45,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the links between the documents and the tests of the tools run in CI and pass. |
-| Tests | 🟠 | 643 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
+| Tests | 🟠 | 661 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
 | Suite contract | 🟡 | The contract between the repositories reads every manifest with the parser of the Updater and warns about drift (ports, README languages, shared tools, issue forms); it runs every day in CI: a map behind a published release turns the run red, the rest are warnings, and the repositories it names are brought up to date one by one. |
 | Version and release tools | 🟠 | The scripts that raise a version, write the notes and check a release, and the reusable validation workflow, are tested on toy repositories; no repository has published a release with them yet. |
 | Workspace and new repositories | 🟠 | The scripts that list and clone what a repository needs and that make a new repository are tested on toy repositories in a temporary folder; neither has set up a real workspace or created a real repository yet. |
@@ -62,7 +62,7 @@ Each line is one part of this repository and the light says how far it is today.
 * **The checks and the tools:** the repository check, the check of the links between the documents, the drawers of the two README pictures and the status lights, copied into every repository from this one (`tools/sync_shared_tools.py` says who is behind), and the checker of the exit-code convention; `banner_check.py` checks that the text of each banner says what the manifest says, and `docs/vendored.lock` records the origin and the version of every shared tool.
 * **The suite contract:** `tools/suite_contract.py` checks the relations that no repository can check by itself: every manifest is readable with the parser of the Updater and carries the name of its folder, a dependency on a sibling by path says which version it needs, the versions of the map are the newest releases, the screens and the server agree on the port, the shared validator is the same everywhere, `docs/suite.json` matches the places that repeat its values, and every repository has the issue forms. Most findings are warnings; a map behind a published release or a manifest that cannot be read is an error.
 * **Versions, releases and new work:** `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py` and `vendored_tools_report.py` ([docs/RELEASING.md](docs/RELEASING.md)), a reusable validation workflow ([docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md)), `bootstrap_workspace.py` to fetch what a repository needs and `new_repo.py` to make a new repository. `bump_version.py` also raises the internal dependencies that ask for a minimum version, the `Cargo.lock` entries of the packages of a workspace and the manifest of the updater of the whole family.
-* **How it is updated:** the CM5 of the workshop is updated **by releases** (`deploy/eh3d-update.py` of EH3D-SERVER downloads the release of GitHub into `/opt`); EH3D-UPDATER is for **development PCs, by git** ([docs/UPDATING.md](docs/UPDATING.md)).
+* **How it is updated:** a development PC takes the **signed releases of a folder** with EH3D-UPDATER, with no GitHub; the CM5 of the workshop is updated **by releases**, uploaded on the page of Studio or downloaded from GitHub ([docs/UPDATING.md](docs/UPDATING.md)). How releases are made, kept in `dist` and checked without GitHub is in [docs/LOCAL_WORK.md](docs/LOCAL_WORK.md).
 * **The common guides:** what several repositories share is written here once and the repositories link to it: the docking frame of the programs, the settings contract and the clients that follow it, the error codes and their tables, the move to one Gerber and Excellon reader, the shared databases, the release chain and the lessons of the CI, the design rules, the five documents of every repository, the glossary of names, the `.eh3d` project file and the look that the PHOENIX programs share.
 
 ## 🧩 Role in EH3D
@@ -133,7 +133,7 @@ To read the documents, start with [the map of the suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testing
 
-The tools have 643 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
+The tools have 661 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
 
 ## 🏗️ Build & Release
 
@@ -160,6 +160,7 @@ EH3D-DOCS/
 │   ├── CAPABILITY_MATRIX.md                     what has been tested and what has been run on a machine
 │   ├── CONVENTIONS.md                           the manifest, the check, the README files
 │   ├── UPDATING.md                              how the CM5 and a PC are updated
+│   ├── LOCAL_WORK.md                            making, keeping and installing releases without GitHub
 │   ├── RELEASING.md                             raise a version and publish a release with the scripts
 │   ├── REUSABLE_VALIDATION.md                   the validation workflow that the repositories can call
 │   ├── VENDORED_TOOLS_REPORT.md                 the tools copied into the repositories that nothing uses

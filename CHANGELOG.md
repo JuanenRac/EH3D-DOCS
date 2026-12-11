@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **`headers.py` ends a wrong option with exit code 64 (fix),** as the conventions say for the tools of the suite.
+
+- **A page for working without GitHub:** the new `docs/LOCAL_WORK.md` says where a release lives (the `dist` folder of each repository), how one is made and checked on the computer, how a PC is updated from a folder of releases, how the server and the phones are updated by uploading the files and how the builds are run without the CI; the update guide, the release guide, the capability matrix and the eight READMEs point to it.
+- **`verify_release.py` checks releases without GitHub:** `--dist FOLDER` with `--repo` or `--all` takes the newest release of a folder of releases and checks its sums, signatures, record and version. 2 new tests.
+- **The capability matrix is checked against the manifests:** the new `tools/matrix_check.py` fails on a row that names a repository that does not exist, claims a run on a machine that no manifest has the evidence for, or leaves out a repository of the workspace. 9 new tests.
+
 - **The listing of the files of the header check has a time limit:** `tools/headers.py` gives `git ls-files` 60 seconds instead of waiting without end.
 - **The header of authorship goes above the inner attributes of Rust (fix):** a file that started with `#![...]` had it taken for a `#!` line of a script, so the header was written below it; only a script keeps its `#!` line first. One new test.
 - **Every code file carries the header of authorship with the mail of the author:** the new `tools/headers.py` lists the code files of a repository without it and writes it (`--write`) in the format of the family: the name of the repository and the path of the file, the author with his mail and the licence, between two rules (an old banner gets the mail and the licence instead of a second one; generated and vendored files are left alone). The shared `tools/ci_validate.py` fails on a file without it in a repository that has the tool, and this repository has it. 5 new tests.

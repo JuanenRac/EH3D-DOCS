@@ -1,11 +1,11 @@
 # How the suite is kept up to date
 
-Three ways exist, for three different kinds of machine. Use the one that fits; they are not alternatives for the same computer.
+Three ways exist, for three different kinds of machine. Use the one that fits; they are not alternatives for the same computer. While GitHub is not used, the first two take their releases from where they are put by hand: see [LOCAL_WORK.md](LOCAL_WORK.md).
 
 | Machine | How it is updated | By what |
 |---|---|---|
-| The CM5 of the workshop (EH3D-SERVER and the pages of EH3D-STUDIO) | From the releases of GitHub, when an administrator asks | The Updates page of Studio and `deploy/eh3d-update.py` of EH3D-SERVER |
-| A development PC | With git, building and testing in a staging copy | EH3D-UPDATER, and ELECTRO-HOBBY-3D-UPDATER above it |
+| The CM5 of the workshop (EH3D-SERVER and the pages of EH3D-STUDIO) | From releases, when an administrator asks: downloaded from GitHub, or uploaded on the page | The Updates page of Studio and `deploy/eh3d-update.py` of EH3D-SERVER |
+| A development PC | From the signed releases of a folder (the default), or with git, building and testing in a staging copy | EH3D-UPDATER, and ELECTRO-HOBBY-3D-UPDATER above it |
 | A PC that runs the modern interface | From the releases of GitHub, when the person asks | The Update window of EH3D-BUNGARD-GUI |
 
 ## The CM5 of the workshop: by releases
@@ -45,7 +45,11 @@ Turning the signature check on is a decision about the machine, not about the so
 
 The signature of a package says who made it, not which program or which version it is. A release therefore also publishes its record, `eh3d-release.json`, signed with the same key: the repository, the version and every package with its size and SHA-256 ([RELEASE_KEY.md](RELEASE_KEY.md)). The helper of the server and the update of EH3D-BUNGARD-GUI demand it for every version later than the last one published without it (EH3D-SERVER 0.2.5, EH3D-STUDIO 0.2.0, EH3D-BUNGARD-GUI 0.3.0), and refuse a record that disagrees with the download; earlier releases are judged as before. The update of EH3D-BUNGARD-GUI has this check in its release 0.3.1; the helper of the server has it since the release 0.2.6.
 
-## A development PC: by git
+## A development PC
+
+**EH3D-UPDATER** has two sources. By default it installs the **signed releases of a folder** (the `dist` folders of the repositories, or a copy on a share) into a folder of its own, with no network; [LOCAL_WORK.md](LOCAL_WORK.md) says how. With `update_source` set to `github` it works with the repositories by git, as the rest of this section says.
+
+### By git
 
 **EH3D-UPDATER** (and ELECTRO-HOBBY-3D-UPDATER above it, for the four ecosystems) is for the computers of the people who **develop** the suite: it finds the repositories next to each other in a folder, clones the ones that are missing (and the siblings they depend on, first), updates an existing checkout with git, builds and tests the new version in a staging copy before it replaces the old one, and keeps a backup. It is not how the CM5 is updated. ELECTRO-HOBBY-3D-UPDATER hands over to the latest EH3D-UPDATER and can show a preview of the install; it warns about pins that are behind.
 

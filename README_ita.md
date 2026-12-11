@@ -30,7 +30,7 @@
 |---|---|
 | Versione | `0.1.7` |
 | Maturità | Funzionale |
-| Test | 643 |
+| Test | 661 |
 | Stack tecnologico | Markdown, con strumenti in Python 3.10+ |
 | Su hardware reale | Non applicabile: documentazione |
 
@@ -45,7 +45,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello dei link tra i documenti e i test degli strumenti girano nella CI e passano. |
-| Test | 🟠 | 643 test degli strumenti passano su un computer, alcuni su piccoli repository giocattolo; i documenti e le affermazioni che contengono sono letti e verificati a mano e dagli script. |
+| Test | 🟠 | 661 test degli strumenti passano su un computer, alcuni su piccoli repository giocattolo; i documenti e le affermazioni che contengono sono letti e verificati a mano e dagli script. |
 | Contratto della suite | 🟡 | Il contratto tra i repository legge ogni manifesto con il parser dell'Updater e segnala le derive (porte, lingue del README, strumenti condivisi, moduli per le segnalazioni); gira ogni giorno nella CI: una mappa indietro rispetto a una release pubblicata fa fallire l'esecuzione, il resto sono avvisi, e i repository che nomina vengono aggiornati uno alla volta. |
 | Strumenti di versione e rilascio | 🟠 | Gli script che alzano una versione, scrivono le note e controllano un rilascio, e il workflow di validazione riutilizzabile, sono provati su repository giocattolo; nessun repository ha ancora pubblicato un rilascio con essi. |
 | Spazio di lavoro e nuovi repository | 🟠 | Gli script che elencano e clonano ciò che serve a un repository e che creano un nuovo repository sono provati su repository giocattolo in una cartella temporanea; nessuno ha ancora preparato uno spazio di lavoro reale né creato un repository reale. |
@@ -62,7 +62,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 * **I controlli e gli strumenti:** il controllo del repository, quello dei link tra i documenti, i disegnatori delle due immagini del README e i semafori di stato, copiati in ogni repository da questo (`tools/sync_shared_tools.py` dice chi è indietro), e il verificatore della convenzione dei codici di uscita; `banner_check.py` verifica che il testo di ogni banner dica ciò che dice il manifesto, e `docs/vendored.lock` registra l'origine e la versione di ogni strumento condiviso.
 * **Il contratto della suite:** `tools/suite_contract.py` controlla le relazioni che nessun repository può controllare da solo: ogni manifesto è leggibile con il parser dell'Updater e porta il nome della sua cartella, una dipendenza da un fratello per percorso dice quale versione serve, le versioni della mappa sono le ultime release, gli schermi e il server concordano sulla porta, il validatore condiviso è lo stesso ovunque, `docs/suite.json` corrisponde ai punti che ne ripetono i valori e ogni repository ha i moduli per le segnalazioni. La maggior parte dei rilievi sono avvisi; una mappa indietro rispetto a una release pubblicata o un manifesto illeggibile è un errore.
 * **Versioni, rilasci e lavoro nuovo:** `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py` e `vendored_tools_report.py` ([docs/RELEASING.md](docs/RELEASING.md)), un workflow di validazione riutilizzabile ([docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md)), `bootstrap_workspace.py` per prendere ciò che serve a un repository e `new_repo.py` per creare un nuovo repository. `bump_version.py` aggiorna anche le dipendenze interne che chiedono una versione minima, le voci di `Cargo.lock` dei pacchetti di un workspace e il manifesto dell'aggiornatore dell'intera famiglia.
-* **Come si aggiorna:** la CM5 dell'officina si aggiorna **con le release** (`deploy/eh3d-update.py` di EH3D-SERVER scarica la release di GitHub in `/opt`); EH3D-UPDATER è per i **PC di sviluppo, con git** ([docs/UPDATING.md](docs/UPDATING.md)).
+* **Come si aggiorna:** un PC di sviluppo prende le **release firmate di una cartella** con EH3D-UPDATER, senza GitHub; la CM5 dell'officina si aggiorna **con le release**, caricate nella pagina di Studio o scaricate da GitHub ([docs/UPDATING.md](docs/UPDATING.md)). Come si fanno le release, si conservano in `dist` e si verificano senza GitHub è in [docs/LOCAL_WORK.md](docs/LOCAL_WORK.md).
 * **Le guide comuni:** ciò che più repository condividono è scritto qui una sola volta e i repository vi rimandano: il telaio dei pannelli dei programmi, il contratto delle impostazioni e i client che lo seguono, i codici di errore e le loro tabelle, il passaggio a un solo lettore Gerber ed Excellon, i database comuni, la catena di rilascio e le lezioni della CI, le regole di progetto, i cinque documenti di ogni repository, il glossario dei nomi, il file di progetto `.eh3d` e l'aspetto condiviso dai programmi PHOENIX.
 
 ## 🧩 Ruolo in EH3D
@@ -133,7 +133,7 @@ Per leggere i documenti, parti da [la mappa della suite](docs/SUITE_MAP.md).
 
 ## 🧪 Test
 
-Gli strumenti hanno 643 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano. La CI esegue il controllo del repository (`tools/ci_validate.py`), quello dei link tra i documenti (`tools/check_links.py`), i controlli delle due immagini e questi test; un workflow giornaliero esegue il contratto della suite. I documenti non hanno altri test: ciò che affermano è tenuto onesto dalla matrice delle capacità e dalla lettura. La CI misura inoltre quanta parte del codice degli strumenti eseguono questi test e fallisce sotto l'85 %.
+Gli strumenti hanno 661 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano. La CI esegue il controllo del repository (`tools/ci_validate.py`), quello dei link tra i documenti (`tools/check_links.py`), i controlli delle due immagini e questi test; un workflow giornaliero esegue il contratto della suite. I documenti non hanno altri test: ciò che affermano è tenuto onesto dalla matrice delle capacità e dalla lettura. La CI misura inoltre quanta parte del codice degli strumenti eseguono questi test e fallisce sotto l'85 %.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -160,6 +160,7 @@ EH3D-DOCS/
 │   ├── CAPABILITY_MATRIX.md                     cosa è stato provato e cosa eseguito su una macchina
 │   ├── CONVENTIONS.md                           il manifesto, il controllo, i README
 │   ├── UPDATING.md                              come si aggiornano CM5 e PC
+│   ├── LOCAL_WORK.md                            fare, conservare e installare release senza GitHub
 │   ├── RELEASING.md                             alzare una versione e pubblicare con gli script
 │   ├── REUSABLE_VALIDATION.md                   il workflow di validazione che i repository possono richiamare
 │   ├── VENDORED_TOOLS_REPORT.md                 gli strumenti copiati nei repository che nessuno usa
