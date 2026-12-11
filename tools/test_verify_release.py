@@ -194,6 +194,14 @@ class RecordTests(unittest.TestCase):
         next(self.work.glob("*.tar.gz")).write_bytes(b"changed")
         self.assertEqual(vr.main(["--all", *signers]), 1)
 
+    def test_an_extra_file_of_a_release_is_taken_only_when_the_record_names_it(self) -> None:
+        path = package(self.work, "eh3d-autolevel-kit-0.1.3.zip")
+        self._sign(path)
+        self.assertIn("named for EH3D-AUTOLEVEL-KIT", self._problems(repo="EH3D-AUTOLEVEL", version="0.1.3"))
+        self._record(path, arch="any")
+        self.assertEqual(self._problems(repo="EH3D-AUTOLEVEL", version="0.1.3"), "")
+        self.assertIn("not of JuanenRac/EH3D-ISOCAM", self._problems(repo="EH3D-ISOCAM"))
+
     def test_a_folder_of_releases_that_is_not_there_is_a_wrong_use(self) -> None:
         self.assertEqual(vr.main(["--all", "--signers", str(self.signers), "--dist", str(self.root / "nothing")]), 64)
 

@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A release with an extra file no longer fails its check (fix):** a file such as the starter kit of the design program carries a word after the name of the program, and was refused as the file of another repository although the signed record of the release names it. 1 new test.
+- **Checking a large package no longer runs out of time on Windows (fix):** the file is given to `ssh-keygen` through a pipe, which it reads many times faster, and the limit is 300 seconds.
+
 ## [0.1.8] - Working without GitHub: local releases, their check and the capability matrix
 
 - **`headers.py` ends a wrong option with exit code 64 (fix),** as the conventions say for the tools of the suite.

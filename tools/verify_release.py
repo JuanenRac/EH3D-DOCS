@@ -96,12 +96,12 @@ def expected_sum(sha_file: Path) -> str:
 
 
 def verify_signature(package: Path, signature: Path, signers: Path) -> bool:
-    with package.open("rb") as stream:
-        done = subprocess.run(
-            ["ssh-keygen", "-Y", "verify", "-f", str(signers), "-I", NAMESPACE, "-n", NAMESPACE, "-s", str(signature)],
-            stdin=stream, capture_output=True, text=True, timeout=60,
-        )
-    return done.returncode == 0 and "Good" in done.stdout
+    # given through a pipe: the ssh-keygen of Windows reads a redirected file many times more slowly, and a large package ran out of time
+    done = subprocess.run(
+        ["ssh-keygen", "-Y", "verify", "-f", str(signers), "-I", NAMESPACE, "-n", NAMESPACE, "-s", str(signature)],
+        input=package.read_bytes(), capture_output=True, timeout=300,
+    )
+    return done.returncode == 0 and b"Good" in done.stdout
 
 
 def release_of(name: str) -> tuple[str | None, str | None]:
@@ -192,7 +192,9 @@ def check_release(package: Path, record: dict | None, repo: str | None, version:
     if record is not None:
         repo = repo or record["repository"].removeprefix(f"{OWNER}/")
         version = version or record["version"]
-    if repo and named_repo and named_repo != repo:
+    # an extra file of a release carries a word after the program (`eh3d-phoenix-pcb-kit-...`): it is taken when the signed record names it
+    extra = record is not None and name in record["files"] and bool(repo) and bool(named_repo) and named_repo.startswith(f"{repo}-")
+    if repo and named_repo and named_repo != repo and not extra:
         return [f"{name}: it is named for {named_repo}, not for {repo}"]
     if version and named_version and named_version != version:
         return [f"{name}: it is named for the version {named_version}, not for {version}"]
