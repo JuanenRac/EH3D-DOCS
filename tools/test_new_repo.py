@@ -38,7 +38,7 @@ class MadeRepositoryTests(unittest.TestCase):
 
     def test_the_base_files_are_there(self) -> None:
         for rel in ("eh3d.project.json", "VERSION", "CHANGELOG.md", "LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md", ".gitignore",
-                    ".github/workflows/ci.yml", ".github/workflows/dashboard-dispatch.yml", ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug-report.yml",
+                    ".github/workflows/ci.yml", ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug-report.yml",
                     ".github/ISSUE_TEMPLATE/config.yml", "docs/architecture.json", "docs/structure.json", "images/architecture.svg", "images/repository-structure.svg",
                     "images/EH3D_NEW_THING_BANNER.svg", "tools/ci_validate.py", "tools/make_structure.py", "tools/make_architecture.py", "tools/_readme_svg.py",
                     "tools/status_lights.py", "tools/universal_readme_check.py", "tools/test_repository.py", *README_FILES):

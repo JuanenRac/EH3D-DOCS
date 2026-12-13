@@ -53,7 +53,7 @@ LANGUAGES = (
 #: The sections of the "Jump to" line.
 JUMP_SECTIONS = ("h_overview", "h_architecture", "h_quickstart", "h_testing", "h_structure", "h_related")
 #: Files of this repository that are copied into the new one as they are.
-COPIED = ("LICENSE", "CODE_OF_CONDUCT.md", ".gitignore", ".gitattributes", ".github/PULL_REQUEST_TEMPLATE.md", ".github/workflows/dashboard-dispatch.yml")
+COPIED = ("LICENSE", "CODE_OF_CONDUCT.md", ".gitignore", ".gitattributes", ".github/PULL_REQUEST_TEMPLATE.md")
 COPIED_FOLDERS = (".github/ISSUE_TEMPLATE",)
 
 

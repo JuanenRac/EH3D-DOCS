@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A new repository no longer gets the notice to the central dashboard.**
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **A release with an extra file no longer fails its check (fix):** a file such as the starter kit of the design program carries a word after the name of the program, and was refused as the file of another repository although the signed record of the release names it. 1 new test.
