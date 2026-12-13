@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 - **A release with an extra file no longer fails its check (fix):** a file such as the starter kit of the design program carries a word after the name of the program, and was refused as the file of another repository although the signed record of the release names it. 1 new test.
 - **Checking a large package no longer runs out of time on Windows (fix):** the file is given to `ssh-keygen` through a pipe, which it reads many times faster, and the limit is 300 seconds.
 

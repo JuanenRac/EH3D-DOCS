@@ -3,8 +3,6 @@ name: EH3D suite contract
 # Checks the relations between the repositories that no repository can check alone (tools/suite_contract.py). An ERROR of the check makes the run fail, so a map of the
 # suite that is behind a published release turns the run red until `--write-map` brings it up to date; the warnings only go to the summary of the run.
 on:
-  schedule:
-    - cron: "41 5 * * *"
   workflow_dispatch:
 
 permissions:
