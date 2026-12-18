@@ -77,7 +77,7 @@ class ReleaseNotesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo = toy.make_repo(Path(tmp), entries=0)
             code, out = run(rn, [str(repo), "--check"])
-            self.assertEqual(code, 2)
+            self.assertEqual(code, 3)
             self.assertIn("WARN the section 0.0.9 has 1 entries", out)
             self.assertEqual(run(rn, [str(repo), "--check", "--allow-short"])[0], 0)
 

@@ -14,7 +14,7 @@ does not make sense or is missing), 3 done but with warnings, 10 done and there 
 
 For every script of tools/ that is a command (it has a `__main__` guard; the tests and the modules that are only imported are left out) this reads the code and
 reports a literal exit code that is not in the convention, and, for a script that uses argparse, runs `--help` (it must end with 0) and an option that does not
-exist (it must end with 2). The former code of a wrong use, 64, is still accepted while the scripts move to the new table, and is reported as "known". The scripts
+exist (it must end with 2); the former code of a wrong use, 64, is not in the table any more. The scripts
 that are copied into every repository of the suite (the shared tools) are not changed here, so their differences are listed in KNOWN_DIFFERENCES and are reported
 as "known"; a new difference is an error.
 """
@@ -37,9 +37,6 @@ CODES = {
     3: "done, with warnings (an option such as --strict can turn them into 1)",
     10: "done, and there is something to do (for example updates are available)",
 }
-
-#: The code that a wrong use ended with before the convention changed: still accepted, and reported as known, while the scripts move to 2.
-FORMER_USAGE_CODE = 64
 
 #: The scripts that every repository carries a copy of: they are changed only with a new tools version, so their differences are known, not new.
 KNOWN_DIFFERENCES = {
@@ -93,7 +90,7 @@ def run_script(path: Path, *args: str) -> int:
 def check_script(path: Path, run: Callable[..., int] = run_script) -> list[str]:
     """What differs from the convention in one script (an empty list when it follows it)."""
     source = path.read_text(encoding="utf-8", errors="replace")
-    problems = [f"ends with the code {code}, which the convention does not have" for code in sorted(literal_exit_codes(source) - set(CODES) - {FORMER_USAGE_CODE})]
+    problems = [f"ends with the code {code}, which the convention does not have" for code in sorted(literal_exit_codes(source) - set(CODES))]
     if uses_argparse(source):
         if (code := run(path, "--help")) != 0:
             problems.append(f"--help ends with {code}, not 0")
@@ -110,8 +107,7 @@ def check_all(tools_dir: Path = HERE, run: Callable[..., int] = run_script) -> t
         problems = check_script(path, run)
         if not problems:
             continue
-        still_former = all(p == f"a wrong option ends with {FORMER_USAGE_CODE}, not 2" for p in problems)
-        if still_former or (path.name in KNOWN_DIFFERENCES and all(p.startswith("a wrong option ends with") for p in problems)):
+        if path.name in KNOWN_DIFFERENCES and all(p.startswith("a wrong option ends with") for p in problems):
             known[path.name] = problems
         else:
             new[path.name] = problems

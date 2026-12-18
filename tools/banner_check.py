@@ -19,7 +19,7 @@ the banner and compares it with eh3d.project.json:
     python tools/banner_check.py              # check the banner of this repository
     python tools/banner_check.py --repo PATH  # check another repository
 
-``ci_validate.py`` calls ``run_in_ci``. A repository without a banner has nothing to check, and the plain banner of a new repository (only the name and a slogan) is checked for its name alone. Exit codes: 0 correct, 1 differences, 64 wrong use.
+``ci_validate.py`` calls ``run_in_ci``. A repository without a banner has nothing to check, and the plain banner of a new repository (only the name and a slogan) is checked for its name alone. Exit codes: 0 correct, 1 differences, 2 wrong use.
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def main(argv: list[str]) -> int:
         root = Path(args[1]).resolve()
     elif args:
         print("usage: banner_check.py [--repo PATH]", file=sys.stderr)
-        return 64
+        return 2
     found = problems(root)
     for line in found:
         print("  FAIL", line)

@@ -48,10 +48,10 @@ class MatrixTests(unittest.TestCase):
     def test_an_empty_table_fails(self) -> None:
         self.assertEqual(mc.problems("no table here", "", KNOWN), ["the matrix has no rows"])
 
-    def test_a_wrong_use_ends_with_64(self) -> None:
+    def test_a_wrong_use_ends_with_2(self) -> None:
         with self.assertRaises(SystemExit) as raised:
             mc.main(["--workspace", "a folder that does not exist"])
-        self.assertEqual(raised.exception.code, 64)
+        self.assertEqual(raised.exception.code, 2)
 
     @unittest.skipUnless((mc.ROOT.parent / "EH3D-COMMON" / mc.MANIFEST).is_file(), "the repositories of the suite are not next to this one")
     def test_the_capability_matrix_follows_the_manifests(self) -> None:

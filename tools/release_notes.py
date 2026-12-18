@@ -64,16 +64,16 @@ def check(root: Path) -> tuple[int, list[str]]:
     if lines:
         return 1, lines
     if count < MIN_ENTRIES:
-        return 2, [f"WARN the section {version} has {count} entries, fewer than {MIN_ENTRIES}: a release is meant to be complete (--allow-short accepts it)"]
+        return 3, [f"WARN the section {version} has {count} entries, fewer than {MIN_ENTRIES}: a release is meant to be complete (--allow-short accepts it)"]
     return 0, [f"OK the section {version} has {count} entries and [Unreleased] is empty"]
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
+    """An argument parser that ends a wrong use with exit code 2, as docs/CONVENTIONS.md says for the command-line tools of the suite."""
 
     def error(self, message: str):
         self.print_usage(sys.stderr)
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
             code, lines = check(root)
             for line in lines:
                 print(line)
-            return 0 if code == 2 and args.allow_short else code
+            return 0 if code == 3 and args.allow_short else code
         name, version, title, notes = release_text(root, args.version)
     except (vp.VersionError, changelog_tools.ChangelogError) as error:
         print(f"FAIL {error}")

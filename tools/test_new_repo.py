@@ -137,13 +137,13 @@ class UsageTests(unittest.TestCase):
     def test_a_name_that_is_not_of_the_suite_is_a_wrong_use(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             for name in ("new-thing", "EH3D-", "EH3D-lower", "OTHER-THING", "../EH3D-X"):
-                self.assertEqual(self.run_main(name, "--dest", tmp)[0], 64, name)
+                self.assertEqual(self.run_main(name, "--dest", tmp)[0], 2, name)
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_a_wrong_role_or_version_is_a_wrong_use(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(self.run_main("EH3D-X", "--dest", tmp, "--role", "wizard")[0], 64)
-            self.assertEqual(self.run_main("EH3D-X", "--dest", tmp, "--version", "1.0")[0], 64)
+            self.assertEqual(self.run_main("EH3D-X", "--dest", tmp, "--role", "wizard")[0], 2)
+            self.assertEqual(self.run_main("EH3D-X", "--dest", tmp, "--version", "1.0")[0], 2)
 
     def test_an_existing_folder_is_never_written_into(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

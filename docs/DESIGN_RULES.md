@@ -30,7 +30,7 @@ These are the decisions that every repository follows. They are written here onc
 * **The pick and place program (EH3D-PHOENIX-PNP) assembles printed boards only.** It does not place anything else, and the rules of a feeder, a nozzle or a tray are written for components of boards.
 * **A program that has a window shows its panels with the docking frame** ([DOCKING.md](DOCKING.md)).
 * **The programs exchange work through `.eh3dproj` files and the server, never through each other.**
-* **Exit codes of the checks.** Every `check` command of a program ends with 0 when all passes, 1 when the program failed, 2 when the check did not pass and 64 when it was used wrongly; see the section on the exit codes of [CONVENTIONS.md](CONVENTIONS.md) for the table the tools of the repositories follow today.
+* **Exit codes of the checks.** Every `check` command of a program ends with 0 when all passes, 1 when the check did not pass or the program failed, 2 when it was used wrongly (the detail of what failed goes in the message, not in the code); see the section on the exit codes of [CONVENTIONS.md](CONVENTIONS.md) for the table the tools of the repositories follow today.
 
 ## Languages and text
 

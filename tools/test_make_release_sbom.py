@@ -73,7 +73,7 @@ class BillTests(unittest.TestCase):
 
     def test_a_missing_path_or_an_empty_folder_fails(self) -> None:
         out = self.dir / "x.json"
-        self.assertEqual(run(["--name", "d", "--version", "1", "--out", str(out), str(self.dir / "nope")])[0], 64)
+        self.assertEqual(run(["--name", "d", "--version", "1", "--out", str(out), str(self.dir / "nope")])[0], 2)
         empty = self.dir / "empty"
         empty.mkdir()
         self.assertEqual(run(["--name", "d", "--version", "1", "--out", str(out), str(empty)])[0], 1)
@@ -83,7 +83,7 @@ class BillTests(unittest.TestCase):
         other.mkdir()
         (other / "a.txt").write_bytes(b"x")
         code, text = run(["--name", "d", "--version", "1", "--out", str(self.dir / "x.json"), str(self.files / "a.txt"), str(other / "a.txt")])
-        self.assertEqual(code, 64)
+        self.assertEqual(code, 2)
         self.assertIn("a.txt", text)
 
 

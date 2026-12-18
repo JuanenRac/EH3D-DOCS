@@ -71,7 +71,7 @@ class SumTests(unittest.TestCase):
 
     def test_a_wrong_use_exits_with_64_and_the_list_has_twelve_programs(self) -> None:
         self.assertEqual(len(vr.DESKTOP_TOOLS), 12)
-        self.assertEqual(vr.main(["--dir", ".", "--signers", "no-such-file"]), 64)
+        self.assertEqual(vr.main(["--dir", ".", "--signers", "no-such-file"]), 2)
 
 
 @unittest.skipUnless(shutil.which("ssh-keygen"), "ssh-keygen is not installed")
@@ -203,7 +203,7 @@ class RecordTests(unittest.TestCase):
         self.assertIn("not of JuanenRac/EH3D-ISOCAM", self._problems(repo="EH3D-ISOCAM"))
 
     def test_a_folder_of_releases_that_is_not_there_is_a_wrong_use(self) -> None:
-        self.assertEqual(vr.main(["--all", "--signers", str(self.signers), "--dist", str(self.root / "nothing")]), 64)
+        self.assertEqual(vr.main(["--all", "--signers", str(self.signers), "--dist", str(self.root / "nothing")]), 2)
 
     def test_an_application_package_is_signed_by_the_record(self) -> None:
         path = package(self.work, "EH3D-ANDROID-CONTROL-release.apk")

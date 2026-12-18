@@ -14,7 +14,7 @@ The change counts as code when it touches a file under src/, crates/, main/, app
 Then "## [Unreleased]" must hold an entry that the base does not have (a new one or an edited one). A release that moves the entries to a version heading is not a missing line:
 a change that adds a version heading to CHANGELOG.md passes (an empty "[Unreleased]" heading does not count).
 
-Exit codes: 0 pass, 1 a line is missing, 64 wrong use. Standard library only; needs the history of the base (checkout with fetch-depth 0)."""
+Exit codes: 0 pass, 1 a line is missing, 2 wrong use. Standard library only; needs the history of the base (checkout with fetch-depth 0)."""
 from __future__ import annotations
 
 import argparse
@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     class Parser(argparse.ArgumentParser):
         def error(self, message: str):
             self.print_usage(sys.stderr)
-            self.exit(64, f"{self.prog}: error: {message}\n")
+            self.exit(2, f"{self.prog}: error: {message}\n")
 
     p = Parser(description="Checks that a pull request adds a line to the unreleased part of the CHANGELOG.")
     p.add_argument("--base", required=True, help="the branch the pull request goes to, for example origin/main")
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         found = problems(a.root, a.base)
     except (OSError, subprocess.CalledProcessError) as exc:
         print(f"CHANGELOG_PR=ERROR cannot compare with {a.base}: {exc}", file=sys.stderr)
-        return 64
+        return 2
     for line in found:
         print(f"CHANGELOG_PR: {line}")
     if found and not a.warn_only:

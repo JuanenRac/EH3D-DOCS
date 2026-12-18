@@ -62,7 +62,7 @@ def check_changelog(root: Path, allow_short: bool) -> list[Result]:
         code, lines = release_notes.check(root)
     except vp.VersionError as error:
         return [("FAIL", "changelog", str(error))]
-    status = {0: "OK", 1: "FAIL", 2: "OK" if allow_short else "WARN"}[code]
+    status = {0: "OK", 1: "FAIL", 3: "OK" if allow_short else "WARN"}[code]
     return [(status, "changelog", line.split(" ", 1)[1]) for line in lines]
 
 
@@ -178,11 +178,11 @@ def prerelease(root: Path, runner: Runner = run, allow_short: bool = False, with
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
+    """An argument parser that ends a wrong use with exit code 2, as docs/CONVENTIONS.md says for the command-line tools of the suite."""
 
     def error(self, message: str):
         self.print_usage(sys.stderr)
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def main(argv: list[str] | None = None) -> int:

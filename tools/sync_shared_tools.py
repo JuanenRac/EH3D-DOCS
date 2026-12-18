@@ -194,11 +194,11 @@ def write_copy(workspace: Path, tool: str, repo: str) -> None:
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
+    """An argument parser that ends a wrong use with exit code 2, as docs/CONVENTIONS.md says for the command-line tools of the suite."""
 
     def error(self, message: str):
         self.print_usage(sys.stderr)
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -213,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.write:
         if not (a.only and a.repo):
             print("--write needs --only TOOL and --repo REPOSITORY: it never rewrites the whole suite at once", file=sys.stderr)
-            return 64
+            return 2
         write_copy(a.workspace, a.only, a.repo)
         print(f"{a.only}: written in {a.repo}")
         return 0

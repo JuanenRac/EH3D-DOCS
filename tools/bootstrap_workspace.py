@@ -15,7 +15,7 @@ of the repository you start from, and then, recursively, from the files of each 
 its own needs are not known; with --clone it is fetched first and then read.
 
 Nothing is deleted or overwritten: a folder that already exists is used as it is. The last line is BOOTSTRAP=PLAN (nothing was changed) or BOOTSTRAP=DONE.
-Exit codes (docs/CONVENTIONS.md): 0 done, 1 a clone failed or the workspace does not exist, 2 the repository to start from is not there (nothing to read), 64 wrong use.
+Exit codes (docs/CONVENTIONS.md): 0 done, 1 a clone failed or the workspace does not exist, 2 wrong use (an option that does not exist, or a repository to start from that is not there).
 """
 from __future__ import annotations
 
@@ -36,11 +36,11 @@ NPM_PATH = re.compile(r'"(?:file|link|portal):([^"]+)"')
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says."""
+    """An argument parser that ends a wrong use with exit code 2, as docs/CONVENTIONS.md says."""
 
     def error(self, message: str):
         self.print_usage(sys.stderr)
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 @dataclass

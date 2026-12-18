@@ -10,7 +10,7 @@
 
 Every file becomes a component of type "file" (a folder is walked; the names are relative to it and use "/"). The result is the same for the same files: the components
 are sorted by name, the serial number is derived from the name, the version and the hashes, and no time is written unless --timestamp is given.
-Exit codes: 0 written, 1 nothing to list, 64 wrong use. Standard library only."""
+Exit codes: 0 written, 1 nothing to list, 2 wrong use. Standard library only."""
 from __future__ import annotations
 
 import argparse
@@ -84,12 +84,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         args = parser.parse_args(argv)
     except SystemExit as exc:
-        return 0 if exc.code == 0 else 64
+        return 0 if exc.code == 0 else 2
     try:
         files = collect(args.paths)
     except (FileNotFoundError, ValueError) as exc:
         print(f"make_release_sbom: {exc}", file=sys.stderr)
-        return 64
+        return 2
     files = {rel: path for rel, path in files.items() if path.resolve() != args.out.resolve()}
     if not files:
         print("make_release_sbom: no files to list", file=sys.stderr)

@@ -20,7 +20,7 @@ any release that publishes the record or its signature. When it is there it must
 version. An earlier release that publishes neither is judged by the `.sig` of each package, as before. An `.apk` has no `.sig` of its own: the record is what signs it.
 
 The version is checked too: with --repo and --all the files and the record must be of the tag of the release; with --version (any mode) they must be of that version.
-The repository and the version of a file are read from its name. Exit code: 0 when every package is good, 1 when any is not, 64 for a wrong use.
+The repository and the version of a file are read from its name. Exit code: 0 when every package is good, 1 when any is not, 2 for a wrong use.
 """
 from __future__ import annotations
 
@@ -239,10 +239,10 @@ def local_repositories(root: Path) -> list[str]:
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
+    """An argument parser that ends a wrong use with exit code 2, as docs/CONVENTIONS.md says for the command-line tools of the suite."""
 
     def error(self, message: str):
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -262,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
     signers = Path(args.signers)
     if not signers.is_file():
         print(f"VERIFY_RELEASE=FAIL no signers file {signers}", file=sys.stderr)
-        return 64
+        return 2
     problems: list[str] = []
     if args.dir:
         problems = verify_folder(Path(args.dir), signers, version=args.version)
@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         root = Path(args.dist)
         if not root.is_dir():
             print(f"VERIFY_RELEASE=FAIL no folder of releases {root}", file=sys.stderr)
-            return 64
+            return 2
         repos = local_repositories(root) if args.all else [args.repo]
         if not repos:
             problems.append(f"{root}: no repository with a release in it")

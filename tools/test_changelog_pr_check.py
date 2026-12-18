@@ -67,7 +67,7 @@ class ChangelogPrCheck(unittest.TestCase):
         self.assertEqual(check.main(["--base", "main", "--root", str(self.root), "--warn-only"]), 0)
 
     def test_unknown_base_is_a_usage_error(self):
-        self.assertEqual(check.main(["--base", "nope", "--root", str(self.root)]), 64)
+        self.assertEqual(check.main(["--base", "nope", "--root", str(self.root)]), 2)
 
     def rebase_on(self, text: str):
         """Makes `main` hold this CHANGELOG, then starts a new topic branch from it."""

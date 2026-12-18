@@ -182,10 +182,10 @@ class WalkTests(unittest.TestCase):
 
 
 class UsageTests(unittest.TestCase):
-    def test_wrong_use_ends_with_64(self) -> None:
+    def test_wrong_use_ends_with_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             for argv in (["EH3D-APP"], ["EH3D-APP", "--workspace", tmp, "--clone", "--dry-run"], ["../x", "--workspace", tmp], ["EH3D-APP", "--workspace", tmp, "--url-template", "nothing"]):
-                self.assertEqual(run_main(*argv)[0], 64, argv)
+                self.assertEqual(run_main(*argv)[0], 2, argv)
 
     def test_a_workspace_that_does_not_exist_is_an_error_for_a_listing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

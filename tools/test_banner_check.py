@@ -76,7 +76,7 @@ class BannerTests(unittest.TestCase):
             self.assertEqual(len(CHECK.run_in_ci(root)), 1)
 
     def test_a_wrong_option_ends_with_64_and_help_with_0(self):
-        self.assertEqual(CHECK.main(["--nope"]), 64)
+        self.assertEqual(CHECK.main(["--nope"]), 2)
         self.assertEqual(CHECK.main(["--help"]), 0)
 
 

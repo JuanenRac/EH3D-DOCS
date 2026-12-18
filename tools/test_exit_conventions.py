@@ -56,6 +56,21 @@ class ConventionTests(unittest.TestCase):
             self.assertEqual(calls, [("--help",), ("--no-such-option-for-the-check",)])
             self.assertEqual(problems, ["a wrong option ends with 64, not 2"])
 
+    def test_the_former_code_of_a_wrong_use_is_not_accepted_any_more(self) -> None:
+        self.assertNotIn(64, CONVENTIONS.CODES)
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / "tool.py"
+            script.write_text("import sys\ndef main():\n    return 64\n", encoding="utf-8")
+            self.assertEqual(len(CONVENTIONS.check_script(script)), 1)
+
+    def test_every_command_of_tools_ends_a_wrong_option_with_2_and_help_with_0(self) -> None:
+        for path in CONVENTIONS.command_scripts(TOOLS):
+            source = path.read_text(encoding="utf-8")
+            if not CONVENTIONS.uses_argparse(source) or path.name in CONVENTIONS.KNOWN_DIFFERENCES:
+                continue
+            self.assertEqual(CONVENTIONS.run_script(path, "--help"), 0, path.name)
+            self.assertEqual(CONVENTIONS.run_script(path, "--no-such-option-for-the-check"), 2, path.name)
+
     def test_a_script_without_argparse_is_not_run(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             script = Path(tmp) / "tool.py"
@@ -81,9 +96,8 @@ class ScriptsOfThisRepositoryTests(unittest.TestCase):
     def test_every_script_of_tools_follows_the_convention_except_the_known_shared_ones(self) -> None:
         new, known = CONVENTIONS.check_all(TOOLS)
         self.assertEqual(new, {}, "a script of tools/ differs from the exit-code convention of docs/CONVENTIONS.md")
-        former = f"a wrong option ends with {CONVENTIONS.FORMER_USAGE_CODE}, not 2"
-        for name, problems in known.items():
-            self.assertTrue(name in CONVENTIONS.KNOWN_DIFFERENCES or all(p == former for p in problems), name)
+        for name in known:
+            self.assertIn(name, CONVENTIONS.KNOWN_DIFFERENCES)
 
 
 if __name__ == "__main__":

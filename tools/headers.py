@@ -117,10 +117,10 @@ def run_in_ci(root: Path) -> list[str]:
 
 
 class UsageParser(argparse.ArgumentParser):
-    """A wrong use ends with exit code 64, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
+    """A wrong use ends with exit code 2, as docs/CONVENTIONS.md says for the command-line tools of the suite (argparse alone uses 2)."""
 
     def error(self, message: str):
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def main(argv: list[str] | None = None) -> int:

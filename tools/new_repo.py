@@ -20,7 +20,7 @@ What is made, from the template in docs/templates/new_repo/ and from the files o
 
 When it has finished it runs the repository check (`tools/ci_validate.py`) and the two picture checks in the new folder and tells the result. It does not run git, so the
 folder is not a repository yet: `git init`, a first commit and the creation of the repository on GitHub are yours. It refuses to write into a folder that exists.
-Exit codes (docs/CONVENTIONS.md): 0 made and the checks pass, 1 made but a check fails, or it could not be made, 64 wrong use.
+Exit codes (docs/CONVENTIONS.md): 0 made and the checks pass, 1 made but a check fails, or it could not be made, 2 wrong use.
 """
 from __future__ import annotations
 
@@ -58,11 +58,11 @@ COPIED_FOLDERS = (".github/ISSUE_TEMPLATE",)
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with exit code 64, as docs/CONVENTIONS.md says."""
+    """An argument parser that ends a wrong use with exit code 2, as docs/CONVENTIONS.md says."""
 
     def error(self, message: str):
         self.print_usage(sys.stderr)
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 class NewRepoError(Exception):

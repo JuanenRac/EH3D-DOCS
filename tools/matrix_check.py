@@ -17,7 +17,7 @@ It fails when:
 * a repository of the workspace with a manifest is named by no row.
 
 A repository that is not next to this one is not checked against a manifest, and it says how many it could read. Exit code: 0 when all is well, 1 when
-something is not, 64 for a wrong use.
+something is not, 2 for a wrong use.
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def problems(matrix: str, suite_map: str, known: dict[str, dict]) -> list[str]:
 
 class UsageParser(argparse.ArgumentParser):
     def error(self, message: str):
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def main(argv: list[str] | None = None) -> int:

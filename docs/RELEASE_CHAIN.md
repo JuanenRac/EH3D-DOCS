@@ -31,7 +31,7 @@ Each line is a red CI that happened and the rule that prevents it.
 * **A new tracked file** is added to `docs/structure.json` (eight languages) and the picture and the tree of the eight READMEs are drawn again.
 * **A pull request that changes many things does not touch the READMEs:** the counts are written once, at the end, by one change, or the next pull request conflicts.
 * **A test that reads a file that is not in the package, a clock, the network or the speed of the runner is not a test of the CI:** make it skip cleanly or make it deterministic. Wait for a condition, with a limit, never for a fixed number of turns. Temporary files have a name that is unique to the call.
-* **A new script of a repository** answers `--help` with exit code 0, a wrong option with 64, and is listed where the tests of the exit codes look.
+* **A new script of a repository** answers `--help` with exit code 0, a wrong option with 2, and is listed where the tests of the exit codes look.
 * **A new workflow cannot be run until it is on the default branch;** a macOS or Windows runner that was not acquired is the infrastructure: rerun, do not edit the code.
 * **Binaries and images have a size limit:** the pictures of a README are at most 400 KiB (reduce the palette before uploading) and the SVG pictures are validated and rendered and looked at before they are published.
 * **Names that look secret in a test** (password, token, secret) written to a temporary file trip the security scan: use neutral names and build the values at run time.
