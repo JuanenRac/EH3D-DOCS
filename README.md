@@ -102,7 +102,7 @@ This repository has no program that takes input from outside; what it defends is
 | Versions and releases | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | The reusable workflow | validation with `on: workflow_call`, for the repositories to call | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
 | The workspace | `bootstrap_workspace.py` lists and clones what a repository needs; `new_repo.py` makes a new repository | `tools/bootstrap_workspace.py`, `tools/new_repo.py` |
-| The exit codes | `0`, `1`, `2`, `10` and `64`; `exit_conventions.py` checks the tools against them | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
+| The exit codes | `0`, `1`, `2`, `3` and `10`; `exit_conventions.py` checks the tools against them | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
 
 ## ⚙️ Configuration
 

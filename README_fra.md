@@ -102,7 +102,7 @@ Ce dépôt n'a aucun programme qui reçoive des entrées de l'extérieur ; ce qu
 | Versions et publications | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | Le workflow réutilisable | validation avec `on: workflow_call`, à appeler depuis les dépôts | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
 | L'espace de travail | `bootstrap_workspace.py` liste et clone ce dont un dépôt a besoin ; `new_repo.py` crée un nouveau dépôt | `tools/bootstrap_workspace.py`, `tools/new_repo.py` |
-| Les codes de sortie | `0`, `1`, `2`, `10` et `64` ; `exit_conventions.py` y confronte les outils | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
+| Les codes de sortie | `0`, `1`, `2`, `3` et `10` ; `exit_conventions.py` y confronte les outils | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
 
 ## ⚙️ Configuration
 

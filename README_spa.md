@@ -102,7 +102,7 @@ Este repositorio no tiene ningún programa que reciba entradas de fuera; lo que 
 | Versiones y publicaciones | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | El flujo reutilizable | validación con `on: workflow_call`, para que la llamen los repositorios | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
 | El espacio de trabajo | `bootstrap_workspace.py` lista y clona lo que necesita un repositorio; `new_repo.py` crea un repositorio nuevo | `tools/bootstrap_workspace.py`, `tools/new_repo.py` |
-| Los códigos de salida | `0`, `1`, `2`, `10` y `64`; `exit_conventions.py` comprueba las herramientas contra ellos | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
+| Los códigos de salida | `0`, `1`, `2`, `3` y `10`; `exit_conventions.py` comprueba las herramientas contra ellos | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
 
 ## ⚙️ Configuración
 

@@ -102,7 +102,7 @@ EH3D-DOCS は、スイート全体を説明する場所です。各リポジト�
 | バージョンとリリース | `bump_version.py`、`release_notes.py`、`prerelease_check.py`、`readme_staleness.py`、`vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | 再利用できるワークフロー | `on: workflow_call` による検証。各リポジトリから呼び出します | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
 | 作業領域 | `bootstrap_workspace.py` はリポジトリに必要なものを一覧して複製し、`new_repo.py` は新しいリポジトリを作ります | `tools/bootstrap_workspace.py`、`tools/new_repo.py` |
-| 終了コード | `0`、`1`、`2`、`10`、`64`。`exit_conventions.py` がツールをこれと照合します | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
+| 終了コード | `0`、`1`、`2`、`3`、`10`。`exit_conventions.py` がツールをこれと照合します | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
 
 ## ⚙️ 設定
 

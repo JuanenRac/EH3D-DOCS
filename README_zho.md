@@ -102,7 +102,7 @@ EH3D-DOCS 是整体描述套件的地方。每个仓库在自己的 README 中�
 | 版本与发布 | `bump_version.py`、`release_notes.py`、`prerelease_check.py`、`readme_staleness.py`、`vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | 可复用工作流 | 使用 `on: workflow_call` 的验证，供各仓库调用 | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
 | 工作区 | `bootstrap_workspace.py` 列出并克隆仓库所需内容；`new_repo.py` 创建新仓库 | `tools/bootstrap_workspace.py`、`tools/new_repo.py` |
-| 退出码 | `0`、`1`、`2`、`10` 和 `64`；`exit_conventions.py` 据此检查各工具 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
+| 退出码 | `0`、`1`、`2`、`3` 和 `10`；`exit_conventions.py` 据此检查各工具 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
 
 ## ⚙️ 配置
 

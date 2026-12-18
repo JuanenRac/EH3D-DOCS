@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The exit-code convention changes (a change that scripts will notice):** `0` done, `1` not done (a check that was not passed, or something that could not be read or written), `2` a wrong use, `3` done with warnings and `10` something to do. The former `64` for a wrong use and the `2` for warnings are gone from the table, and the table of the Rust programs lists the ones that already follow it. `tools/exit_conventions.py` now asks for `2` from a wrong option and lists a script that still ends with `64` as known while the scripts of this hub move over; the README of the eight languages names the new codes. The scripts of `tools/` that report warnings with `2` and a wrong option with `64` are not changed yet.
+
+- **The suite map is brought to the newest release of each repository and gets the rows of the updaters of the other three ecosystems:** the Release column of `docs/SUITE_MAP.md` follows the releases that exist (35 rows were behind) and ELECTRO-HOBBY-3D-UPDATER is joined by ARMOR-UPDATER, HYDRA-UMC-UPDATER and URTC-UPDATER, which it dispatches to.
+
 - **A new repository no longer gets the notice to the central dashboard.**
 
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.

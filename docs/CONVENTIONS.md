@@ -14,28 +14,27 @@ Every command-line tool of the suite (the scripts of `tools/` of every repositor
 | Code | Meaning |
 |---|---|
 | `0` | Done, nothing to say. |
-| `1` | Failed: a check found an error, or something could not be read or written. |
-| `2` | Done, with warnings. An option such as `--strict` may turn the warnings into `1`. |
+| `1` | Not done: a check that was not passed (it found an error, a limit was passed), or something could not be read or written. |
+| `2` | Wrong use: an option or an argument that does not exist, does not make sense or is missing. It is also the code that `argparse` ends a wrong option with. |
+| `3` | Done, with warnings. An option such as `--strict` may turn the warnings into `1`. |
 | `10` | Done, and there is something to do (the Updater's `check` ends with it when an update is available). |
-| `64` | Wrong use: an option or an argument that does not exist or does not make sense (the code `EX_USAGE` of the BSD `sysexits`). |
 
-Any other code is not part of the convention; a tool that must tell more says it in its last line (for example `SUITE_CONTRACT=PASS ...`), as the checks of this hub do. `argparse` ends a wrong option with `2`, which in this convention means "warnings": the tools of this hub use a parser that ends it with `64` (a small `UsageParser` class), and `--help` ends with `0`.
+Any other code is not part of the convention; a tool that must tell more says it in its last line (for example `SUITE_CONTRACT=PASS ...`), as the checks of this hub do. `--help` ends with `0`.
 
-`python -I tools/exit_conventions.py` reads every command of `tools/` and reports the ones that differ (a literal code outside the table; a `--help` that does not end with 0; a wrong option that does not end with 64), and the unit tests run it. The tools that are copied into every repository (`ci_validate.py`, `status_lights.py`, `make_structure.py`, `make_architecture.py`, `universal_readme_check.py`) are changed only with a new tools version, so their differences are listed in the tool as known and not changed here.
+The convention changed: a check that was not passed used to end with `2` in some programs, a wrong use with `64` (the code `EX_USAGE` of the BSD `sysexits`) or with `1`, and warnings with `2`. A script that tests a program of the suite by its code has to be read again against this table. `python -I tools/exit_conventions.py` reads every command of `tools/` and reports the ones that differ (a literal code outside the table; a `--help` that does not end with 0; a wrong option that does not end with 2), and the unit tests run it. While the scripts of this hub move to the new codes, a wrong option that still ends with the former `64` is listed as known, not as a new difference. The tools that are copied into every repository (`ci_validate.py`, `status_lights.py`, `make_structure.py`, `make_architecture.py`, `universal_readme_check.py`) are changed only with a new tools version, so their differences are listed in the tool as known and not changed here.
 
-**What differs today in other repositories** (written down, not changed): the validator copies and the drawers of the pictures end a wrong option with `2`; `ELECTRO-HOBBY-3D-UPDATER` passes on the code of the updater it runs, ends `versions` and `pins` with `2` when something is behind and a `--preview` that the chosen ecosystem lacks with `64`, but its parser ends a wrong option with `2`; `EH3D-UPDATER` ends with `1` on every error, `10` for `check` and `0` otherwise, and its parser ends a wrong option with `2`.
+**What differs today in other repositories** (written down, not changed): the scripts of this hub that report warnings still end them with `2` and a wrong option with `64`, and move to `3` and `2` with the next tools version; `ELECTRO-HOBBY-3D-UPDATER` passes on the code of the updater it runs, ends `versions` and `pins` with `2` when something is behind and a `--preview` that the chosen ecosystem lacks with `64`, but its parser ends a wrong option with `2`; `EH3D-UPDATER` ends with `1` on every error, `10` for `check` and `0` otherwise, and its parser ends a wrong option with `2`.
 
 ### The Rust programs
 
-The programs written in Rust follow the same table. This section only writes down what they do today; no program is changed because of it, and each one adopts the table in its own version.
+The programs written in Rust follow the same table, and each one adopts it in its own version.
 
-| Program | Today | What the table asks for |
-|---|---|---|
-| `eh3d-camdebug` (EH3D-CAM-DEBUGGER) | `0` clean, `1` the checker found something, `2` the program could not run | `1` for findings and failures, `64` for a wrong option, `2` for a file that was read with warnings; its `2` for "could not run" is the one difference |
-| `eh3d-autolevel`, `eh3d-gerberview`, `eh3d-isocam`, `eh3d-lasercam`, `eh3d-pnp`, `eh3d-stencilcam`, `eh3d-tools`, `eh3d-vision`, `eh3d-launcher` | `0` done, `1` on any error, a wrong option included | `1` for failures; `64` for a wrong option; `2` when the output was written but something was left out (pads skipped, macros ignored, a line not understood) |
-| `eh3d-server` | `0` clean stop, `1` it could not start or serve, `2` a configuration option that does not make sense | `64` for the wrong option (today `2`) |
+| Program | Codes |
+|---|---|
+| `eh3d-autolevel`, `eh3d-gerberview`, `eh3d-isocam`, `eh3d-stencilcam`, `eh3d-tools`, `eh3d-launcher`, `eh3d-vision`, `eh3d-camdebug`, `phoenix-laser` and `phoenix-cad` | `0` done; `1` a check that was not passed or a failure of the work (a file that cannot be read, a limit passed); `2` a wrong use. `eh3d-camdebug` ends with `3` when it only has warnings. A heightmap that is in doubt is a check that was not passed: `1`. |
+| Every other program of the suite (for example `eh3d-server`) | Not changed to this table yet. `eh3d-server` ends with `0` for a clean stop, `1` when it could not start or serve and `2` for a configuration option that does not make sense, which already is a wrong use. |
 
-How a program should choose a code when it adopts the table: no output was written, or the input was refused, is `1`; an option or an argument that does not exist or does not make sense is `64`; the output exists but something the user asked for is missing from it (a skipped pad, an ignored macro) is `2`, and `--strict` may turn it into `1`; "there is something to do" (`10`) is for programs that look for updates. A script that chains several programs can then treat `2` as a warning to show and anything above `2` as a stop. The contract job of the suite can check the `64` of every program by running its binary with an option that does not exist.
+How a program chooses a code: a check that was not passed, no output written or an input that was refused is `1`; an option or an argument that does not exist, does not make sense or is missing is `2`; the output exists but something the user asked for is missing from it (a skipped pad, an ignored macro) is `3`, and `--strict` may turn it into `1`; "there is something to do" (`10`) is for programs that look for updates. A script that chains several programs can then treat `3` as a warning to show and `1` and `2` as a stop. A program that reads only the words of an error message to tell a wrong use from a failure can end a wrong use with `1` when the message is not one it knows; the contract job of the suite can check the `2` of every program by running its binary with an option that does not exist.
 
 ## Codes of errors and diagnostics
 

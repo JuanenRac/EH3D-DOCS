@@ -9,13 +9,14 @@
     python -I tools/exit_conventions.py             # the report; exit 1 when a script differs and is not a known difference
     python -I tools/exit_conventions.py --list      # only the convention
 
-The convention: 0 done and nothing to say, 1 failed (a check found an error, a file could not be read), 2 done but with warnings, 10 done and there is something
-to do (the updater's `check`: updates are available), 64 wrong use (an option or argument that does not exist or does not make sense).
+The convention: 0 done and nothing to say, 1 not done (a check was not passed, a file could not be read), 2 wrong use (an option or argument that does not exist,
+does not make sense or is missing), 3 done but with warnings, 10 done and there is something to do (the updater's `check`: updates are available).
 
 For every script of tools/ that is a command (it has a `__main__` guard; the tests and the modules that are only imported are left out) this reads the code and
 reports a literal exit code that is not in the convention, and, for a script that uses argparse, runs `--help` (it must end with 0) and an option that does not
-exist (it must end with 64). The scripts that are copied into every repository of the suite (the shared tools) are not changed here, so their differences are
-listed in KNOWN_DIFFERENCES and are reported as "known"; a new difference is an error.
+exist (it must end with 2). The former code of a wrong use, 64, is still accepted while the scripts move to the new table, and is reported as "known". The scripts
+that are copied into every repository of the suite (the shared tools) are not changed here, so their differences are listed in KNOWN_DIFFERENCES and are reported
+as "known"; a new difference is an error.
 """
 from __future__ import annotations
 
@@ -31,30 +32,27 @@ HERE = Path(__file__).resolve().parent
 #: The exit codes of the command-line tools of the suite.
 CODES = {
     0: "done, nothing to say",
-    1: "failed: a check found an error, or something could not be read or written",
-    2: "done, with warnings (an option such as --strict can turn them into 1)",
+    1: "not done: a check was not passed, or something could not be read or written",
+    2: "wrong use: an option or an argument that does not exist, does not make sense or is missing",
+    3: "done, with warnings (an option such as --strict can turn them into 1)",
     10: "done, and there is something to do (for example updates are available)",
-    64: "wrong use: an option or an argument that does not exist or does not make sense",
 }
+
+#: The code that a wrong use ended with before the convention changed: still accepted, and reported as known, while the scripts move to 2.
+FORMER_USAGE_CODE = 64
 
 #: The scripts that every repository carries a copy of: they are changed only with a new tools version, so their differences are known, not new.
 KNOWN_DIFFERENCES = {
-    "make_architecture.py": "a wrong option ends with 2 (argparse), not 64",
-    "make_structure.py": "a wrong option ends with 2 (argparse), not 64",
-    "status_lights.py": "a wrong option ends with 2 (argparse), not 64",
-    "universal_readme_check.py": "a wrong option ends with 2 (argparse), not 64",
-    "workflow_hygiene.py": "a wrong option ends with 2 (argparse), not 64",
-    "lessons_lint.py": "a wrong option ends with 2 (argparse), not 64",
-    "pretty_run.py": "a wrong option ends with 0, not 64",
+    "pretty_run.py": "a wrong option ends with 0, not 2",
 }
 
 
 class UsageParser(argparse.ArgumentParser):
-    """An argument parser that ends a wrong use with 64 (argparse alone uses 2)."""
+    """An argument parser that ends a wrong use with 2 (what argparse does alone, said here so that it does not depend on it)."""
 
     def error(self, message: str):
         self.print_usage(sys.stderr)
-        self.exit(64, f"{self.prog}: error: {message}\n")
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def command_scripts(tools_dir: Path) -> list[Path]:
@@ -95,12 +93,12 @@ def run_script(path: Path, *args: str) -> int:
 def check_script(path: Path, run: Callable[..., int] = run_script) -> list[str]:
     """What differs from the convention in one script (an empty list when it follows it)."""
     source = path.read_text(encoding="utf-8", errors="replace")
-    problems = [f"ends with the code {code}, which the convention does not have" for code in sorted(literal_exit_codes(source) - set(CODES))]
+    problems = [f"ends with the code {code}, which the convention does not have" for code in sorted(literal_exit_codes(source) - set(CODES) - {FORMER_USAGE_CODE})]
     if uses_argparse(source):
         if (code := run(path, "--help")) != 0:
             problems.append(f"--help ends with {code}, not 0")
-        if (code := run(path, "--no-such-option-for-the-check")) != 64:
-            problems.append(f"a wrong option ends with {code}, not 64")
+        if (code := run(path, "--no-such-option-for-the-check")) != 2:
+            problems.append(f"a wrong option ends with {code}, not 2")
     return problems
 
 
@@ -112,7 +110,8 @@ def check_all(tools_dir: Path = HERE, run: Callable[..., int] = run_script) -> t
         problems = check_script(path, run)
         if not problems:
             continue
-        if path.name in KNOWN_DIFFERENCES and all(p.startswith("a wrong option ends with") for p in problems):
+        still_former = all(p == f"a wrong option ends with {FORMER_USAGE_CODE}, not 2" for p in problems)
+        if still_former or (path.name in KNOWN_DIFFERENCES and all(p.startswith("a wrong option ends with") for p in problems)):
             known[path.name] = problems
         else:
             new[path.name] = problems
