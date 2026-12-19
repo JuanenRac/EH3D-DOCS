@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The table of exit codes of the Rust programs lists the PCB program as following the convention** (`docs/CONVENTIONS.md`), with the imports that end with `3` when something is left out.
+
 - **The map of the suite shows the published versions** of 41 repositories (`docs/SUITE_MAP.md`).
 - **The scripts of `tools/` follow the exit codes of the suite (a change that scripts will notice):** a wrong use (an option or an argument that does not exist or is missing, a file or folder it was told to read that is not there) ends with `2` where it ended with `64` (`banner_check`, `bootstrap_workspace`, `bump_version`, `changelog_pr_check`, `headers`, `make_release_sbom`, `matrix_check`, `new_repo`, `prerelease_check`, `readme_staleness`, `release_notes`, `suite_contract`, `sync_shared_tools`, `vendored_tools_report`, `verify_release`); the warning of `release_notes.py --check` (fewer entries than a release should have) ends with `3` instead of `2`, and `prerelease_check.py` reads it so. `bootstrap_workspace.py` no longer has a second code for a repository that is not there: that is a wrong use, `2`, and the message says what is missing. `tools/exit_conventions.py` no longer accepts `64`; its tests run every command with `--help` and with an option that does not exist. The table of the Rust programs in `docs/CONVENTIONS.md` lists the pick and place, CNC, PCB, drill and routing programs, and says that a detail such as which check failed goes in the message and not in the code.
 
