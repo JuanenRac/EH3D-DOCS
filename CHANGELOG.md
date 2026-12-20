@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The README now starts with the name and e-mail of the author.
+
 - **The table of exit codes of the Rust programs lists the PCB program as following the convention** (`docs/CONVENTIONS.md`), with the imports that end with `3` when something is left out.
 
 - **The map of the suite shows the published versions** of 41 repositories (`docs/SUITE_MAP.md`).
