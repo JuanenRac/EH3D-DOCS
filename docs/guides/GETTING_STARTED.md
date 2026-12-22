@@ -46,7 +46,7 @@ In EH3D-DRILLPRO, run `run.bat` (Windows) or `./run.sh` (Linux, macOS). With no 
 
 ## 5. Open a window
 
-Programs built with their window open it when started with no arguments (from source: `cargo run --release --features gui`, or the name of the window program that the README gives). Most windows have never been reviewed on a screen by a person, so expect rough edges. The languages are English, Spanish, German, French, Italian, Japanese, Chinese and European Portuguese. Chinese and Japanese need a CJK font on the system.
+Programs built with their window open it when started with no arguments (from source: `cargo run --release --features gui`, or the name of the window program that the README gives). A person has seen on screen, working well, the windows of EH3D-GERBERVIEWER, EH3D-STENCILCAM, EH3D-VISION-STUDIO, EH3D-AUTOLEVEL, EH3D-ISOCAM, EH3D-DRILLPRO, EH3D-ROUTEPRO, EH3D-BUNGARD-GUI (not its newest safety change), EH3D-SUITE-LAUNCHER and EH3D-STUDIO; those of the PHOENIX programs and of the other programs have not been looked at on a screen. Seeing a window says nothing about hardware: no machine, camera or printer was used. Expect rough edges. The languages are English, Spanish, German, French, Italian, Japanese, Chinese and European Portuguese. Chinese and Japanese need a CJK font on the system.
 
 ## 6. Try the server with a simulated machine
 

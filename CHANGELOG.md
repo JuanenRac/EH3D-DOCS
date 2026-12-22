@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The user guides say which windows a person has seen on screen** (`docs/guides/README.md`, `docs/guides/GETTING_STARTED.md`); it says nothing about hardware.
+
 ### Added
 
 - **User guides of the suite** (`docs/guides/`, in English, linked from the eight READMEs): which program does what and how they connect, getting started with no machine, installing and verifying a release, the workflow from a board to the machine files, 3D printing, laser and CNC, the server and its clients, nodes and safety, settings files, exit codes and troubleshooting. Each says what has not been tried on real hardware. The glossary gets the words of the workshop and of the server.
