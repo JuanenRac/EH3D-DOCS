@@ -64,3 +64,20 @@ EH3D-VALIDATION-LAB (the test laboratory), EH3D-DESIGN-VERIFIER, EH3D-MANUFACTUR
 | `simulator`, `host-test`, `bench`, `field` | The evidence of a manifest ([DESIGN_RULES.md](DESIGN_RULES.md)). |
 | Sibling folder | A repository checked out next to another, from which a program takes COMMON or CORE-LIBS without a published tag. |
 | Odometer | The version scheme: each number goes from 0 to 9 and carries to the one before ([RELEASING.md](RELEASING.md)). |
+
+## Words of the workshop and of the server
+
+| Word | Meaning here |
+|---|---|
+| Isolation | Milling a narrow path around each piece of copper, so that the pieces no longer touch. |
+| Rubout | Removing the copper that is left over between the paths. |
+| Outline | The path that cuts the board out of the plate. |
+| Stencil, kerf | The thin sheet with openings through which solder paste is spread; the kerf is the width the cutting beam takes away. |
+| Gerber, Excellon | The usual files of the layers of a board and of its holes. |
+| HP-GL (`.plt`) | The plotter commands that EH3D-ROUTEPRO reads. |
+| Machine file | `machine.cfg`: how the program reaches the machine (simulator, serial port, node or server). |
+| Station | A computer or screen registered on the server, whose logins may start a machine. |
+| Token, scope | A key given to a program instead of a password, and the list of things it may do. |
+| Armed | The state of the node in which it accepts bytes for the machine. |
+| Dry run | A run that goes through the job without doing the work; what it leaves out depends on the program. |
+| Record | `eh3d-release.json`, the signed list of the files of a release ([guide](guides/INSTALL_AND_VERIFY.md)). |

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **User guides of the suite** (`docs/guides/`, in English, linked from the eight READMEs): which program does what and how they connect, getting started with no machine, installing and verifying a release, the workflow from a board to the machine files, 3D printing, laser and CNC, the server and its clients, nodes and safety, settings files, exit codes and troubleshooting. Each says what has not been tried on real hardware. The glossary gets the words of the workshop and of the server.
+
 ### Changed
 
 - **The page of the `.eh3d` project describes the list of projects and branches for the server and the clients** (`docs/PROJECT_FILE.md`): the two read-only calls, the shape of the answer, the notes as codes (`unknown`, `sealed`, `encrypted`, `signed`, `out_of_date`) and the rules for names. The server and the clients do not use it yet.
