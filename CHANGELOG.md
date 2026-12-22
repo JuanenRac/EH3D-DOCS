@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Documentation: the suite map lists EH3D-WATCH as planned and the counts of repositories in the READMEs are forty-four (forty-one published, three planned), the version of ELECTRO-HOBBY-3D-UPDATER is 0.2.0, and the notes on that dispatcher name the seven ecosystems it covers instead of four
+
 - The README now starts with the name and e-mail of the author.
 
 - **The table of exit codes of the Rust programs lists the PCB program as following the convention** (`docs/CONVENTIONS.md`), with the imports that end with `3` when something is left out.

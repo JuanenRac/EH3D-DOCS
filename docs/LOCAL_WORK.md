@@ -59,7 +59,7 @@ eh3d-updater --cli update EH3D-PHOENIX-PCB
 * **It never installs over a source checkout:** an install folder with a `.git` in it is refused.
 * The settings are in `~/.eh3d_updater_settings.json`: `update_source` (`packages`, the default, or `github`), `packages_root`, `packages_install_dir` (by default `~/EH3D-Apps`), `packages_arch`, `packages_max_unpacked_mb` and `release_signers_file`.
 
-**ELECTRO-HOBBY-3D-UPDATER** also works from the local repositories by default: `electro-hobby-3d-updater install-updaters` installs each of the four updaters from its repository at exactly the commit it pins, and `versions` and `pins` read the local repositories. `"update_source": "github"` in its settings file goes back to GitHub.
+**ELECTRO-HOBBY-3D-UPDATER** also works from the local repositories by default: `electro-hobby-3d-updater install-updaters` installs each of the six updaters from its repository at exactly the commit it pins, and `versions` and `pins` read the local repositories. `"update_source": "github"` in its settings file goes back to GitHub.
 
 ## Updating the server and the phones
 

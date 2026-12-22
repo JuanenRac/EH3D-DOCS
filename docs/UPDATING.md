@@ -51,7 +51,7 @@ The signature of a package says who made it, not which program or which version 
 
 ### By git
 
-**EH3D-UPDATER** (and ELECTRO-HOBBY-3D-UPDATER above it, for the four ecosystems) is for the computers of the people who **develop** the suite: it finds the repositories next to each other in a folder, clones the ones that are missing (and the siblings they depend on, first), updates an existing checkout with git, builds and tests the new version in a staging copy before it replaces the old one, and keeps a backup. It is not how the CM5 is updated. ELECTRO-HOBBY-3D-UPDATER hands over to the latest EH3D-UPDATER and can show a preview of the install; it warns about pins that are behind.
+**EH3D-UPDATER** (and ELECTRO-HOBBY-3D-UPDATER above it, for the seven ecosystems) is for the computers of the people who **develop** the suite: it finds the repositories next to each other in a folder, clones the ones that are missing (and the siblings they depend on, first), updates an existing checkout with git, builds and tests the new version in a staging copy before it replaces the old one, and keeps a backup. It is not how the CM5 is updated. ELECTRO-HOBBY-3D-UPDATER hands over to the latest EH3D-UPDATER and can show a preview of the install; it warns about pins that are behind.
 
 ## A PC with the modern interface: from the program
 
