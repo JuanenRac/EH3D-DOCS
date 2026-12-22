@@ -66,6 +66,8 @@ jobs:
           TOOLS_REF: ${{ inputs.tools-ref }}
         shell: bash
         run: |
+          # a clone or a fetch that fails on the network is tried again, three times
+          git() { local n=1; until command git "$@"; do [ "$n" -ge 3 ] && return 1; sleep $((n * 5)); n=$((n + 1)); done; }
           set -euo pipefail
           if [[ ! "${TOOLS_REF}" =~ ^[0-9a-f]{40}$ ]]; then
             echo "tools-ref must be a full commit of the tools repository (40 hexadecimal characters)"
