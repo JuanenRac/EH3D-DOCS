@@ -332,6 +332,19 @@
           }
         },
         {
+          "name": "guides/",
+          "desc": {
+            "en": "user guides: install, use, server, safety",
+            "es": "guías: instalar, usar, servidor, seguridad",
+            "de": "Anleitungen: Installation, Nutzung, Server",
+            "fr": "guides : installer, utiliser, serveur",
+            "it": "guide: installare, usare, server, sicurezza",
+            "ja": "利用ガイド：開始、導入、作業の流れ、サーバー、安全、問題解決",
+            "zh": "用户指南：入门、安装、流程、服务器、安全、故障排除",
+            "pt": "guias: instalar, usar, servidor, segurança"
+          }
+        },
+        {
           "name": "suite.json",
           "desc": {
             "en": "the constants of the suite",

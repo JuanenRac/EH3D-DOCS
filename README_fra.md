@@ -181,6 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              les noms de la suite, une ligne chacun
 │   ├── PROJECT_FILE.md                          le projet .eh3d : branches, pièces jointes, visionneuse, signatures
 │   ├── PHOENIX_FAMILY.md                        les programmes PHOENIX : couleur, fenêtre À propos et récents
+│   ├── guides/                                  guides : installer, utiliser, serveur
 │   ├── suite.json                               les constantes de la suite
 │   ├── suite_contract_allow.txt                 les exceptions connues du contrat
 │   ├── templates/                               le modèle d'un nouveau dépôt
@@ -234,6 +235,7 @@ Le README et les textes existent en anglais, espagnol, français, italien, allem
 
 * [La carte de la suite](docs/SUITE_MAP.md), [l'architecture](docs/ARCHITECTURE.md), [la matrice des capacités](docs/CAPABILITY_MATRIX.md) et [les conventions](docs/CONVENTIONS.md).
 * [Publier une version](docs/RELEASING.md), [comment les machines sont tenues à jour](docs/UPDATING.md) et [la validation réutilisable](docs/REUSABLE_VALIDATION.md).
+* **[Guides d'utilisation](docs/guides/README.md)** (en anglais) : premiers pas, installer et vérifier les téléchargements, flux de travail, serveur et clients, nœuds et sécurité, réglages et dépannage.
 * Les guides communs : [panneaux et menus](docs/DOCKING.md), [contrat des réglages et clients](docs/CLIENT_SYNC.md), [codes d'erreur](docs/ERROR_CODES.md), [un seul lecteur Gerber](docs/GERBER_MIGRATION.md), [données communes](docs/MATERIALS_DATA.md), [chaîne de publication et leçons de la CI](docs/RELEASE_CHAIN.md), [règles de conception](docs/DESIGN_RULES.md), [les cinq documents d'un dépôt](docs/DOCS_TEMPLATE.md), [le glossaire](docs/GLOSSARY.md), [le projet `.eh3d`](docs/PROJECT_FILE.md) et [la famille PHOENIX](docs/PHOENIX_FAMILY.md).
 * [Utiliser les crates partagés depuis un autre dépôt](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md) : les dossiers voisins, la ligne de chemin et de version, les étiquettes contre lesquelles la CI compile et `min_common`.
 * [Journal des modifications](CHANGELOG.md)

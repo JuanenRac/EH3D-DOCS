@@ -181,6 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              the names of the suite, one line each
 │   ├── PROJECT_FILE.md                          the .eh3d project: branches, attachments, viewer and signatures
 │   ├── PHOENIX_FAMILY.md                        the PHOENIX programs: colour, About window and recent projects
+│   ├── guides/                                  user guides: install, use, server, safety
 │   ├── suite.json                               the constants of the suite
 │   ├── suite_contract_allow.txt                 the known exceptions of the contract
 │   ├── templates/                               the template of a new repository
@@ -234,6 +235,7 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 
 * [The map of the suite](docs/SUITE_MAP.md), [the architecture](docs/ARCHITECTURE.md), [the capability matrix](docs/CAPABILITY_MATRIX.md) and [the conventions](docs/CONVENTIONS.md).
 * [Releasing a version](docs/RELEASING.md), [how the machines are kept up to date](docs/UPDATING.md) and [the reusable validation](docs/REUSABLE_VALIDATION.md).
+* **[User guides](docs/guides/README.md)** (in English): first steps, installing and verifying downloads, workflows, server and clients, nodes and safety, settings and troubleshooting.
 * The common guides: [panels and menus](docs/DOCKING.md), [settings contract and clients](docs/CLIENT_SYNC.md), [error codes](docs/ERROR_CODES.md), [one Gerber reader](docs/GERBER_MIGRATION.md), [shared data](docs/MATERIALS_DATA.md), [release chain and CI lessons](docs/RELEASE_CHAIN.md), [design rules](docs/DESIGN_RULES.md), [the five documents of a repository](docs/DOCS_TEMPLATE.md), [the glossary](docs/GLOSSARY.md), [the `.eh3d` project](docs/PROJECT_FILE.md) and [the PHOENIX family](docs/PHOENIX_FAMILY.md).
 * [Using the shared crates from another repository](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): the sibling folders, the path and version line, the tags the CI builds against and `min_common`.
 * [Changelog](CHANGELOG.md)

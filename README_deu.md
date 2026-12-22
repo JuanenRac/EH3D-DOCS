@@ -181,6 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              die Namen der Suite, je eine Zeile
 │   ├── PROJECT_FILE.md                          das .eh3d-Projekt: Zweige, Anhänge, Betrachter und Signaturen
 │   ├── PHOENIX_FAMILY.md                        die PHOENIX-Programme: Farbe, Über-Fenster, zuletzt verwendet
+│   ├── guides/                                  Anleitungen: Installation, Nutzung, Server
 │   ├── suite.json                               die Konstanten der Suite
 │   ├── suite_contract_allow.txt                 die bekannten Ausnahmen des Vertrags
 │   ├── templates/                               die Vorlage eines neuen Repositorys
@@ -234,6 +235,7 @@ README und Texte gibt es auf Englisch, Spanisch, Französisch, Italienisch, Deut
 
 * [Die Karte der Suite](docs/SUITE_MAP.md), [die Architektur](docs/ARCHITECTURE.md), [die Fähigkeitsmatrix](docs/CAPABILITY_MATRIX.md) und [die Konventionen](docs/CONVENTIONS.md).
 * [Eine Version veröffentlichen](docs/RELEASING.md), [wie die Maschinen aktuell gehalten werden](docs/UPDATING.md) und [die wiederverwendbare Validierung](docs/REUSABLE_VALIDATION.md).
+* **[Benutzeranleitungen](docs/guides/README.md)** (auf Englisch): erste Schritte, Downloads installieren und prüfen, Arbeitsabläufe, Server und Clients, Knoten und Sicherheit, Einstellungen und Fehlersuche.
 * Die gemeinsamen Leitfäden: [Panels und Menüs](docs/DOCKING.md), [Einstellungsvertrag und Clients](docs/CLIENT_SYNC.md), [Fehlercodes](docs/ERROR_CODES.md), [ein Gerber-Leser](docs/GERBER_MIGRATION.md), [gemeinsame Daten](docs/MATERIALS_DATA.md), [Release-Kette und CI-Lehren](docs/RELEASE_CHAIN.md), [Entwurfsregeln](docs/DESIGN_RULES.md), [die fünf Dokumente eines Repositorys](docs/DOCS_TEMPLATE.md), [das Glossar](docs/GLOSSARY.md), [das `.eh3d`-Projekt](docs/PROJECT_FILE.md) und [die PHOENIX-Familie](docs/PHOENIX_FAMILY.md).
 * [Die gemeinsamen Crates aus einem anderen Repository verwenden](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): die Nachbarordner, die Zeile mit Pfad und Version, die Tags, gegen die die CI baut, und `min_common`.
 * [Änderungsprotokoll](CHANGELOG.md)
