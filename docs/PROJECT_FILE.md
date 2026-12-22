@@ -47,6 +47,15 @@ Before a settings file goes into a project the program asks `suiteview::sets_key
 
 The box round the board has only been tried with boards made up by tests. None of the windows that handle a project has been looked at on a screen by a person.
 
+## The list of projects and branches for the server and the clients
+
+The module `projectlist` of `eh3d-project` (EH3D-COMMON, not released yet) writes the answer that the server is to give and the clients to draw; the server and the clients do not use it yet.
+
+* **Two calls, read only:** `GET /api/v1/projects` (the `.eh3d` files that are directly in the folder of projects of the server, by name, at most 500, then `truncated`) and `GET /api/v1/projects/{id}/branches`. No write goes through the list and no content of any file is in the answer.
+* **The shape:** the schema `eh3d.project-list/1`. A project is `file`, `name`, `id`, `branches` (`id`, `app`, `format`, `app_version`, `files`, `hash`, `codes`) and `warnings`, or `file` and `error` (`code`, `message`) when it could not be read; one project that cannot be read never stops the list. A client refuses a schema it does not know.
+* **The notes are codes**, not words: `unknown`, `sealed`, `encrypted`, `signed` and `out_of_date`. Each client says them in its own eight languages, so a new note does not need a new text in the server. A branch that is encrypted is listed without its key and the server holds no password.
+* **Names are text:** they come from files, are cut and carry no control character, and are shown as text, never as markup or as a path.
+
 ## Attachments
 
 Any file can be attached to a project: data sheets, manuals, office documents, drawings, video, sound or anything else. They are in the shared branch `attachments/`, stored once under the SHA-256 of their content and linked to the pieces of the design that use them (designator, value, or part number with or without manufacturer), or kept only as a link with its address and hash.

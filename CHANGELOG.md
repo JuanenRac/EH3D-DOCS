@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The page of the `.eh3d` project describes the list of projects and branches for the server and the clients** (`docs/PROJECT_FILE.md`): the two read-only calls, the shape of the answer, the notes as codes (`unknown`, `sealed`, `encrypted`, `signed`, `out_of_date`) and the rules for names. The server and the clients do not use it yet.
 - Documentation: the suite map lists EH3D-WATCH as planned and the counts of repositories in the READMEs are forty-four (forty-one published, three planned), the version of ELECTRO-HOBBY-3D-UPDATER is 0.2.0, and the notes on that dispatcher name the seven ecosystems it covers instead of four
 
 - The README now starts with the name and e-mail of the author.
