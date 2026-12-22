@@ -7,6 +7,12 @@ All notable changes to this project are documented here.
 ### Changed
 
 - **The page of the `.eh3d` project describes the list of projects and branches for the server and the clients** (`docs/PROJECT_FILE.md`): the two read-only calls, the shape of the answer, the notes as codes (`unknown`, `sealed`, `encrypted`, `signed`, `out_of_date`) and the rules for names. The server and the clients do not use it yet.
+- **The workflows are checked by zizmor, as advice:** `.github/workflows/zizmor.yml` calls the shared reusable workflow, pinned by its full commit; only a finding of high severity fails the run, and everything from low severity up is listed in the summary of the run.
+
+- **A clone of a sibling repository is tried again, three times, when the network fails:** the steps of the workflows that clone or fetch a sibling (or the tool of the third-party notices) wait a few seconds and try again before they fail, so that a runner that is slow to reach GitHub does not turn the run red.
+
+- **The shared checkers carry the e-mail of the author in their header** (`tools/status_lights.py` and `tools/universal_readme_check.py`), as the other tools do; the body of both is unchanged.
+
 - Documentation: the suite map lists EH3D-WATCH as planned and the counts of repositories in the READMEs are forty-four (forty-one published, three planned), the version of ELECTRO-HOBBY-3D-UPDATER is 0.2.0, and the notes on that dispatcher name the seven ecosystems it covers instead of four
 
 - The README now starts with the name and e-mail of the author.
