@@ -53,7 +53,7 @@ EH3D-VALIDATION-LAB (the test laboratory), EH3D-DESIGN-VERIFIER, EH3D-MANUFACTUR
 | EH3D-ANDROID-CONTROL, EH3D-IOS-CONTROL | The workshop in a phone; the iPhone app is ported from the Android one and the two are kept in step. |
 | EH3D-NODE-BUNGARD, EH3D-NODE-BUNGARD-AUX | The ESP32-S3 nodes: the one in the box of the controller of a Bungard machine, and the one on the drill head. |
 | EH3D-NODE-HMI-GUI, EH3D-NODE-BUNGARD-HMI | The touch screens (ESP32-P4): the general purpose one and the one of the Bungard machine. |
-| EH3D-UPDATER, ELECTRO-HOBBY-3D-UPDATER | The updater of this ecosystem and the dispatcher above the updaters of the four ecosystems. |
+| EH3D-UPDATER, ELECTRO-HOBBY-3D-UPDATER | The updater of this ecosystem and the dispatcher above the updaters of the seven ecosystems. |
 | EH3D-SUITE-LAUNCHER | Finds the programs by their manifests and starts them. |
 
 ## Words
