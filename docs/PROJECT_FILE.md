@@ -45,7 +45,7 @@ Before a settings file goes into a project the program asks `suiteview::sets_key
 | EH3D-ISOCAM, EH3D-ROUTEPRO | read the layers of the job and keep their results in their branch | released in 0.1.7 and 0.1.9 |
 | EH3D-PHOENIX-3DP, EH3D-SERVER and its clients | nothing yet | not done |
 
-The box round the board has only been tried with boards made up by tests. None of the windows that handle a project has been looked at on a screen by a person.
+The box round the board has only been tried with boards made up by tests. The windows of the programs have been seen on a screen; what they do with a project was not checked item by item there.
 
 ## The list of projects and branches for the server and the clients
 

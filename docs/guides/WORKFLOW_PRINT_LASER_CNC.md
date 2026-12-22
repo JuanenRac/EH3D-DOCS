@@ -1,6 +1,6 @@
 # 3D printing, laser and CNC
 
-**Nothing on this page has run on a real printer, laser or CNC, and the windows of these programs have not been reviewed on a screen by a person.** A file that passes a check of the program is not a file that is safe for your machine.
+**Nothing on this page has run on a real printer, laser or CNC, and a person has seen the windows of the PHOENIX programs on screen, working well, without checking them item by item.** A file that passes a check of the program is not a file that is safe for your machine.
 
 ## 3D printing (EH3D-PHOENIX-3DP, `phoenix-3dp`)
 

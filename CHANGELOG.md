@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
-- **The user guides say which windows a person has seen on screen** (`docs/guides/README.md`, `docs/guides/GETTING_STARTED.md`); it says nothing about hardware.
+- **The user guides say which windows a person has seen on screen** (the guides, the suite map, the capability matrix, the page of the PHOENIX family and the page of the project file), the PHOENIX programs included; it says nothing about hardware.
 
 ### Added
 

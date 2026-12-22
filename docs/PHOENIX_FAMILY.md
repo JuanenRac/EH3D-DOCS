@@ -41,4 +41,4 @@ It holds paths and nothing else: an entry with `://`, which could carry a passwo
 
 EH3D-PHOENIX-3DP also has the golden phoenix as its application icon, since 0.0.9.
 
-The tests check the contrasts, the words and the files, and draw frames without a window. **No person has reviewed these windows on a screen yet.**
+The tests check the contrasts, the words and the files, and draw frames without a window. **A person has seen these windows on a screen and they work well; they were not checked item by item, and that says nothing about hardware.**
