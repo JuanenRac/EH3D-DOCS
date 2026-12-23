@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - Tutorials and user guides in eight languages (translations not reviewed by native speakers)
+
 ### Documentation
 
 - **The user guides are in eight languages** (`docs/guides/`, and the index of the tutorials), without review by a native speaker. The code blocks are those of the English page, every page has a line with the eight languages at the top, and a translated page or tutorial links to pages of its own language. `tools/test_guides.py` checks that each guide and tutorial exists in the eight, with the same code blocks (but for the value of `--lang`), headings and table rows.
@@ -42,6 +44,7 @@ All notable changes to this project are documented here.
 
 - **The exit-code convention changes (a change that scripts will notice):** `0` done, `1` not done (a check that was not passed, or something that could not be read or written), `2` a wrong use, `3` done with warnings and `10` something to do. The former `64` for a wrong use and the `2` for warnings are gone from the table, and the table of the Rust programs lists the ones that already follow it. `tools/exit_conventions.py` now asks for `2` from a wrong option; the README of the eight languages names the new codes.
 - **The suite map is brought to the newest release of each repository and gets the rows of the updaters of the other three ecosystems:** the Release column of `docs/SUITE_MAP.md` follows the releases that exist (35 rows were behind) and ELECTRO-HOBBY-3D-UPDATER is joined by ARMOR-UPDATER, HYDRA-UMC-UPDATER and URTC-UPDATER, which it dispatches to.
+
 ## [0.1.9] - Exit codes and workflows without timers
 
 - **A new repository no longer gets the notice to the central dashboard.**
