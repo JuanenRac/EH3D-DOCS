@@ -19,6 +19,9 @@ The checks:
     ports       the screens and the server agree on the port of the server
     templates   every repository has the issue forms and the pull-request template that docs/suite.json lists (github_templates); only warnings
     translations a section of a translated README that is older than the same section of the English one (from the history of git; only warnings)
+    routes      every route of the server that a client writes in its sources is in docs/openapi.json of EH3D-SERVER, with its method when the call names it
+    settings    the copies of the settings contract that Studio, the phone apps and the screens carry are the one of EH3D-SERVER
+    nodes       the routes, query words and fields of the node of the drill head (EH3D-NODE-BUNGARD-AUX) that EH3D-SERVER asks for are in the firmware
     constants   the values that docs/suite.json holds (port of the server in every place that repeats it, the manifest name and schema, the README languages, the rpm field of the panel,
                 the shape of a version) are the ones the repositories use; only warnings
 
@@ -28,6 +31,7 @@ next to this one is skipped, so the check runs on whatever is there. The known e
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import re
@@ -349,7 +353,198 @@ def check_translations(workspace: Path) -> list[Finding]:
     return out
 
 
-CHECKS = {"manifests": check_manifests, "paths": check_paths, "versions": check_versions, "ports": check_ports, "tools": check_tools, "constants": check_constants, "templates": check_templates, "translations": check_translations}
+# ---- what the clients ask the server for, and what the server asks a node for ------------------------------------------------------
+
+#: The programs that talk to EH3D-SERVER: repository -> (the folders of its sources, whether it also writes routes without the `/api/v1` of the start, after a base of its own).
+#: The nodes are not clients, and the folder of EH3D-PHOENIX-3DP that talks to printers of other makers is left out below (their routes look like ours).
+CLIENTS = {
+    "EH3D-STUDIO": (("src",), True),
+    "EH3D-ANDROID-CONTROL": (("app/src/main/java",), True),
+    "EH3D-IOS-CONTROL": (("Sources",), True),
+    "EH3D-NODE-HMI-GUI": (("core", "main"), False),
+    "EH3D-NODE-BUNGARD-HMI": (("core", "main"), False),
+    **{name: (("src", "crates"), False) for name in (
+        "EH3D-COMMON", "EH3D-WATCH", "EH3D-BUNGARD-GUI", "EH3D-DRILLPRO", "EH3D-ROUTEPRO", "EH3D-TOOL-MANAGER", "EH3D-VISION-STUDIO", "EH3D-AUTOLEVEL", "EH3D-ISOCAM",
+        "EH3D-STENCILCAM", "EH3D-CAM-DEBUGGER", "EH3D-PHOENIX-CAD", "EH3D-PHOENIX-CNC", "EH3D-PHOENIX-LASER", "EH3D-PHOENIX-PCB", "EH3D-PHOENIX-PNP", "EH3D-PHOENIX-3DP")},
+}
+CODE_FILES = (".ts", ".tsx", ".kt", ".swift", ".rs", ".cpp", ".hpp")
+NOT_SOURCES = re.compile(r"(^|/)(tests?|testdata|target|build|node_modules|p3dp-link)(/|$)|\.test\.|(^|/)test_|_test\.|simserver|(^|/)sim\.rs$")
+METHODS = "GET|POST|PUT|DELETE|PATCH"
+STRING = r"""(?:"((?:[^"\\\n]|\\.)*)"|`([^`\n]*)`)"""
+INTERPOLATION = re.compile(r"\$\{(?:[^{}]|\{[^{}]*\})*\}|\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\$[A-Za-z_]\w*|\{[^{}\s\"]*\}|%[sdu]")
+
+
+def code_of(path: Path) -> str:
+    """The text of a source file with no whole-line comments and, for Rust, with no test module at its end."""
+    text = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+    if path.suffix == ".rs":
+        text = re.split(r"^#\[cfg\(test\)\]\s*\n(?:pub(?:\(crate\))? )?mod ", text, maxsplit=1, flags=re.M)[0]
+    return "\n".join("" if line.lstrip().startswith(("//", "*", "/*", "#!")) else line for line in text.split("\n"))
+
+
+def openapi_routes(workspace: Path) -> dict[tuple[str, ...], set[str]] | None:
+    """The routes of the server's docs/openapi.json as segments (a parameter is `{}`) with their methods; None when the server is not here."""
+    path = workspace / "EH3D-SERVER" / "docs" / "openapi.json"
+    if not path.is_file():
+        return None
+    out: dict[tuple[str, ...], set[str]] = {}
+    for route, item in json.loads(path.read_text(encoding="utf-8")).get("paths", {}).items():
+        route = route.removeprefix("/api/v1")
+        key = tuple("{}" if s.startswith("{") else s for s in route.strip("/").split("/"))
+        out.setdefault(key, set()).update(m.upper() for m in item if m.upper() in METHODS.split("|"))
+    return out
+
+
+def segment_fits(asked: str, has: str) -> bool:
+    if asked == has or asked == "{}" or has == "{}":
+        return True
+    if "{}" not in asked:
+        return False
+    # a segment built from a word and a value (`audit{}`: a query put after the word)
+    return re.fullmatch(".*".join(re.escape(part) for part in asked.split("{}")), has) is not None
+
+
+def route_found(routes: dict[tuple[str, ...], set[str]], path: str, method: str | None) -> bool:
+    """Whether the server has this route. A path that ends in `/`, or one with no method that is the start of a route (a base that the caller completes), needs only the start."""
+    path = path.split("?", 1)[0]
+    open_end = path.endswith("/")
+    asked = path.strip("/").split("/")
+    for has, methods in routes.items():
+        if len(has) == len(asked) and not open_end and all(segment_fits(a, h) for a, h in zip(asked, has)):
+            if method is None or method in methods:
+                return True
+        elif len(has) > len(asked) and (open_end or method is None) and all(segment_fits(a, h) for a, h in zip(asked, has)):
+            return True
+    return False
+
+
+def client_routes(text: str, relative: bool, firsts: set[str]) -> list[tuple[str, str | None]]:
+    """The routes a source text writes: (path after `/api/v1`, method or None when the call does not name it)."""
+    found: list[tuple[str, str | None]] = []
+    for line in text.split("\n"):
+        for match in re.finditer(STRING, line):
+            literal = match.group(1) if match.group(1) is not None else match.group(2)
+            literal = INTERPOLATION.sub("{}", literal)
+            if "/api/v1/" in literal:
+                path = literal[literal.index("/api/v1/") + len("/api/v1"):]
+                # prose that names a route (a help text) is not a call
+                if literal.index("/api/v1/") and " " in literal[: literal.index("/api/v1/")]:
+                    continue
+            elif relative and re.match(r"/[a-z]", literal) and re.split(r"[/?{]", literal[1:])[0] in firsts:
+                path = literal
+            else:
+                continue
+            if re.search(r"\s", path.split("?", 1)[0]):
+                continue
+            before, after = line[: match.start()], line[match.end():]
+            named = re.search(r'"(' + METHODS + r')"\s*,\s*(?:[\w.]*(?:format!\()?)$', before) or re.match(r'\s*,\s*(?:method:\s*)?"(' + METHODS + r')"', after)
+            method = named.group(1) if named else None
+            found.append((path, method))
+    return found
+
+
+def check_routes(workspace: Path) -> list[Finding]:
+    routes = openapi_routes(workspace)
+    if routes is None:
+        return []
+    firsts = {key[0] for key in routes}
+    out: list[Finding] = []
+    for name, (folders, relative) in sorted(CLIENTS.items()):
+        seen: set[tuple[str, str | None]] = set()
+        for folder in folders:
+            base = workspace / name / folder
+            for path in sorted(base.rglob("*")) if base.is_dir() else []:
+                rel = path.relative_to(workspace / name).as_posix()
+                if path.suffix not in CODE_FILES or NOT_SOURCES.search(rel) or not path.is_file():
+                    continue
+                for asked, method in client_routes(code_of(path), relative, firsts):
+                    if (asked, method) in seen or route_found(routes, asked, method):
+                        continue
+                    seen.add((asked, method))
+                    out.append(Finding("routes", name, "ERROR", f"{rel} asks for {method or 'the route'} /api/v1{asked}, which is not in docs/openapi.json of EH3D-SERVER"))
+    return out
+
+
+#: The copies of the settings contract of the server kept by its clients: a whole copy (compared as text) or a header generated from it (compared by the SHA-256 it records).
+CONTRACT_COPIES = (
+    ("EH3D-STUDIO", "src/data/settings-contract.json"),
+    ("EH3D-ANDROID-CONTROL", "app/src/main/assets/settings-contract.json"),
+    ("EH3D-IOS-CONTROL", "Sources/Eh3dCore/Resources/settings-contract.json"),
+    ("EH3D-NODE-HMI-GUI", "core/settings_contract_gen.hpp"),
+    ("EH3D-NODE-BUNGARD-HMI", "core/settings_contract_gen.hpp"),
+)
+
+
+def check_settings(workspace: Path) -> list[Finding]:
+    source = workspace / "EH3D-SERVER" / "docs" / "settings-contract.json"
+    if not source.is_file():
+        return []
+    wanted = source.read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(wanted).hexdigest()
+    out: list[Finding] = []
+    for name, rel in CONTRACT_COPIES:
+        path = workspace / name / rel
+        if not (workspace / name).is_dir():
+            continue
+        if not path.is_file():
+            out.append(Finding("settings", name, "ERROR", f"{rel}, its copy of the settings contract, is not there"))
+        elif rel.endswith(".json"):
+            if path.read_bytes().replace(b"\r\n", b"\n") != wanted:
+                out.append(Finding("settings", name, "ERROR", f"{rel} is not docs/settings-contract.json of EH3D-SERVER (tools/sync_settings_contract.py --write)"))
+        else:
+            recorded = re.search(r"sha256 of the document: ([0-9a-f]{64})", path.read_text(encoding="utf-8", errors="replace"))
+            if recorded is None or recorded.group(1) != digest:
+                out.append(Finding("settings", name, "ERROR", f"{rel} was not generated from the settings contract that EH3D-SERVER has now (tools/gen_settings_contract.py)"))
+    return out
+
+
+HEAD_NODE = "EH3D-NODE-BUNGARD-AUX"
+
+
+def check_nodes(workspace: Path) -> list[Finding]:
+    """What the server asks the node of the drill head for is in its firmware. The other BUNGARD node is reached by its binary link, not by routes of its panel."""
+    server, node = workspace / "EH3D-SERVER" / "src", workspace / HEAD_NODE
+    if not server.is_dir() or not node.is_dir():
+        return []
+    out: list[Finding] = []
+
+    def error(text: str) -> None:
+        out.append(Finding("nodes", HEAD_NODE, "ERROR", text))
+
+    firmware = "\n".join(code_of(p) for folder in ("main", "core") for p in sorted((node / folder).rglob("*")) if p.suffix in (".cpp", ".hpp"))
+    registered = {(m.group(1), m.group(2)) for m in re.finditer(r'\{\s*"(/[^"]*)"\s*,\s*HTTP_(' + METHODS + r')\b', firmware)}
+    # the modules that talk to that node (the pick-and-place nodes are other boards)
+    asked_of_node = [code_of(p) for p in sorted(server.glob("*.rs")) if p.name != "pnp_nodes.rs" and re.search(r"\bhead::|^//! The node of the drill head", p.read_text(encoding="utf-8", errors="replace"), re.M)]
+    text = "\n".join(line for code in asked_of_node for line in code.split("\n") if ".route(" not in line)
+    paths = re.findall(r'"((?:/api/(?!v1/|version|printer|job|files)(?=[a-z])|/stream)[^"\s]*)"', text)
+    if not paths:
+        error("no request of EH3D-SERVER to the node was found: the check no longer reads the server's code")
+        return out
+    for literal in sorted(set(paths)):
+        path, _, query = literal.partition("?")
+        methods = set(re.findall(r'"(' + METHODS + r')"\s*,\s*"' + re.escape(literal) + '"', text))
+        have = {m for p, m in registered if p == path}
+        if not have:
+            error(f"EH3D-SERVER asks for {path} and the firmware registers no such route")
+        for method in sorted(methods - have) if have else []:
+            error(f"EH3D-SERVER sends {method} {path} and the firmware takes {', '.join(sorted(have))}")
+        for word in re.findall(r"(?:^|&)([a-z_]+)=", query):
+            if f'"{word}"' not in firmware:
+                error(f"EH3D-SERVER sends {word}= to {path} and the firmware never reads it")
+    if '"Authorization"' not in firmware:
+        error("EH3D-SERVER sends the token in the Authorization header and the firmware never reads it")
+    reads = re.search(r"^fn level_and_ceiling\b.*?^\}", text, re.M | re.S)
+    answer = re.search(r"std::string json_light\(.*?^\}", firmware, re.M | re.S)
+    if reads is None or answer is None:
+        error("the fields of the light (level_and_ceiling of the server, json_light of the node) were not found")
+        return out
+    for field in re.findall(r'\.get\("(\w+)"\)', reads.group(0)):
+        if f'\\"{field}\\":' not in answer.group(0):
+            error(f"EH3D-SERVER reads {field} of the answer of /api/light and the firmware does not write it")
+    return out
+
+
+CHECKS = {"routes": check_routes, "settings": check_settings, "nodes": check_nodes, "manifests": check_manifests, "paths": check_paths, "versions": check_versions, "ports": check_ports, "tools": check_tools, "constants": check_constants, "templates": check_templates, "translations": check_translations}
 
 
 def allowed(allow_file: Path) -> set[tuple[str, str]]:

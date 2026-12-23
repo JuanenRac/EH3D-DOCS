@@ -10,7 +10,7 @@ The one place where the suite is described as a whole (the map of the repositori
 
 * Holds the map of the suite, the architecture notes, the capability matrix, the conventions and the common guides, so that the repositories link to them instead of copying them.
 * Holds the repository check (`ci_validate`), the check of the links between documents, the drawers of the README pictures and the status lights, and copies them into the repositories (`sync_shared_tools.py` says who is behind).
-* Checks with `suite_contract.py` the relations that no repository can check alone: every manifest is readable and carries the name of its folder, a dependency by path says which version it needs, the versions of the map are those of the manifests, and the screens and the server agree on the port.
+* Checks with `suite_contract.py` the relations that no repository can check alone: every manifest is readable and carries the name of its folder, a dependency by path says which version it needs, the versions of the map are those of the manifests, the screens and the server agree on the port, the routes the clients write exist in the server, their copies of the settings contract are the current one, and what the server asks the node of the drill head for is in its firmware.
 * Raises a version in every place that holds it, writes the notes of a release and checks a release before it is published (`bump_version.py`, `release_notes.py`, `prerelease_check.py`, `verify_release.py`).
 * Offers a reusable validation workflow that the repositories call, pinned by commit.
 * Fetches what a repository needs (`bootstrap_workspace.py`) and makes a new repository from the template (`new_repo.py`).
