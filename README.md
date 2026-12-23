@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.9` |
 | Maturity | Functional |
-| Tests | 664 |
+| Tests | 670 |
 | Stack | Markdown, with Python 3.10+ tools |
 | On real hardware | Not applicable: documentation |
 
@@ -51,7 +51,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the links between the documents and the tests of the tools run in CI and pass. |
-| Tests | 🟠 | 664 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
+| Tests | 🟠 | 670 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
 | Suite contract | 🟡 | The contract between the repositories reads every manifest with the parser of the Updater and warns about drift (ports, README languages, shared tools, issue forms); it runs every day in CI: a map behind a published release turns the run red, the rest are warnings, and the repositories it names are brought up to date one by one. |
 | Version and release tools | 🟠 | The scripts that raise a version, write the notes and check a release, and the reusable validation workflow, are tested on toy repositories; no repository has published a release with them yet. |
 | Workspace and new repositories | 🟠 | The scripts that list and clone what a repository needs and that make a new repository are tested on toy repositories in a temporary folder; neither has set up a real workspace or created a real repository yet. |
@@ -139,7 +139,7 @@ To read the documents, start with [the map of the suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testing
 
-The tools have 664 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
+The tools have 670 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
 
 ## 🏗️ Build & Release
 
@@ -181,7 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              the names of the suite, one line each
 │   ├── PROJECT_FILE.md                          the .eh3d project: branches, attachments, viewer and signatures
 │   ├── PHOENIX_FAMILY.md                        the PHOENIX programs: colour, About window and recent projects
-│   ├── guides/                                  user guides: install, use, server, safety
+│   ├── guides/                                  user guides: install, use, server, 8 languages
 │   ├── tutorials/                               tutorials from start to end, 8 languages
 │   ├── suite.json                               the constants of the suite
 │   ├── suite_contract_allow.txt                 the known exceptions of the contract
@@ -236,7 +236,7 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 
 * [The map of the suite](docs/SUITE_MAP.md), [the architecture](docs/ARCHITECTURE.md), [the capability matrix](docs/CAPABILITY_MATRIX.md) and [the conventions](docs/CONVENTIONS.md).
 * [Releasing a version](docs/RELEASING.md), [how the machines are kept up to date](docs/UPDATING.md) and [the reusable validation](docs/REUSABLE_VALIDATION.md).
-* **[User guides](docs/guides/README.md)** (in English): first steps, installing and verifying downloads, workflows, server and clients, nodes and safety, settings and troubleshooting.
+* **[User guides](docs/guides/README.md)** (in eight languages, without review by a native speaker): first steps, installing and verifying downloads, workflows, server and clients, nodes and safety, settings and troubleshooting.
 * **[Tutorials](docs/tutorials/README.md)** (eight languages): from a PCB to the Bungard programs, from a CAD part to a 3D print file, and one plate on the laser and on the CNC. Also: [the server on a CM5](docs/tutorials/TUTORIAL_SERVER_ON_CM5.md), from a release, not yet run on a CM5.
 * The common guides: [panels and menus](docs/DOCKING.md), [settings contract and clients](docs/CLIENT_SYNC.md), [error codes](docs/ERROR_CODES.md), [one Gerber reader](docs/GERBER_MIGRATION.md), [shared data](docs/MATERIALS_DATA.md), [release chain and CI lessons](docs/RELEASE_CHAIN.md), [design rules](docs/DESIGN_RULES.md), [the five documents of a repository](docs/DOCS_TEMPLATE.md), [the glossary](docs/GLOSSARY.md), [the `.eh3d` project](docs/PROJECT_FILE.md) and [the PHOENIX family](docs/PHOENIX_FAMILY.md).
 * [Using the shared crates from another repository](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): the sibling folders, the path and version line, the tags the CI builds against and `min_common`.

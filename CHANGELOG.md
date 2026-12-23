@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Documentation
 
+- **The user guides are in eight languages** (`docs/guides/`, and the index of the tutorials), without review by a native speaker. The code blocks are those of the English page, every page has a line with the eight languages at the top, and a translated page or tutorial links to pages of its own language. `tools/test_guides.py` checks that each guide and tutorial exists in the eight, with the same code blocks (but for the value of `--lang`), headings and table rows.
+
+- **The user guides were read against the code and the releases:** many releases carry a `SHA256SUMS` file, which is not signed (the guide of installing said there was none); DRILLPRO and ROUTEPRO both publish `console` packages; ISOCAM also needs GERBERVIEWER beside it when built from source; EH3D-HYDRA-BRIDGE has a proposed contract and no adapter; and the node repositories have a user manual and a wiring guide in eight languages.
+
 - **A tutorial to install the server on a Raspberry Pi CM5 from a release** (`docs/tutorials/TUTORIAL_SERVER_ON_CM5.md`, in eight languages, without review by a native speaker): the check of the system (the program of the release needs glibc 2.39), the download and its signatures, the service, the first administrator, the web panel, the network, the backups and the updates. It is written from the code and the deployment files of the server and **has not been run on a CM5**. The guide of the server and its clients links to it and now says that the release packages have serial port support.
 
 ### Fixed

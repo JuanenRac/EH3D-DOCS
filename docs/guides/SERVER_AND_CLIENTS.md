@@ -1,5 +1,7 @@
 # The server and its clients
 
+[English](SERVER_AND_CLIENTS.md) · [Español](SERVER_AND_CLIENTS_spa.md) · [Deutsch](SERVER_AND_CLIENTS_deu.md) · [Français](SERVER_AND_CLIENTS_fra.md) · [Italiano](SERVER_AND_CLIENTS_ita.md) · [日本語](SERVER_AND_CLIENTS_jpn.md) · [中文](SERVER_AND_CLIENTS_zho.md) · [Português](SERVER_AND_CLIENTS_por.md)
+
 EH3D-SERVER keeps users, machines and jobs, runs jobs on the machines and tells every client how they go. It is optional. **It has been tested against a simulator; no machine has been run through it, and it has not been installed on a real CM5 as these pages describe.** The reference documents are in that repository: `docs/DEPLOY.md` (install), `docs/API.md` (behaviour), `docs/openapi.yaml` (routes) and `docs/AUTH.md` (logins).
 
 ## 1. Start it

@@ -1,5 +1,7 @@
 # Installing a release and checking the download
 
+[English](INSTALL_AND_VERIFY.md) · [Español](INSTALL_AND_VERIFY_spa.md) · [Deutsch](INSTALL_AND_VERIFY_deu.md) · [Français](INSTALL_AND_VERIFY_fra.md) · [Italiano](INSTALL_AND_VERIFY_ita.md) · [日本語](INSTALL_AND_VERIFY_jpn.md) · [中文](INSTALL_AND_VERIFY_zho.md) · [Português](INSTALL_AND_VERIFY_por.md)
+
 ## What a release holds
 
 | File | What it is |
@@ -9,8 +11,9 @@
 | `<package>.sig` | an OpenSSH signature of that package: it shows who made it (the Android app has none of its own, the record signs it) |
 | `eh3d-release.json` | the record: the repository, the version and every file with its architecture, size and SHA-256 |
 | `eh3d-release.json.sig` | the signature of the record |
+| `SHA256SUMS` | in many releases, not in all: the SHA-256 of the other files of the release in one list |
 
-There is no `SHA256SUMS` file to look for: each package has its own `.sha256`, and the record lists them all. Releases published before the record existed have only the `.sha256` and `.sig` of each file.
+Each package has its own `.sha256`, and the record lists them all. `SHA256SUMS` is not signed: like a `.sha256` it shows only that a file arrived whole, so it does not replace the check of the signatures below. Releases published before the record existed have only the `.sha256` and `.sig` of each file.
 
 ## Which package
 
@@ -22,7 +25,7 @@ There is no `SHA256SUMS` file to look for: each package has its own `.sha256`, a
 | macOS on Apple silicon (Intel) | `macos-arm64.tar.gz` (`macos-x86_64.tar.gz`) |
 | a node or touch screen | `-complete.bin` for the first flash by cable, `-app.bin` for an update from the node's panel; the name also says which board (`s3-eth`, `s3-wifi`, `p4`) |
 
-Not every repository publishes every system. DRILLPRO also publishes `console` packages that run in a terminal.
+Not every repository publishes every system. DRILLPRO and ROUTEPRO also publish `console` packages that run in a terminal.
 
 ## Check it
 

@@ -8,7 +8,7 @@ Haga una caja para electrónica con EH3D-PHOENIX-CAD, divídala en una bandeja y
 
 ## Antes de empezar
 
-Descargue los dos paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (en inglés). Ejecute cada programa desde su carpeta o dé la ruta completa (en Windows PowerShell, `.\nombre`). Todas las órdenes aceptan `--lang en|es|de|fr|it|ja|zh|pt`; aquí se usa `en` para que los mensajes citados sean exactos.
+Descargue los dos paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_spa.md) (en inglés). Ejecute cada programa desde su carpeta o dé la ruta completa (en Windows PowerShell, `.\nombre`). Todas las órdenes aceptan `--lang en|es|de|fr|it|ja|zh|pt`; aquí se usa `en` para que los mensajes citados sean exactos.
 
 ## 1. Crear un proyecto
 

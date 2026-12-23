@@ -8,7 +8,7 @@ Crea un contenitore per elettronica con EH3D-PHOENIX-CAD, dividilo in una vasche
 
 ## Prima di cominciare
 
-Scarica i due pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (in inglese). Avvia ogni programma dalla sua cartella o con il percorso completo (in Windows PowerShell, `.\nome`). Tutti i comandi accettano `--lang en|es|de|fr|it|ja|zh|pt`; qui si usa `en` perché i messaggi citati siano esatti.
+Scarica i due pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_ita.md) (in inglese). Avvia ogni programma dalla sua cartella o con il percorso completo (in Windows PowerShell, `.\nome`). Tutti i comandi accettano `--lang en|es|de|fr|it|ja|zh|pt`; qui si usa `en` perché i messaggi citati siano esatti.
 
 ## 1. Creare un progetto
 

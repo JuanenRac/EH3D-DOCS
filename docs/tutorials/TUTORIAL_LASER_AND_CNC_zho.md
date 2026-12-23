@@ -8,7 +8,7 @@
 
 ## 开始之前
 
-下载安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md)（英文）。激光安装包自带本文使用的 `examples` 目录（`plate.svg`、`plate.dxf`、`plate.cfg`、`safety.cfg`）；CNC 部分也使用其中的 `plate.dxf`。在包含 `examples` 的目录中运行命令，程序放在 `PATH` 中或写完整路径。
+下载安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_zho.md)（英文）。激光安装包自带本文使用的 `examples` 目录（`plate.svg`、`plate.dxf`、`plate.cfg`、`safety.cfg`）；CNC 部分也使用其中的 `plate.dxf`。在包含 `examples` 的目录中运行命令，程序放在 `PATH` 中或写完整路径。
 
 激光需要封闭罩、对应波长的护目镜、抽风和专人看守。CNC 需要防护装置、急停和夹紧的工件。本套件的任何软件都不是安全系统。
 

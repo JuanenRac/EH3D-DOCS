@@ -8,7 +8,7 @@ Vous créez un boîtier électronique avec EH3D-PHOENIX-CAD, le divisez en un ba
 
 ## Avant de commencer
 
-Téléchargez les deux paquets et vérifiez-les : [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (en anglais). Lancez chaque programme depuis son dossier ou avec son chemin complet (sous Windows PowerShell, `.\nom`). Toutes les commandes acceptent `--lang en|es|de|fr|it|ja|zh|pt` ; on utilise ici `en` pour que les messages cités soient exacts.
+Téléchargez les deux paquets et vérifiez-les : [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_fra.md) (en anglais). Lancez chaque programme depuis son dossier ou avec son chemin complet (sous Windows PowerShell, `.\nom`). Toutes les commandes acceptent `--lang en|es|de|fr|it|ja|zh|pt` ; on utilise ici `en` pour que les messages cités soient exacts.
 
 ## 1. Créer un projet
 

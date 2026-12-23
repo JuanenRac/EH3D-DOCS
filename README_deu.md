@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.9` |
 | Reifegrad | Funktionsfähig |
-| Tests | 664 |
+| Tests | 670 |
 | Technologie-Stack | Markdown, mit Python-3.10+-Werkzeugen |
 | Auf echter Hardware | Nicht zutreffend: Dokumentation |
 
@@ -51,7 +51,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Links zwischen den Dokumenten und die Tests der Werkzeuge laufen in der CI und bestehen. |
-| Tests | 🟠 | 664 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
+| Tests | 🟠 | 670 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
 | Vertrag der Suite | 🟡 | Der Vertrag zwischen den Repositories liest jedes Manifest mit dem Parser des Updaters und meldet Abweichungen (Ports, README-Sprachen, gemeinsame Werkzeuge, Issue-Formulare); er läuft täglich in der CI: Eine Karte, die hinter einem veröffentlichten Release zurückliegt, lässt den Lauf fehlschlagen, alles andere sind Warnungen, und die Repositories, die er nennt, werden eines nach dem anderen nachgezogen. |
 | Werkzeuge für Version und Veröffentlichung | 🟠 | Die Skripte, die eine Version erhöhen, die Notizen schreiben und eine Veröffentlichung prüfen, und der wiederverwendbare Validierungs-Workflow sind an Spielzeug-Repositories getestet; noch kein Repository hat damit eine Version veröffentlicht. |
 | Arbeitsbereich und neue Repositories | 🟠 | Die Skripte, die auflisten und klonen, was ein Repository braucht, und die ein neues Repository anlegen, sind an Spielzeug-Repositories in einem temporären Ordner getestet; keines hat bisher einen echten Arbeitsbereich eingerichtet oder ein echtes Repository angelegt. |
@@ -139,7 +139,7 @@ Zum Lesen der Dokumente beginne mit [der Karte der Suite](docs/SUITE_MAP.md).
 
 ## 🧪 Tests
 
-Die Werkzeuge haben 664 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
+Die Werkzeuge haben 670 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -181,7 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              die Namen der Suite, je eine Zeile
 │   ├── PROJECT_FILE.md                          das .eh3d-Projekt: Zweige, Anhänge, Betrachter und Signaturen
 │   ├── PHOENIX_FAMILY.md                        die PHOENIX-Programme: Farbe, Über-Fenster, zuletzt verwendet
-│   ├── guides/                                  Anleitungen: Installation, Nutzung, Server
+│   ├── guides/                                  Anleitungen: Nutzung, Server, 8 Sprachen
 │   ├── tutorials/                               Anleitungen von Anfang bis Ende, 8 Sprachen
 │   ├── suite.json                               die Konstanten der Suite
 │   ├── suite_contract_allow.txt                 die bekannten Ausnahmen des Vertrags
@@ -236,7 +236,7 @@ README und Texte gibt es auf Englisch, Spanisch, Französisch, Italienisch, Deut
 
 * [Die Karte der Suite](docs/SUITE_MAP.md), [die Architektur](docs/ARCHITECTURE.md), [die Fähigkeitsmatrix](docs/CAPABILITY_MATRIX.md) und [die Konventionen](docs/CONVENTIONS.md).
 * [Eine Version veröffentlichen](docs/RELEASING.md), [wie die Maschinen aktuell gehalten werden](docs/UPDATING.md) und [die wiederverwendbare Validierung](docs/REUSABLE_VALIDATION.md).
-* **[Benutzeranleitungen](docs/guides/README.md)** (auf Englisch): erste Schritte, Downloads installieren und prüfen, Arbeitsabläufe, Server und Clients, Knoten und Sicherheit, Einstellungen und Fehlersuche.
+* **[Benutzeranleitungen](docs/guides/README.md)** (in acht Sprachen, ohne Prüfung durch Muttersprachler): erste Schritte, Downloads installieren und prüfen, Arbeitsabläufe, Server und Clients, Knoten und Sicherheit, Einstellungen und Fehlersuche.
 * **[Tutorials](docs/tutorials/README.md)** (acht Sprachen): von der Leiterplatte zu den Bungard-Programmen, vom CAD-Teil zur 3D-Druckdatei und eine Platte auf Laser und CNC. Außerdem: [der Server auf einem CM5](docs/tutorials/TUTORIAL_SERVER_ON_CM5_deu.md), aus einem Release, noch nicht auf einem CM5 ausgeführt.
 * Die gemeinsamen Leitfäden: [Panels und Menüs](docs/DOCKING.md), [Einstellungsvertrag und Clients](docs/CLIENT_SYNC.md), [Fehlercodes](docs/ERROR_CODES.md), [ein Gerber-Leser](docs/GERBER_MIGRATION.md), [gemeinsame Daten](docs/MATERIALS_DATA.md), [Release-Kette und CI-Lehren](docs/RELEASE_CHAIN.md), [Entwurfsregeln](docs/DESIGN_RULES.md), [die fünf Dokumente eines Repositorys](docs/DOCS_TEMPLATE.md), [das Glossar](docs/GLOSSARY.md), [das `.eh3d`-Projekt](docs/PROJECT_FILE.md) und [die PHOENIX-Familie](docs/PHOENIX_FAMILY.md).
 * [Die gemeinsamen Crates aus einem anderen Repository verwenden](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): die Nachbarordner, die Zeile mit Pfad und Version, die Tags, gegen die die CI baut, und `min_common`.

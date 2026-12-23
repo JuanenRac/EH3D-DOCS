@@ -8,7 +8,7 @@ Faça uma caixa para eletrónica com o EH3D-PHOENIX-CAD, divida-a num tabuleiro 
 
 ## Antes de começar
 
-Descarregue os dois pacotes e verifique-os: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (em inglês). Execute cada programa a partir da sua pasta ou com o caminho completo (no Windows PowerShell, `.\nome`). Todos os comandos aceitam `--lang en|es|de|fr|it|ja|zh|pt`; aqui usa-se `en` para que as mensagens citadas sejam exatas.
+Descarregue os dois pacotes e verifique-os: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_por.md) (em inglês). Execute cada programa a partir da sua pasta ou com o caminho completo (no Windows PowerShell, `.\nome`). Todos os comandos aceitam `--lang en|es|de|fr|it|ja|zh|pt`; aqui usa-se `en` para que as mensagens citadas sejam exatas.
 
 ## 1. Criar um projeto
 

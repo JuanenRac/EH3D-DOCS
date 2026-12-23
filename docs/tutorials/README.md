@@ -1,5 +1,7 @@
 # Tutorials
 
+[English](README.md) · [Español](README_spa.md) · [Deutsch](README_deu.md) · [Français](README_fra.md) · [Italiano](README_ita.md) · [日本語](README_jpn.md) · [中文](README_zho.md) · [Português](README_por.md)
+
 Jobs from start to end, with the command of every step. In the three jobs of the programs, each command was run with the published releases named in the tutorial, without any machine: **nothing has been drilled, milled, printed or burnt**. The commands of the installation of the server on a CM5 come from its code and have not been run on a CM5. The translations have not been reviewed by a native speaker.
 
 | Tutorial | English | Español | Deutsch | Français | Italiano | 日本語 | 中文 | Português |

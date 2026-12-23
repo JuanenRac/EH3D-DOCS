@@ -1,5 +1,7 @@
 # From a board to the machine files
 
+[English](WORKFLOW_PCB.md) · [Español](WORKFLOW_PCB_spa.md) · [Deutsch](WORKFLOW_PCB_deu.md) · [Français](WORKFLOW_PCB_fra.md) · [Italiano](WORKFLOW_PCB_ita.md) · [日本語](WORKFLOW_PCB_jpn.md) · [中文](WORKFLOW_PCB_zho.md) · [Português](WORKFLOW_PCB_por.md)
+
 The steps below chain the programs of the suite. Each command comes from the program's own documentation, but **the whole chain has never been run from end to end, nothing made this way has been milled, drilled, cut or assembled, and no other tool has opened the Gerber and drill files of PHOENIX-PCB.** Check every file before the next step. Replace names in capitals with your own.
 
 A worked example with a small board is in the [tutorial from a PCB to the Bungard programs](../tutorials/TUTORIAL_PCB_TO_BUNGARD.md).

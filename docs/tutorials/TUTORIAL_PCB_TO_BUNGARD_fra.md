@@ -8,7 +8,7 @@ Vous menez une petite carte (30 mm sur 20 mm, deux résistances, un via) du fich
 
 ## Avant de commencer
 
-* Téléchargez les paquets et vérifiez-les : [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (en anglais). Lancez chaque programme depuis le dossier où vous l'avez décompressé ou donnez son chemin complet. Sous Windows PowerShell, un programme du dossier courant s'écrit `.\nom`.
+* Téléchargez les paquets et vérifiez-les : [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_fra.md) (en anglais). Lancez chaque programme depuis le dossier où vous l'avez décompressé ou donnez son chemin complet. Sous Windows PowerShell, un programme du dossier courant s'écrit `.\nom`.
 * La carte d'exemple est `examples/tutorials/kicad/demo.kicad_pcb` du dépôt EH3D-PHOENIX-PCB, avec le fichier de règles `examples/tutorials/rules_relaxed.json`. Ils ne sont pas dans le paquet publié : prenez-les dans le dépôt. Les commandes supposent qu'ils sont dans votre dossier de travail.
 
 ## 1. Vérifier la carte et écrire les fichiers de fabrication
@@ -92,4 +92,4 @@ Un ordre raisonnable à la machine est perçage, isolation, contour, sans dépla
 
 ## Avant une vraie machine
 
-Les programmes démarrent sur un simulateur. Une vraie machine se choisit dans le fichier `machine.cfg` (copiez `machine.cfg.example`) et dès lors **Démarrer déplace la machine**. Lisez le `GUIDE_fra.txt` du paquet et [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY.md). Essayez d'abord sans outil dans la broche, la main près de l'interrupteur : les programmes ne sont pas un système de sécurité. Le protocole série a déplacé les axes d'une Bungard CCD MTC ; aucun travail de perçage ou de fraisage n'y a tourné.
+Les programmes démarrent sur un simulateur. Une vraie machine se choisit dans le fichier `machine.cfg` (copiez `machine.cfg.example`) et dès lors **Démarrer déplace la machine**. Lisez le `GUIDE_fra.txt` du paquet et [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_fra.md). Essayez d'abord sans outil dans la broche, la main près de l'interrupteur : les programmes ne sont pas un système de sécurité. Le protocole série a déplacé les axes d'une Bungard CCD MTC ; aucun travail de perçage ou de fraisage n'y a tourné.

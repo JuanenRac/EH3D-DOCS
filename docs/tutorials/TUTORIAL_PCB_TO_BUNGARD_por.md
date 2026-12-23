@@ -8,7 +8,7 @@ Leve uma placa pequena (30 mm por 20 mm, duas resistências, uma via) do ficheir
 
 ## Antes de começar
 
-* Descarregue os pacotes e verifique-os: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (em inglês). Execute cada programa a partir da pasta onde o descomprimiu ou indique o caminho completo. No Windows PowerShell um programa da pasta atual escreve-se `.\nome`.
+* Descarregue os pacotes e verifique-os: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_por.md) (em inglês). Execute cada programa a partir da pasta onde o descomprimiu ou indique o caminho completo. No Windows PowerShell um programa da pasta atual escreve-se `.\nome`.
 * A placa de exemplo é `examples/tutorials/kicad/demo.kicad_pcb` do repositório EH3D-PHOENIX-PCB, com o ficheiro de regras `examples/tutorials/rules_relaxed.json`. Não vêm no pacote publicado: obtenha-os no repositório. Os comandos partem do princípio de que estão na pasta de trabalho.
 
 ## 1. Verificar a placa e escrever os ficheiros de fabrico
@@ -92,4 +92,4 @@ Uma ordem sensata na máquina é furos, isolamento, contorno, sem mover a placa 
 
 ## Antes de uma máquina real
 
-Os programas arrancam num simulador. A máquina real escolhe-se no ficheiro `machine.cfg` (copie `machine.cfg.example`) e a partir daí **Iniciar move a máquina**. Leia o `GUIDE_por.txt` do pacote e [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY.md). Experimente primeiro sem ferramenta no fuso e com a mão junto ao interruptor: os programas não são um sistema de segurança. O protocolo série moveu os eixos de uma Bungard CCD MTC; não correu nela nenhum trabalho de furação ou fresagem.
+Os programas arrancam num simulador. A máquina real escolhe-se no ficheiro `machine.cfg` (copie `machine.cfg.example`) e a partir daí **Iniciar move a máquina**. Leia o `GUIDE_por.txt` do pacote e [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_por.md). Experimente primeiro sem ferramenta no fuso e com a mão junto ao interruptor: os programas não são um sistema de segurança. O protocolo série moveu os eixos de uma Bungard CCD MTC; não correu nela nenhum trabalho de furação ou fresagem.

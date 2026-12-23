@@ -8,7 +8,7 @@
 
 ## 始める前に
 
-* パッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md)（英語）。展開したフォルダーから実行するか、フルパスを指定します。Windows PowerShell では現在のフォルダーのプログラムを `.\name` と書きます。
+* パッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_jpn.md)（英語）。展開したフォルダーから実行するか、フルパスを指定します。Windows PowerShell では現在のフォルダーのプログラムを `.\name` と書きます。
 * サンプル基板は EH3D-PHOENIX-PCB リポジトリの `examples/tutorials/kicad/demo.kicad_pcb`、ルールファイルは `examples/tutorials/rules_relaxed.json` です。どちらも配布パッケージには含まれないので、リポジトリから取得してください。以下のコマンドは作業フォルダーにある前提です。
 
 ## 1. 基板を検査して製造ファイルを書き出す
@@ -92,4 +92,4 @@ routepro outline.plt --lang ja
 
 ## 実機の前に
 
-プログラムはシミュレーターで起動します。実機は `machine.cfg`（`machine.cfg.example` をコピー）で選び、それ以降は **開始で機械が動きます**。パッケージの `GUIDE_jpn.txt` と [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY.md) を読んでください。最初は主軸に工具を付けず、電源スイッチに手を添えて試します。プログラムは安全装置ではありません。シリアルプロトコルで Bungard CCD MTC の軸を動かした実績はありますが、穴あけや切削の作業を実行したことはありません。
+プログラムはシミュレーターで起動します。実機は `machine.cfg`（`machine.cfg.example` をコピー）で選び、それ以降は **開始で機械が動きます**。パッケージの `GUIDE_jpn.txt` と [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_jpn.md) を読んでください。最初は主軸に工具を付けず、電源スイッチに手を添えて試します。プログラムは安全装置ではありません。シリアルプロトコルで Bungard CCD MTC の軸を動かした実績はありますが、穴あけや切削の作業を実行したことはありません。

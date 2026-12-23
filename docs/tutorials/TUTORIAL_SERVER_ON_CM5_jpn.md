@@ -141,7 +141,7 @@ sudo ls -l /var/backups/eh3d-server
 
 ## 9. 機械、ステーション、スマートフォン
 
-[サーバーとクライアント](../guides/SERVER_AND_CLIENTS.md)（英語）に従ってください。最初は `demo` の機械から始めます。
+[サーバーとクライアント](../guides/SERVER_AND_CLIENTS_jpn.md)（英語）に従ってください。最初は `demo` の機械から始めます。
 
 ## 10. Studio からの更新（任意）
 

@@ -1,5 +1,7 @@
 # 3D printing, laser and CNC
 
+[English](WORKFLOW_PRINT_LASER_CNC.md) · [Español](WORKFLOW_PRINT_LASER_CNC_spa.md) · [Deutsch](WORKFLOW_PRINT_LASER_CNC_deu.md) · [Français](WORKFLOW_PRINT_LASER_CNC_fra.md) · [Italiano](WORKFLOW_PRINT_LASER_CNC_ita.md) · [日本語](WORKFLOW_PRINT_LASER_CNC_jpn.md) · [中文](WORKFLOW_PRINT_LASER_CNC_zho.md) · [Português](WORKFLOW_PRINT_LASER_CNC_por.md)
+
 **Nothing on this page has run on a real printer, laser or CNC, and a person has seen the windows of the PHOENIX programs on screen, working well, without checking them item by item.** A file that passes a check of the program is not a file that is safe for your machine.
 
 Worked examples: [from a CAD part to a 3D print file](../tutorials/TUTORIAL_CAD_TO_3DP.md) and [a plate on the laser and on the CNC](../tutorials/TUTORIAL_LASER_AND_CNC.md).
