@@ -8,7 +8,7 @@ Prepare a mesma chapa pequena (com um furo e um painel) para um laser com o EH3D
 
 ## Antes de começar
 
-Descarregue os pacotes e verifique-os: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (em inglês). O pacote do laser traz a pasta `examples` usada aqui (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); a parte CNC usa também o seu `plate.dxf`. Execute os comandos na pasta que contém `examples`, com os programas no `PATH` ou escritos com o caminho completo.
+Descarregue os pacotes e verifique-os: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_por.md) (em inglês). O pacote do laser traz a pasta `examples` usada aqui (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); a parte CNC usa também o seu `plate.dxf`. Execute os comandos na pasta que contém `examples`, com os programas no `PATH` ou escritos com o caminho completo.
 
 Um laser precisa de resguardo fechado, óculos para o seu comprimento de onda, extração e uma pessoa a vigiar. Uma CNC precisa das suas proteções, da paragem de emergência e da peça bem fixa. Nenhum software da suite é um sistema de segurança.
 

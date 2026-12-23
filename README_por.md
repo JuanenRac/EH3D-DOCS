@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.1.9` |
 | Maturidade | Funcional |
-| Testes | 664 |
+| Testes | 670 |
 | Tecnologias | Markdown, com ferramentas em Python 3.10+ |
 | Em hardware real | Não se aplica: documentação |
 
@@ -51,7 +51,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das ligações entre os documentos e os testes das ferramentas correm na CI e passam. |
-| Testes | 🟠 | 664 testes das ferramentas passam num computador, alguns sobre pequenos repositórios de brincar; os documentos e as afirmações que contêm são lidos e verificados à mão e pelos scripts. |
+| Testes | 🟠 | 670 testes das ferramentas passam num computador, alguns sobre pequenos repositórios de brincar; os documentos e as afirmações que contêm são lidos e verificados à mão e pelos scripts. |
 | Contrato da suite | 🟡 | O contrato entre os repositórios lê cada manifesto com o analisador do Updater e avisa dos desvios (portas, idiomas do README, ferramentas partilhadas, formulários de problemas); corre todos os dias na CI: um mapa atrasado face a uma release publicada faz falhar a execução, o resto são avisos, e os repositórios que nomeia são postos em dia um a um. |
 | Ferramentas de versão e publicação | 🟠 | Os scripts que sobem uma versão, escrevem as notas e verificam uma publicação, e o fluxo de validação reutilizável, estão testados em repositórios de brincar; nenhum repositório publicou ainda uma versão com eles. |
 | Espaço de trabalho e repositórios novos | 🟠 | Os scripts que listam e clonam o que um repositório precisa e que criam um repositório novo estão testados em repositórios de brincar numa pasta temporária; nenhum preparou ainda um espaço de trabalho real nem criou um repositório real. |
@@ -139,7 +139,7 @@ Para ler os documentos, comece pelo [mapa da suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testes
 
-As ferramentas têm 664 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório (`tools/ci_validate.py`), a das ligações entre os documentos (`tools/check_links.py`), as verificações das duas imagens e esses testes; um fluxo diário executa o contrato da suite. Os documentos não têm mais testes do que esses: o que afirmam é mantido honesto pela matriz de capacidades e pela leitura. A CI mede ainda quanto do código das ferramentas é executado por esses testes e falha abaixo de 85 %.
+As ferramentas têm 670 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório (`tools/ci_validate.py`), a das ligações entre os documentos (`tools/check_links.py`), as verificações das duas imagens e esses testes; um fluxo diário executa o contrato da suite. Os documentos não têm mais testes do que esses: o que afirmam é mantido honesto pela matriz de capacidades e pela leitura. A CI mede ainda quanto do código das ferramentas é executado por esses testes e falha abaixo de 85 %.
 
 ## 🏗️ Compilação e publicação
 
@@ -181,7 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              os nomes da suite, uma linha cada
 │   ├── PROJECT_FILE.md                          o projeto .eh3d: ramos, anexos, visualizador e assinaturas
 │   ├── PHOENIX_FAMILY.md                        os programas PHOENIX: cor, janela Acerca de e recentes
-│   ├── guides/                                  guias: instalar, usar, servidor, segurança
+│   ├── guides/                                  guias: instalar, usar, servidor, 8 idiomas
 │   ├── tutorials/                               tutoriais do início ao fim, 8 idiomas
 │   ├── suite.json                               as constantes da suite
 │   ├── suite_contract_allow.txt                 as exceções conhecidas do contrato
@@ -236,7 +236,7 @@ O README e os textos existem em inglês, espanhol, francês, italiano, alemão, 
 
 * [O mapa da suite](docs/SUITE_MAP.md), [a arquitetura](docs/ARCHITECTURE.md), [a matriz de capacidades](docs/CAPABILITY_MATRIX.md) e [as convenções](docs/CONVENTIONS.md).
 * [Publicar uma versão](docs/RELEASING.md), [como as máquinas são mantidas atualizadas](docs/UPDATING.md) e [a validação reutilizável](docs/REUSABLE_VALIDATION.md).
-* **[Guias do utilizador](docs/guides/README.md)** (em inglês): primeiros passos, instalar e verificar as transferências, fluxos de trabalho, servidor e clientes, nós e segurança, definições e resolução de problemas.
+* **[Guias do utilizador](docs/guides/README.md)** (em oito idiomas, sem revisão de um falante nativo): primeiros passos, instalar e verificar as transferências, fluxos de trabalho, servidor e clientes, nós e segurança, definições e resolução de problemas.
 * **[Tutoriais](docs/tutorials/README.md)** (em oito línguas): de um circuito impresso aos programas Bungard, de uma peça CAD a um ficheiro de impressão 3D e uma chapa no laser e na CNC. Também: [o servidor num CM5](docs/tutorials/TUTORIAL_SERVER_ON_CM5_por.md), a partir de uma release, ainda não executado num CM5.
 * Os guias comuns: [painéis e menus](docs/DOCKING.md), [contrato das definições e clientes](docs/CLIENT_SYNC.md), [códigos de erro](docs/ERROR_CODES.md), [um só leitor de Gerber](docs/GERBER_MIGRATION.md), [dados comuns](docs/MATERIALS_DATA.md), [cadeia de publicação e lições do CI](docs/RELEASE_CHAIN.md), [regras de projeto](docs/DESIGN_RULES.md), [os cinco documentos de um repositório](docs/DOCS_TEMPLATE.md), [o glossário](docs/GLOSSARY.md), [o projeto `.eh3d`](docs/PROJECT_FILE.md) e [a família PHOENIX](docs/PHOENIX_FAMILY.md).
 * [Usar os crates partilhados a partir de outro repositório](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): as pastas vizinhas, a linha de caminho e versão, as etiquetas contra as quais a CI compila e o `min_common`.

@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.1.9` |
 | 成熟度 | 可用 |
-| 测试 | 664 |
+| 测试 | 670 |
 | 技术栈 | Markdown，附带 Python 3.10+ 工具 |
 | 真实硬件 | 不适用：文档 |
 
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 仓库检查 | 🟡 | 仓库检查、文档之间的链接检查以及工具的测试都在 CI 中运行并通过。 |
-| 测试 | 🟠 | 工具的 664 个测试在计算机上通过，其中一些在小型玩具仓库上运行；文档及其中的说法靠手工和脚本阅读与核对。 |
+| 测试 | 🟠 | 工具的 670 个测试在计算机上通过，其中一些在小型玩具仓库上运行；文档及其中的说法靠手工和脚本阅读与核对。 |
 | 套件契约 | 🟡 | 仓库之间的契约用 Updater 的解析器读取每个清单，并对偏差发出警告（端口、README 语言、共享工具、问题表单）；它每天在 CI 中运行：地图落后于已发布的版本会使运行失败，其余只是警告，被点名的仓库会逐个更新。 |
 | 版本与发布工具 | 🟠 | 提升版本、撰写说明和检查发布的脚本，以及可复用的验证工作流，都在玩具仓库上测试过；还没有任何仓库用它们发布过版本。 |
 | 工作区与新仓库 | 🟠 | 列出并克隆仓库所需内容的脚本和创建新仓库的脚本，都在临时文件夹中的玩具仓库上测试过；两者都还没有建立过真实的工作区或创建过真实的仓库。 |
@@ -139,7 +139,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 测试
 
-工具有 664 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查（`tools/ci_validate.py`）、文档之间的链接检查（`tools/check_links.py`）、两张图片的检查和这些测试；每日工作流运行套件契约。文档本身除此之外没有测试：它们的说法靠能力矩阵和人工阅读来保持诚实。CI 还会测量这些测试执行了工具代码的多少，低于 85% 即失败。
+工具有 670 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查（`tools/ci_validate.py`）、文档之间的链接检查（`tools/check_links.py`）、两张图片的检查和这些测试；每日工作流运行套件契约。文档本身除此之外没有测试：它们的说法靠能力矩阵和人工阅读来保持诚实。CI 还会测量这些测试执行了工具代码的多少，低于 85% 即失败。
 
 ## 🏗️ 构建与发布
 
@@ -181,7 +181,7 @@ EH3D-DOCS/
 │   ├── GLOSSARY.md                              套件中的名称，每个一行
 │   ├── PROJECT_FILE.md                          .eh3d 项目：分支、附件、查看器和签名
 │   ├── PHOENIX_FAMILY.md                        PHOENIX 程序：颜色、“关于”窗口和最近项目
-│   ├── guides/                                  用户指南：入门、安装、流程、服务器、安全、故障排除
+│   ├── guides/                                  用户指南：安装、流程、服务器、安全，8 种语言
 │   ├── tutorials/                               从头到尾的教程，8 种语言
 │   ├── suite.json                               套件常量
 │   ├── suite_contract_allow.txt                 契约的已知例外
@@ -236,7 +236,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 
 * [套件地图](docs/SUITE_MAP.md)、[架构](docs/ARCHITECTURE.md)、[能力矩阵](docs/CAPABILITY_MATRIX.md)和[约定](docs/CONVENTIONS.md)。
 * [发布版本](docs/RELEASING.md)、[机器如何保持更新](docs/UPDATING.md)和[可复用的验证](docs/REUSABLE_VALIDATION.md)。
-* **[用户指南](docs/guides/README.md)**（英文）：入门、安装并校验下载文件、工作流程、服务器与客户端、节点与安全、设置和故障排除。
+* **[用户指南](docs/guides/README.md)**（八种语言，未经母语者审校）：入门、安装并校验下载文件、工作流程、服务器与客户端、节点与安全、设置和故障排除。
 * **[教程](docs/tutorials/README.md)**（8 种语言）：从电路板到 Bungard 程序、从 CAD 零件到 3D 打印文件、用激光和 CNC 加工一块板。另有[在 CM5 上运行服务器](docs/tutorials/TUTORIAL_SERVER_ON_CM5_zho.md)（从发布版安装，尚未在 CM5 上执行过）。
 * 通用指南：[面板与菜单](docs/DOCKING.md)、[设置契约与客户端](docs/CLIENT_SYNC.md)、[错误代码](docs/ERROR_CODES.md)、[统一的 Gerber 读取器](docs/GERBER_MIGRATION.md)、[共用数据](docs/MATERIALS_DATA.md)、[发布链与 CI 经验](docs/RELEASE_CHAIN.md)、[设计规则](docs/DESIGN_RULES.md)、[仓库的五份文档](docs/DOCS_TEMPLATE.md)、[术语表](docs/GLOSSARY.md)、[`.eh3d` 项目](docs/PROJECT_FILE.md)和 [PHOENIX 系列](docs/PHOENIX_FAMILY.md)。
 * [从其他仓库使用共享 crate](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md)：相邻文件夹、路径与版本行、CI 构建所用的标签以及 `min_common`。

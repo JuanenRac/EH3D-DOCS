@@ -141,7 +141,7 @@ sudo ls -l /var/backups/eh3d-server
 
 ## 9. 机器、工作站和手机
 
-请按照[服务器与客户端](../guides/SERVER_AND_CLIENTS.md)（英文）操作。先从 `demo` 机器开始。
+请按照[服务器与客户端](../guides/SERVER_AND_CLIENTS_zho.md)（英文）操作。先从 `demo` 机器开始。
 
 ## 10. 从 Studio 更新（可选）
 

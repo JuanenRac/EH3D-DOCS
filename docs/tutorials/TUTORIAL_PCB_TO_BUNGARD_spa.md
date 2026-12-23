@@ -8,7 +8,7 @@ Lleva una placa pequeña (30 mm por 20 mm, dos resistencias, una vía) desde el 
 
 ## Antes de empezar
 
-* Descargue los paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (en inglés). Ejecute cada programa desde la carpeta donde lo descomprimió o dé la ruta completa. En Windows PowerShell un programa de la carpeta actual se escribe `.\nombre`.
+* Descargue los paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_spa.md) (en inglés). Ejecute cada programa desde la carpeta donde lo descomprimió o dé la ruta completa. En Windows PowerShell un programa de la carpeta actual se escribe `.\nombre`.
 * La placa de ejemplo es `examples/tutorials/kicad/demo.kicad_pcb` del repositorio EH3D-PHOENIX-PCB, con el fichero de reglas `examples/tutorials/rules_relaxed.json`. No van dentro del paquete publicado: cójalos del repositorio. Las órdenes suponen que están en la carpeta de trabajo.
 
 ## 1. Comprobar la placa y escribir los ficheros de fabricación
@@ -92,4 +92,4 @@ Un orden razonable en la máquina es taladros, aislamiento y contorno, sin mover
 
 ## Antes de una máquina real
 
-Los programas arrancan en simulador. La máquina real se elige en el fichero `machine.cfg` (copie `machine.cfg.example`) y desde entonces **Iniciar mueve la máquina**. Lea el `GUIDE_spa.txt` del paquete y [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY.md). Pruebe primero sin herramienta en el husillo y con la mano cerca del interruptor: los programas no son un sistema de seguridad. El protocolo serie ha movido los ejes de una Bungard CCD MTC; no se ha hecho en ella ningún trabajo de taladrado ni de fresado.
+Los programas arrancan en simulador. La máquina real se elige en el fichero `machine.cfg` (copie `machine.cfg.example`) y desde entonces **Iniciar mueve la máquina**. Lea el `GUIDE_spa.txt` del paquete y [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_spa.md). Pruebe primero sin herramienta en el husillo y con la mano cerca del interruptor: los programas no son un sistema de seguridad. El protocolo serie ha movido los ejes de una Bungard CCD MTC; no se ha hecho en ella ningún trabajo de taladrado ni de fresado.

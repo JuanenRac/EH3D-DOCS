@@ -8,7 +8,7 @@ Sie erstellen mit EH3D-PHOENIX-CAD ein Elektronikgehäuse, teilen es in eine Wan
 
 ## Vorbereitung
 
-Laden Sie beide Pakete herunter und prüfen Sie sie: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (englisch). Starten Sie jedes Programm aus seinem Ordner oder mit vollem Pfad (in Windows PowerShell `.\name`). Alle Befehle nehmen `--lang en|es|de|fr|it|ja|zh|pt`; hier wird `en` benutzt, damit die zitierten Meldungen genau stimmen.
+Laden Sie beide Pakete herunter und prüfen Sie sie: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_deu.md) (englisch). Starten Sie jedes Programm aus seinem Ordner oder mit vollem Pfad (in Windows PowerShell `.\name`). Alle Befehle nehmen `--lang en|es|de|fr|it|ja|zh|pt`; hier wird `en` benutzt, damit die zitierten Meldungen genau stimmen.
 
 ## 1. Projekt anlegen
 

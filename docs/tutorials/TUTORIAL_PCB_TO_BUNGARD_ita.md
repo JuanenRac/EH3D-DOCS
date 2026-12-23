@@ -8,7 +8,7 @@ Porta una piccola scheda (30 mm per 20 mm, due resistenze, un via) dal file di p
 
 ## Prima di cominciare
 
-* Scarica i pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (in inglese). Avvia ogni programma dalla cartella in cui l'hai decompresso o indica il percorso completo. In Windows PowerShell un programma nella cartella corrente si scrive `.\nome`.
+* Scarica i pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_ita.md) (in inglese). Avvia ogni programma dalla cartella in cui l'hai decompresso o indica il percorso completo. In Windows PowerShell un programma nella cartella corrente si scrive `.\nome`.
 * La scheda di esempio è `examples/tutorials/kicad/demo.kicad_pcb` del repository EH3D-PHOENIX-PCB, con il file di regole `examples/tutorials/rules_relaxed.json`. Non sono nel pacchetto pubblicato: prendili dal repository. I comandi presumono che siano nella cartella di lavoro.
 
 ## 1. Controllare la scheda e scrivere i file di produzione
@@ -92,4 +92,4 @@ Un ordine sensato alla macchina è fori, isolamento, contorno, senza muovere la 
 
 ## Prima di una macchina vera
 
-I programmi partono in simulazione. La macchina vera si sceglie nel file `machine.cfg` (copia `machine.cfg.example`) e da quel momento **Avvia muove la macchina**. Leggi `GUIDE_ita.txt` del pacchetto e [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY.md). Prova prima senza utensile nel mandrino e con la mano vicino all'interruttore: i programmi non sono un sistema di sicurezza. Il protocollo seriale ha mosso gli assi di una Bungard CCD MTC; nessun lavoro di foratura o fresatura vi è girato.
+I programmi partono in simulazione. La macchina vera si sceglie nel file `machine.cfg` (copia `machine.cfg.example`) e da quel momento **Avvia muove la macchina**. Leggi `GUIDE_ita.txt` del pacchetto e [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_ita.md). Prova prima senza utensile nel mandrino e con la mano vicino all'interruttore: i programmi non sono un sistema di sicurezza. Il protocollo seriale ha mosso gli assi di una Bungard CCD MTC; nessun lavoro di foratura o fresatura vi è girato.

@@ -8,7 +8,7 @@ EH3D-PHOENIX-CAD で電子機器用ケースを作り、トレイと平らなふ
 
 ## 始める前に
 
-2 つのパッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md)（英語）。各プログラムはそのフォルダーから実行するかフルパスを指定します（Windows PowerShell では `.\name`）。全コマンドで `--lang en|es|de|fr|it|ja|zh|pt` が使えます。引用するメッセージを正確にするため、ここでは `en` を使います。
+2 つのパッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_jpn.md)（英語）。各プログラムはそのフォルダーから実行するかフルパスを指定します（Windows PowerShell では `.\name`）。全コマンドで `--lang en|es|de|fr|it|ja|zh|pt` が使えます。引用するメッセージを正確にするため、ここでは `en` を使います。
 
 ## 1. プロジェクトを作る
 

@@ -1,6 +1,8 @@
 # User guides
 
-Guides for the person who wants to use the suite. The reference pages one level up ([SUITE_MAP.md](../SUITE_MAP.md), [CAPABILITY_MATRIX.md](../CAPABILITY_MATRIX.md), [ARCHITECTURE.md](../ARCHITECTURE.md)) describe what exists; these say how to go about using it. The guides are written in English only.
+[English](README.md) · [Español](README_spa.md) · [Deutsch](README_deu.md) · [Français](README_fra.md) · [Italiano](README_ita.md) · [日本語](README_jpn.md) · [中文](README_zho.md) · [Português](README_por.md)
+
+Guides for the person who wants to use the suite. The reference pages one level up ([SUITE_MAP.md](../SUITE_MAP.md), [CAPABILITY_MATRIX.md](../CAPABILITY_MATRIX.md), [ARCHITECTURE.md](../ARCHITECTURE.md)) describe what exists; these say how to go about using it. Each guide is also in Spanish, German, French, Italian, Japanese, Chinese and European Portuguese (the links at the top of each page); the translations have not been reviewed by a native speaker.
 
 | Guide | Read it to |
 |---|---|
@@ -14,7 +16,7 @@ Guides for the person who wants to use the suite. The reference pages one level 
 | [SETTINGS_FILES.md](SETTINGS_FILES.md) | find the file that holds a setting |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | read an exit code or a refusal |
 
-Step-by-step jobs with every command, in eight languages, are in the [tutorials](../tutorials/README.md), among them [the server on a Raspberry Pi CM5](../tutorials/TUTORIAL_SERVER_ON_CM5.md).
+Step-by-step jobs with every command are in the [tutorials](../tutorials/README.md), among them [the server on a Raspberry Pi CM5](../tutorials/TUTORIAL_SERVER_ON_CM5.md).
 
 The words of the suite are in the [glossary](../GLOSSARY.md).
 

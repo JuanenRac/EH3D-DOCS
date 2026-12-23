@@ -1,11 +1,13 @@
 # Getting started, with no machine
 
+[English](GETTING_STARTED.md) · [Español](GETTING_STARTED_spa.md) · [Deutsch](GETTING_STARTED_deu.md) · [Français](GETTING_STARTED_fra.md) · [Italiano](GETTING_STARTED_ita.md) · [日本語](GETTING_STARTED_jpn.md) · [中文](GETTING_STARTED_zho.md) · [Português](GETTING_STARTED_por.md)
+
 This page takes a computer from nothing to a first result. Nothing here moves a machine.
 
 ## 1. Choose how to get a program
 
 * **A release package** (no compiler needed): download it, check it and unpack it: [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md).
-* **From source**: you need Git and a stable Rust toolchain (the README of each repository names the oldest version that works). Clone the repositories **side by side in one folder**, because several take code from their neighbours by path. EH3D-COMMON and EH3D-CORE-LIBS are the usual neighbours; ROUTEPRO needs DRILLPRO, the server needs DRILLPRO and ROUTEPRO, and BUNGARD-GUI needs COMMON, DRILLPRO and ROUTEPRO.
+* **From source**: you need Git and a stable Rust toolchain (the README of each repository names the oldest version that works). Clone the repositories **side by side in one folder**, because several take code from their neighbours by path. EH3D-COMMON and EH3D-CORE-LIBS are the usual neighbours; ISOCAM needs GERBERVIEWER, ROUTEPRO needs DRILLPRO, the server needs DRILLPRO and ROUTEPRO, and BUNGARD-GUI needs COMMON, DRILLPRO and ROUTEPRO.
 
 ```text
 workshop/
@@ -13,6 +15,7 @@ workshop/
   EH3D-CORE-LIBS/
   EH3D-DRILLPRO/
   EH3D-ROUTEPRO/
+  EH3D-GERBERVIEWER/
   EH3D-ISOCAM/
 ```
 

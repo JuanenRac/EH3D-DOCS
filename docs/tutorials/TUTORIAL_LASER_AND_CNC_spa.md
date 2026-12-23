@@ -8,7 +8,7 @@ Prepare la misma chapa pequeña (con un agujero y un panel) para un láser con E
 
 ## Antes de empezar
 
-Descargue los paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (en inglés). El paquete del láser trae la carpeta `examples` que se usa aquí (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); la parte de CNC usa también su `plate.dxf`. Ejecute las órdenes desde la carpeta que contiene `examples`, con los programas en el `PATH` o escritos con su ruta completa.
+Descargue los paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_spa.md) (en inglés). El paquete del láser trae la carpeta `examples` que se usa aquí (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); la parte de CNC usa también su `plate.dxf`. Ejecute las órdenes desde la carpeta que contiene `examples`, con los programas en el `PATH` o escritos con su ruta completa.
 
 Un láser necesita cerramiento, gafas para su longitud de onda, extracción y una persona vigilando. Una CNC necesita sus resguardos, su parada de emergencia y la pieza bien sujeta. Ningún software de la suite es un sistema de seguridad.
 

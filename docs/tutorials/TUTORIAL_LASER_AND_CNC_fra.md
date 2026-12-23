@@ -8,7 +8,7 @@ Vous préparez la même petite plaque (avec un trou et un panneau) pour un laser
 
 ## Avant de commencer
 
-Téléchargez les paquets et vérifiez-les : [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (en anglais). Le paquet laser contient le dossier `examples` utilisé ici (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`) ; la partie CNC utilise aussi son `plate.dxf`. Lancez les commandes depuis le dossier qui contient `examples`, avec les programmes dans le `PATH` ou écrits avec leur chemin complet.
+Téléchargez les paquets et vérifiez-les : [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_fra.md) (en anglais). Le paquet laser contient le dossier `examples` utilisé ici (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`) ; la partie CNC utilise aussi son `plate.dxf`. Lancez les commandes depuis le dossier qui contient `examples`, avec les programmes dans le `PATH` ou écrits avec leur chemin complet.
 
 Un laser exige un capotage, des lunettes pour sa longueur d'onde, une aspiration et une personne qui surveille. Une CNC exige ses protections, son arrêt d'urgence et une pièce bien bridée. Aucun logiciel de la suite n'est un système de sécurité.
 

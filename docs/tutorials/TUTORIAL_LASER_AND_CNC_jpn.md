@@ -8,7 +8,7 @@
 
 ## 始める前に
 
-パッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md)（英語）。レーザーのパッケージには、ここで使う `examples` フォルダー（`plate.svg`、`plate.dxf`、`plate.cfg`、`safety.cfg`）があります。CNC の部でもその `plate.dxf` を使います。`examples` があるフォルダーで、プログラムを `PATH` に置くかフルパスで指定して実行します。
+パッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_jpn.md)（英語）。レーザーのパッケージには、ここで使う `examples` フォルダー（`plate.svg`、`plate.dxf`、`plate.cfg`、`safety.cfg`）があります。CNC の部でもその `plate.dxf` を使います。`examples` があるフォルダーで、プログラムを `PATH` に置くかフルパスで指定して実行します。
 
 レーザーには囲い、波長に合う保護眼鏡、排気、見張りの人が必要です。CNC には保護カバー、非常停止、しっかり固定したワークが必要です。このスイートのソフトウェアは安全装置ではありません。
 

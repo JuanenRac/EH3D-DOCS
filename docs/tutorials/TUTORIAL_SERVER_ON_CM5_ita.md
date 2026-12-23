@@ -141,7 +141,7 @@ sudo ls -l /var/backups/eh3d-server
 
 ## 9. Macchine, postazioni e telefoni
 
-Seguite [Il server e i suoi client](../guides/SERVER_AND_CLIENTS.md) (in inglese). Cominciate con una macchina `demo`.
+Seguite [Il server e i suoi client](../guides/SERVER_AND_CLIENTS_ita.md) (in inglese). Cominciate con una macchina `demo`.
 
 ## 10. Aggiornamenti da Studio (facoltativo)
 

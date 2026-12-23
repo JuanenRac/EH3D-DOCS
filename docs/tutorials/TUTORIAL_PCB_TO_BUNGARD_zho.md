@@ -8,7 +8,7 @@
 
 ## 开始之前
 
-* 下载安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md)（英文）。在解压目录中运行程序，或给出完整路径。在 Windows PowerShell 中，当前目录下的程序写作 `.\name`。
+* 下载安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_zho.md)（英文）。在解压目录中运行程序，或给出完整路径。在 Windows PowerShell 中，当前目录下的程序写作 `.\name`。
 * 示例电路板是 EH3D-PHOENIX-PCB 仓库中的 `examples/tutorials/kicad/demo.kicad_pcb`，规则文件是 `examples/tutorials/rules_relaxed.json`。两者都不在发布包里，请从仓库获取。下面的命令假定它们在工作目录中。
 
 ## 1. 检查电路板并输出制造文件
@@ -92,4 +92,4 @@ routepro outline.plt --lang zh
 
 ## 使用真实机床之前
 
-程序默认在模拟器上运行。真实机床在 `machine.cfg` 文件中选择（复制 `machine.cfg.example`），此后 **按开始机床就会运动**。请阅读安装包中的 `GUIDE_zho.txt` 和 [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY.md)。先在主轴不装刀具、手放在电源开关旁的情况下试运行：这些程序不是安全系统。串口协议曾驱动过一台 Bungard CCD MTC 的各轴；但没有在其上运行过任何钻孔或铣削作业。
+程序默认在模拟器上运行。真实机床在 `machine.cfg` 文件中选择（复制 `machine.cfg.example`），此后 **按开始机床就会运动**。请阅读安装包中的 `GUIDE_zho.txt` 和 [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_zho.md)。先在主轴不装刀具、手放在电源开关旁的情况下试运行：这些程序不是安全系统。串口协议曾驱动过一台 Bungard CCD MTC 的各轴；但没有在其上运行过任何钻孔或铣削作业。

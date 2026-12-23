@@ -1,5 +1,7 @@
 # Where the settings are
 
+[English](SETTINGS_FILES.md) · [Español](SETTINGS_FILES_spa.md) · [Deutsch](SETTINGS_FILES_deu.md) · [Français](SETTINGS_FILES_fra.md) · [Italiano](SETTINGS_FILES_ita.md) · [日本語](SETTINGS_FILES_jpn.md) · [中文](SETTINGS_FILES_zho.md) · [Português](SETTINGS_FILES_por.md)
+
 Most files are plain `key = value` lines, with `#` starting a comment. In most programs an unknown key or a value out of range is an error that names the line; the node screens instead keep the safe default and say which line they could not use. An option of the command line usually wins over the file.
 
 | Program | File or place | How to see every key |

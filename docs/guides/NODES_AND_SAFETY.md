@@ -1,5 +1,7 @@
 # Nodes, touch screens and safety
 
+[English](NODES_AND_SAFETY.md) · [Español](NODES_AND_SAFETY_spa.md) · [Deutsch](NODES_AND_SAFETY_deu.md) · [Français](NODES_AND_SAFETY_fra.md) · [Italiano](NODES_AND_SAFETY_ita.md) · [日本語](NODES_AND_SAFETY_jpn.md) · [中文](NODES_AND_SAFETY_zho.md) · [Português](NODES_AND_SAFETY_por.md)
+
 ## The rule
 
 **No program, node or screen of the suite is a safety device.** The emergency stop, the limit switches, the guards, the enclosure and the interlocks belong to the machine and are wired so that they work with every computer and board switched off. The software tries to fail towards stopping and refusing, but **none of this has been proved on real hardware**: no firmware of the suite has been flashed or run on a board.
@@ -32,7 +34,7 @@ A pick-and-place node goes to a safe state when it stops hearing the server and 
 3. Join the Wi-Fi `EH3D-SETUP-xxxxxx` that the node opens. Its password is the set-up code shown on the node's USB console.
 4. Open `http://192.168.4.1/`, create the administrator, then set the network and, in **Machine**, a token of 8 to 64 characters.
 
-This is the procedure of EH3D-NODE-BUNGARD (`docs/NODE_FIRMWARE.md`). The other nodes have their own `README.md` and `docs/`. Wiring: `docs/WIRING.md` of the node.
+This is the procedure of EH3D-NODE-BUNGARD (`docs/NODE_FIRMWARE.md`). The other nodes have their own `README.md` and `docs/`. Each node repository also has `docs/USER_MANUAL.md` and `docs/WIRING_AND_FLASHING.md`, in eight languages; the wiring of this node is in `docs/WIRING.md` too.
 
 ## Before the first job on a real machine
 

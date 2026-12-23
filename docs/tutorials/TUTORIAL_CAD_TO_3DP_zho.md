@@ -8,7 +8,7 @@
 
 ## 开始之前
 
-下载两个安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md)（英文）。在各自目录中运行程序或给出完整路径（Windows PowerShell 中写作 `.\name`）。所有命令都支持 `--lang en|es|de|fr|it|ja|zh|pt`；这里使用 `en`，以便引用的信息完全一致。
+下载两个安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_zho.md)（英文）。在各自目录中运行程序或给出完整路径（Windows PowerShell 中写作 `.\name`）。所有命令都支持 `--lang en|es|de|fr|it|ja|zh|pt`；这里使用 `en`，以便引用的信息完全一致。
 
 ## 1. 新建项目
 

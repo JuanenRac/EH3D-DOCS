@@ -8,7 +8,7 @@ Prepara la stessa piccola piastra (con un foro e un riquadro) per un laser con E
 
 ## Prima di cominciare
 
-Scarica i pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (in inglese). Il pacchetto laser contiene la cartella `examples` usata qui (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); la parte CNC usa anche il suo `plate.dxf`. Esegui i comandi dalla cartella che contiene `examples`, con i programmi nel `PATH` o scritti con il percorso completo.
+Scarica i pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_ita.md) (in inglese). Il pacchetto laser contiene la cartella `examples` usata qui (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); la parte CNC usa anche il suo `plate.dxf`. Esegui i comandi dalla cartella che contiene `examples`, con i programmi nel `PATH` o scritti con il percorso completo.
 
 Un laser richiede una protezione chiusa, occhiali per la sua lunghezza d'onda, aspirazione e una persona che sorveglia. Una CNC richiede le sue protezioni, l'arresto di emergenza e il pezzo ben fissato. Nessun software della suite è un sistema di sicurezza.
 

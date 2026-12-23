@@ -8,7 +8,7 @@ Sie bereiten dieselbe kleine Platte (mit Loch und Feld) mit EH3D-PHOENIX-LASER f
 
 ## Vorbereitung
 
-Laden Sie die Pakete herunter und prüfen Sie sie: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY.md) (englisch). Das Laserpaket enthält den hier benutzten Ordner `examples` (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); der CNC-Teil benutzt daraus ebenfalls `plate.dxf`. Führen Sie die Befehle in dem Ordner aus, der `examples` enthält, mit den Programmen im `PATH` oder mit vollem Pfad.
+Laden Sie die Pakete herunter und prüfen Sie sie: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_deu.md) (englisch). Das Laserpaket enthält den hier benutzten Ordner `examples` (`plate.svg`, `plate.dxf`, `plate.cfg`, `safety.cfg`); der CNC-Teil benutzt daraus ebenfalls `plate.dxf`. Führen Sie die Befehle in dem Ordner aus, der `examples` enthält, mit den Programmen im `PATH` oder mit vollem Pfad.
 
 Ein Laser braucht Einhausung, eine Schutzbrille für seine Wellenlänge, Absaugung und eine Person, die aufpasst. Eine CNC braucht ihre Schutzeinrichtungen, ihren Not-Aus und ein gespanntes Werkstück. Keine Software der Suite ist ein Sicherheitssystem.
 

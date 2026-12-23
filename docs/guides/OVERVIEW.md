@@ -1,5 +1,7 @@
 # Overview: which program does what, and how they connect
 
+[English](OVERVIEW.md) · [Español](OVERVIEW_spa.md) · [Deutsch](OVERVIEW_deu.md) · [Français](OVERVIEW_fra.md) · [Italiano](OVERVIEW_ita.md) · [日本語](OVERVIEW_jpn.md) · [中文](OVERVIEW_zho.md) · [Português](OVERVIEW_por.md)
+
 EH3D is a set of separate programs for a small workshop. Each one is useful alone; they exchange **files**, and the programs that drive machines can also send their work to one **server**. Every repository is at `https://github.com/JuanenRac/<name>`; the full list with releases is in the [suite map](../SUITE_MAP.md). Nothing here has run a job on a machine: see [the guides' first page](README.md#read-this-before-anything-moves).
 
 ## By what you want to do
@@ -23,7 +25,7 @@ EH3D is a set of separate programs for a small workshop. Each one is useful alon
 | keep a list of tools and their wear | EH3D-TOOL-MANAGER | `eh3d-tools` |
 | start the programs from one place | EH3D-SUITE-LAUNCHER | `eh3d-launcher` |
 
-The repositories around the design tool (the verifier, thermal simulation, manufacturing profiles, design history, project passport, component database, laboratory bridge, design explorer and validation laboratory) are early libraries with a command line, tried only on data made by their own tests. EH3D-HYDRA-BRIDGE is planned and has no code.
+The repositories around the design tool (the verifier, thermal simulation, manufacturing profiles, design history, project passport, component database, laboratory bridge, design explorer and validation laboratory) are early libraries with a command line, tried only on data made by their own tests. EH3D-HYDRA-BRIDGE is planned: it has a proposed contract with its identities and no adapter yet.
 
 The plan tools `drillpro-plan` and `routepro-plan` are built from source; the release packages carry the programs with their screens.
 
