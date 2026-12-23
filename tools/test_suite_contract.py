@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -446,6 +447,76 @@ class TranslationsCheckTests(unittest.TestCase):
             ok, found = CONTRACT.run(root, only="translations", allow_file=root / "none.txt")
             self.assertTrue(ok)
             self.assertEqual(found, [])
+
+
+def put(root: Path, rel: str, text: str) -> None:
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.encode("utf-8"))
+
+
+OPENAPI = json.dumps({"paths": {"/fleet": {"get": {}}, "/jobs/{id}": {"get": {}}, "/jobs/{id}/start": {"post": {}}}})
+SERVER_HEAD = """
+use crate::head;
+async fn light() {
+    head::fetch(&a, &t, "GET", "/api/light").await;
+    let path = format!("/api/light?on=1&level={l}");
+}
+fn level_and_ceiling(body: &[u8]) -> Option<(bool, u32)> {
+    Some((v.get("on")?.as_bool()?, v.get("level")?.as_u64()? as u32))
+}
+"""
+NODE_WEB = """
+httpd_uri_t light = {"/api/light", HTTP_GET, handler, nullptr};
+if (query_has("on") && query_has("level") && header(req, "Authorization") != "") {}
+"""
+NODE_LIGHT = """
+inline std::string json_light(const State& s) {
+  return "{\\"on\\":true,\\"level\\":1}";
+}
+"""
+
+
+class ClientAndNodeTests(unittest.TestCase):
+    def found(self, root: Path, check: str) -> list[str]:
+        return [f.text for f in CONTRACT.CHECKS[check](root)]
+
+    def test_a_route_of_a_client_that_the_server_does_not_have_is_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            put(root, "EH3D-SERVER/docs/openapi.json", OPENAPI)
+            put(root, "EH3D-STUDIO/src/api.ts", 'request("GET", "/fleet");\nrequest("POST", `/jobs/${id}/start`);\nrequest("GET", "/jobs/" + id);\n// request("GET", "/gone")\n')
+            put(root, "EH3D-DRILLPRO/src/link.rs", 'call("GET", &format!("/api/v1/jobs/{}", id));\n#[cfg(test)]\nmod tests { const A: &str = "/api/v1/nothing"; }\n')
+            self.assertEqual(self.found(root, "routes"), [])
+            put(root, "EH3D-STUDIO/src/bad.ts", 'request("GET", "/jobs/all/things");\nrequest("DELETE", "/fleet");\n')
+            said = self.found(root, "routes")
+            self.assertEqual(len(said), 2, said)
+            self.assertIn("/api/v1/jobs/all/things", said[0])
+            self.assertIn("DELETE /api/v1/fleet", said[1])
+
+    def test_a_copy_of_the_settings_contract_that_is_behind_is_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            put(root, "EH3D-SERVER/docs/settings-contract.json", '{"settings": []}\n')
+            digest = hashlib.sha256(b'{"settings": []}\n').hexdigest()
+            put(root, "EH3D-STUDIO/src/data/settings-contract.json", '{"settings": []}\r\n')
+            put(root, "EH3D-NODE-HMI-GUI/core/settings_contract_gen.hpp", f"// sha256 of the document: {digest}\n")
+            self.assertEqual(self.found(root, "settings"), [])
+            put(root, "EH3D-SERVER/docs/settings-contract.json", '{"settings": [1]}\n')
+            self.assertEqual(len(self.found(root, "settings")), 2)
+
+    def test_what_the_server_asks_the_head_node_for_has_to_be_in_its_firmware(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            put(root, "EH3D-SERVER/src/inspect.rs", SERVER_HEAD)
+            put(root, "EH3D-NODE-BUNGARD-AUX/main/head.cpp", NODE_WEB)
+            put(root, "EH3D-NODE-BUNGARD-AUX/core/light.hpp", NODE_LIGHT)
+            self.assertEqual(self.found(root, "nodes"), [])
+            put(root, "EH3D-NODE-BUNGARD-AUX/main/head.cpp", NODE_WEB.replace('"/api/light"', '"/api/lamp"').replace('"level"', '"bright"'))
+            put(root, "EH3D-NODE-BUNGARD-AUX/core/light.hpp", NODE_LIGHT.replace('\\"on\\":', '\\"lit\\":'))
+            said = " | ".join(self.found(root, "nodes"))
+            for expected in ("no such route", "sends level=", "reads on of the answer"):
+                self.assertIn(expected, said)
 
 
 if __name__ == "__main__":
