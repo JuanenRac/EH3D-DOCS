@@ -345,6 +345,19 @@
           }
         },
         {
+          "name": "tutorials/",
+          "desc": {
+            "en": "tutorials from start to end, 8 languages",
+            "es": "tutoriales de principio a fin, 8 idiomas",
+            "de": "Anleitungen von Anfang bis Ende, 8 Sprachen",
+            "fr": "tutoriels de bout en bout, 8 langues",
+            "it": "tutorial dall'inizio alla fine, 8 lingue",
+            "ja": "最初から最後までのチュートリアル（8言語）",
+            "zh": "从头到尾的教程，8 种语言",
+            "pt": "tutoriais do início ao fim, 8 idiomas"
+          }
+        },
+        {
           "name": "suite.json",
           "desc": {
             "en": "the constants of the suite",

@@ -182,6 +182,7 @@ EH3D-DOCS/
 │   ├── PROJECT_FILE.md                          il progetto .eh3d: rami, allegati, visualizzatore e firme
 │   ├── PHOENIX_FAMILY.md                        i programmi PHOENIX: colore, finestra Informazioni e recenti
 │   ├── guides/                                  guide: installare, usare, server, sicurezza
+│   ├── tutorials/                               tutorial dall'inizio alla fine, 8 lingue
 │   ├── suite.json                               le costanti della suite
 │   ├── suite_contract_allow.txt                 le eccezioni note del contratto
 │   ├── templates/                               il modello di un nuovo repository
@@ -236,6 +237,7 @@ Il README e i testi esistono in inglese, spagnolo, francese, italiano, tedesco, 
 * [La mappa della suite](docs/SUITE_MAP.md), [l'architettura](docs/ARCHITECTURE.md), [la matrice delle capacità](docs/CAPABILITY_MATRIX.md) e [le convenzioni](docs/CONVENTIONS.md).
 * [Pubblicare una versione](docs/RELEASING.md), [come si mantengono aggiornate le macchine](docs/UPDATING.md) e [la validazione riutilizzabile](docs/REUSABLE_VALIDATION.md).
 * **[Guide per l'utente](docs/guides/README.md)** (in inglese): primi passi, installare e verificare i download, flussi di lavoro, server e client, nodi e sicurezza, impostazioni e risoluzione dei problemi.
+* **[Tutorial](docs/tutorials/README.md)** (otto lingue): da un circuito stampato ai programmi Bungard, da un pezzo CAD a un file di stampa 3D e una piastra al laser e alla CNC.
 * Le guide comuni: [pannelli e menu](docs/DOCKING.md), [contratto delle impostazioni e client](docs/CLIENT_SYNC.md), [codici di errore](docs/ERROR_CODES.md), [un solo lettore Gerber](docs/GERBER_MIGRATION.md), [dati comuni](docs/MATERIALS_DATA.md), [catena di rilascio e lezioni della CI](docs/RELEASE_CHAIN.md), [regole di progetto](docs/DESIGN_RULES.md), [i cinque documenti di un repository](docs/DOCS_TEMPLATE.md), [il glossario](docs/GLOSSARY.md), [il progetto `.eh3d`](docs/PROJECT_FILE.md) e [la famiglia PHOENIX](docs/PHOENIX_FAMILY.md).
 * [Usare i crate condivisi da un altro repository](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): le cartelle vicine, la riga di percorso e versione, i tag con cui compila la CI e `min_common`.
 * [Registro delle modifiche](CHANGELOG.md)

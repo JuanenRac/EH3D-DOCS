@@ -2,6 +2,8 @@
 
 **Nothing on this page has run on a real printer, laser or CNC, and a person has seen the windows of the PHOENIX programs on screen, working well, without checking them item by item.** A file that passes a check of the program is not a file that is safe for your machine.
 
+Worked examples: [from a CAD part to a 3D print file](../tutorials/TUTORIAL_CAD_TO_3DP.md) and [a plate on the laser and on the CNC](../tutorials/TUTORIAL_LASER_AND_CNC.md).
+
 ## 3D printing (EH3D-PHOENIX-3DP, `phoenix-3dp`)
 
 It reads STL, OBJ and 3MF, slices with a small slicer of its own and writes G-code for Marlin, Klipper, RepRapFirmware and Bambu dialects. The printer profiles come from public data and none was tried on a printer.

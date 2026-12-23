@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **Three tutorials from start to end** (`docs/tutorials/`, in eight languages, without review by a native speaker): from a PCB to the drill, isolation and outline files of the Bungard programs; from a CAD enclosure to the G-code of a 3D printer; and one plate on the laser and on the CNC. Every command was run with the published releases, without any machine.
+
 - **User guides of the suite** (`docs/guides/`, in English, linked from the eight READMEs): which program does what and how they connect, getting started with no machine, installing and verifying a release, the workflow from a board to the machine files, 3D printing, laser and CNC, the server and its clients, nodes and safety, settings files, exit codes and troubleshooting. Each says what has not been tried on real hardware. The glossary gets the words of the workshop and of the server.
 
 ### Changed

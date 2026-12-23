@@ -182,6 +182,7 @@ EH3D-DOCS/
 │   ├── PROJECT_FILE.md                          .eh3d プロジェクト：ブランチ、添付、ビューアー、署名
 │   ├── PHOENIX_FAMILY.md                        PHOENIX プログラム：色、バージョン情報、最近の項目
 │   ├── guides/                                  利用ガイド：開始、導入、作業の流れ、サーバー、安全、問題解決
+│   ├── tutorials/                               最初から最後までのチュートリアル（8言語）
 │   ├── suite.json                               スイートの定数
 │   ├── suite_contract_allow.txt                 契約の既知の例外
 │   ├── templates/                               新しいリポジトリのテンプレート
@@ -236,6 +237,7 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 * [スイートの地図](docs/SUITE_MAP.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[機能マトリクス](docs/CAPABILITY_MATRIX.md)、[規約](docs/CONVENTIONS.md)。
 * [バージョンの公開](docs/RELEASING.md)、[機械を最新に保つ方法](docs/UPDATING.md)、[再利用できる検証](docs/REUSABLE_VALIDATION.md)。
 * **[ユーザーガイド](docs/guides/README.md)**（英語）：はじめに、ダウンロードの導入と検証、作業の流れ、サーバーとクライアント、ノードと安全、設定とトラブル対応。
+* **[チュートリアル](docs/tutorials/README.md)**（8言語）: プリント基板から Bungard 用プログラムへ、CAD 部品から 3D 印刷ファイルへ、1 枚のプレートをレーザーと CNC で。
 * 共通ガイド：[パネルとメニュー](docs/DOCKING.md)、[設定コントラクトとクライアント](docs/CLIENT_SYNC.md)、[エラーコード](docs/ERROR_CODES.md)、[Gerberリーダーの一本化](docs/GERBER_MIGRATION.md)、[共通データ](docs/MATERIALS_DATA.md)、[リリースの流れとCIの教訓](docs/RELEASE_CHAIN.md)、[設計規則](docs/DESIGN_RULES.md)、[リポジトリの5つの文書](docs/DOCS_TEMPLATE.md)、[用語集](docs/GLOSSARY.md)、[`.eh3d` プロジェクト](docs/PROJECT_FILE.md)、[PHOENIX ファミリー](docs/PHOENIX_FAMILY.md)。
 * [別のリポジトリから共有クレートを使う](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md)：隣接フォルダー、パスとバージョンの行、CI がビルドに使うタグ、`min_common`。
 * [変更履歴](CHANGELOG.md)

@@ -2,6 +2,8 @@
 
 The steps below chain the programs of the suite. Each command comes from the program's own documentation, but **the whole chain has never been run from end to end, nothing made this way has been milled, drilled, cut or assembled, and no other tool has opened the Gerber and drill files of PHOENIX-PCB.** Check every file before the next step. Replace names in capitals with your own.
 
+A worked example with a small board is in the [tutorial from a PCB to the Bungard programs](../tutorials/TUTORIAL_PCB_TO_BUNGARD.md).
+
 ```text
 board -> checks -> Gerber + drill + positions -> isolation / drills / outline / stencil / placement
 ```
