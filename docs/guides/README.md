@@ -14,7 +14,7 @@ Guides for the person who wants to use the suite. The reference pages one level 
 | [SETTINGS_FILES.md](SETTINGS_FILES.md) | find the file that holds a setting |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | read an exit code or a refusal |
 
-Step-by-step jobs with every command, in eight languages, are in the [tutorials](../tutorials/README.md).
+Step-by-step jobs with every command, in eight languages, are in the [tutorials](../tutorials/README.md), among them [the server on a Raspberry Pi CM5](../tutorials/TUTORIAL_SERVER_ON_CM5.md).
 
 The words of the suite are in the [glossary](../GLOSSARY.md).
 

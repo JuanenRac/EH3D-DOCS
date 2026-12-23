@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Documentation
+
+- **A tutorial to install the server on a Raspberry Pi CM5 from a release** (`docs/tutorials/TUTORIAL_SERVER_ON_CM5.md`, in eight languages, without review by a native speaker): the check of the system (the program of the release needs glibc 2.39), the download and its signatures, the service, the first administrator, the web panel, the network, the backups and the updates. It is written from the code and the deployment files of the server and **has not been run on a CM5**. The guide of the server and its clients links to it and now says that the release packages have serial port support.
+
 ### Fixed
 
 - **The user guides say which windows a person has seen on screen** (the guides, the suite map, the capability matrix, the page of the PHOENIX family and the page of the project file), the PHOENIX programs included; it says nothing about hardware.

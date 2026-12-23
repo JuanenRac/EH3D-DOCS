@@ -237,7 +237,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 * [套件地图](docs/SUITE_MAP.md)、[架构](docs/ARCHITECTURE.md)、[能力矩阵](docs/CAPABILITY_MATRIX.md)和[约定](docs/CONVENTIONS.md)。
 * [发布版本](docs/RELEASING.md)、[机器如何保持更新](docs/UPDATING.md)和[可复用的验证](docs/REUSABLE_VALIDATION.md)。
 * **[用户指南](docs/guides/README.md)**（英文）：入门、安装并校验下载文件、工作流程、服务器与客户端、节点与安全、设置和故障排除。
-* **[教程](docs/tutorials/README.md)**（8 种语言）：从电路板到 Bungard 程序、从 CAD 零件到 3D 打印文件、用激光和 CNC 加工一块板。
+* **[教程](docs/tutorials/README.md)**（8 种语言）：从电路板到 Bungard 程序、从 CAD 零件到 3D 打印文件、用激光和 CNC 加工一块板。另有[在 CM5 上运行服务器](docs/tutorials/TUTORIAL_SERVER_ON_CM5_zho.md)（从发布版安装，尚未在 CM5 上执行过）。
 * 通用指南：[面板与菜单](docs/DOCKING.md)、[设置契约与客户端](docs/CLIENT_SYNC.md)、[错误代码](docs/ERROR_CODES.md)、[统一的 Gerber 读取器](docs/GERBER_MIGRATION.md)、[共用数据](docs/MATERIALS_DATA.md)、[发布链与 CI 经验](docs/RELEASE_CHAIN.md)、[设计规则](docs/DESIGN_RULES.md)、[仓库的五份文档](docs/DOCS_TEMPLATE.md)、[术语表](docs/GLOSSARY.md)、[`.eh3d` 项目](docs/PROJECT_FILE.md)和 [PHOENIX 系列](docs/PHOENIX_FAMILY.md)。
 * [从其他仓库使用共享 crate](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md)：相邻文件夹、路径与版本行、CI 构建所用的标签以及 `min_common`。
 * [变更日志](CHANGELOG.md)

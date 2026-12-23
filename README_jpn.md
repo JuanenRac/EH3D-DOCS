@@ -237,7 +237,7 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 * [スイートの地図](docs/SUITE_MAP.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[機能マトリクス](docs/CAPABILITY_MATRIX.md)、[規約](docs/CONVENTIONS.md)。
 * [バージョンの公開](docs/RELEASING.md)、[機械を最新に保つ方法](docs/UPDATING.md)、[再利用できる検証](docs/REUSABLE_VALIDATION.md)。
 * **[ユーザーガイド](docs/guides/README.md)**（英語）：はじめに、ダウンロードの導入と検証、作業の流れ、サーバーとクライアント、ノードと安全、設定とトラブル対応。
-* **[チュートリアル](docs/tutorials/README.md)**（8言語）: プリント基板から Bungard 用プログラムへ、CAD 部品から 3D 印刷ファイルへ、1 枚のプレートをレーザーと CNC で。
+* **[チュートリアル](docs/tutorials/README.md)**（8言語）: プリント基板から Bungard 用プログラムへ、CAD 部品から 3D 印刷ファイルへ、1 枚のプレートをレーザーと CNC で。また、[CM5 で動かすサーバー](docs/tutorials/TUTORIAL_SERVER_ON_CM5_jpn.md)（リリースから導入、CM5 では未実行）もあります。
 * 共通ガイド：[パネルとメニュー](docs/DOCKING.md)、[設定コントラクトとクライアント](docs/CLIENT_SYNC.md)、[エラーコード](docs/ERROR_CODES.md)、[Gerberリーダーの一本化](docs/GERBER_MIGRATION.md)、[共通データ](docs/MATERIALS_DATA.md)、[リリースの流れとCIの教訓](docs/RELEASE_CHAIN.md)、[設計規則](docs/DESIGN_RULES.md)、[リポジトリの5つの文書](docs/DOCS_TEMPLATE.md)、[用語集](docs/GLOSSARY.md)、[`.eh3d` プロジェクト](docs/PROJECT_FILE.md)、[PHOENIX ファミリー](docs/PHOENIX_FAMILY.md)。
 * [別のリポジトリから共有クレートを使う](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md)：隣接フォルダー、パスとバージョンの行、CI がビルドに使うタグ、`min_common`。
 * [変更履歴](CHANGELOG.md)

@@ -6,6 +6,8 @@ EH3D-SERVER keeps users, machines and jobs, runs jobs on the machines and tells 
 
 Take the package for your system ([INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md)) or build it beside EH3D-DRILLPRO and EH3D-ROUTEPRO with `cargo build --release`. Copy `server.cfg.example` to `server.cfg` and start `eh3d-server`. By default it listens on `127.0.0.1:18200`: **only this computer can reach it**. `eh3d-server --check` verifies the settings without starting.
 
+To install it as a service on a Raspberry Pi CM5 from a release, follow [the server on a CM5](../tutorials/TUTORIAL_SERVER_ON_CM5.md).
+
 ## 2. Make the administrator
 
 While the server has no user it prints a set-up code on its console.
@@ -25,7 +27,7 @@ A machine says how to reach it, with `connection.kind`:
 |---|---|---|
 | `demo` | a simulator | drilling, routing, G-code |
 | `node` | a Bungard CCD through EH3D-NODE-BUNGARD (address and token of the node) | drilling, routing |
-| `grbl` | a GRBL controller on a serial port of the server's computer; needs a server built with `--features serial` (the release package has none) | G-code |
+| `grbl` | a GRBL controller on a serial port of the server's computer; needs a server built with `--features serial` (the release packages are built with it) | G-code |
 
 Start with `demo`. A job is first kept **ready**; it never starts by itself. When it waits for a question (a tool change, a confirmation before the spindle or laser goes on) somebody answers it.
 
