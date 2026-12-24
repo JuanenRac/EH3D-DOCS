@@ -47,7 +47,7 @@ Con `auth_start_needs_station` activado (por defecto), solo una sesión iniciada
 
 Cree un token para cada programa (`POST /api/v1/tokens`; se muestra una vez; dura 90 días salvo que diga otra cosa). Un programa que arranca trabajos de máquina necesita el permiso `jobs:start` indicado por su nombre.
 
-En DRILLPRO, ROUTEPRO y BUNGARD-GUI escriba en el fichero de máquina:
+En DRILLPRO, ROUTEPRO y BUNGARD-GUI escriba en el archivo de máquina:
 
 ```text
 connection = server

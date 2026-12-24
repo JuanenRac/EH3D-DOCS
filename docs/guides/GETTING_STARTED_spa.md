@@ -23,7 +23,7 @@ workshop/
 
 `python -I tools/bootstrap_workspace.py --workspace .. EH3D-DRILLPRO` (ejecutado en este repositorio) lista y clona lo que un repositorio necesita; solo se ha probado con repositorios de prueba.
 
-## 2. Mire un fichero de placa
+## 2. Mire un archivo de placa
 
 En EH3D-GERBERVIEWER:
 
@@ -47,7 +47,7 @@ cargo run --release -- check examples/sample.gtl
 
 ## 4. Ejecute el programa de taladrado en su simulador
 
-En EH3D-DRILLPRO, ejecute `run.bat` (Windows) o `./run.sh` (Linux, macOS). Sin fichero de máquina, el trabajo se ejecuta en el simulador incorporado. Las pantallas clásicas usan `Alt` más la letra resaltada para abrir un menú; `Esc` vuelve atrás.
+En EH3D-DRILLPRO, ejecute `run.bat` (Windows) o `./run.sh` (Linux, macOS). Sin archivo de máquina, el trabajo se ejecuta en el simulador incorporado. Las pantallas clásicas usan `Alt` más la letra resaltada para abrir un menú; `Esc` vuelve atrás.
 
 ## 5. Abra una ventana
 

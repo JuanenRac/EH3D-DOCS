@@ -30,7 +30,7 @@ Con `$32=0` termina con `1` e dice che la modalità laser è spenta. Imposta `$3
 phoenix-laser calibrate test.nc --powers 20:80:20 --feeds 1000:3000:1000
 ```
 
-Scrive 12 quadrati, potenze dal 20 all'80 % contro 1000-3000 mm/min. Bruciali su uno scarto del tuo materiale e riporta potenza e velocità scelte negli strati del file `.cfg`.
+Scrive 12 quadrati, potenze dal 20 all'80 % contro 1000-3000 mm/min. Bruciali su uno scarto del tuo materiale e riporta potenza e velocità scelte nei livelli del file `.cfg`.
 
 ### 3. Creare il programma
 

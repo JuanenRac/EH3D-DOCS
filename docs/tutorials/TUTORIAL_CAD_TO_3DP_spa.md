@@ -1,10 +1,10 @@
-# Tutorial: de una pieza CAD a un fichero de impresión 3D
+# Tutorial: de una pieza CAD a un archivo de impresión 3D
 
 Haga una caja para electrónica con EH3D-PHOENIX-CAD, divídala en una bandeja y una tapa plana y convierta las dos en código G con EH3D-PHOENIX-3DP.
 
 *Traducción sin revisión de un hablante nativo.*
 
-**Qué se ha comprobado:** todas las órdenes de abajo se ejecutaron con los paquetes publicados para Windows (PHOENIX-CAD 0.2.2, PHOENIX-3DP 0.1.9). **No se ha impreso nada**, ningún perfil de impresora se ha probado en una impresora y ningún otro programa CAD ni laminador ha abierto los ficheros.
+**Qué se ha comprobado:** todas las órdenes de abajo se ejecutaron con los paquetes publicados para Windows (PHOENIX-CAD 0.2.2, PHOENIX-3DP 0.1.9). **No se ha impreso nada**, ningún perfil de impresora se ha probado en una impresora y ningún otro programa CAD ni laminador ha abierto los archivos.
 
 ## Antes de empezar
 
@@ -54,7 +54,7 @@ eh3d-phoenix-cad mesh-check tray.stl --lang en
 eh3d-phoenix-cad mesh-check lid-flat.stl --lang en
 ```
 
-`tray.stl` mide 104 x 64 x 32 mm y `lid-flat.stl` 104 x 64 x 3 mm; los dos terminan con `Printable: closed, wound the same way everywhere and holds volume`. **La tapa hecha así es una placa lisa: no tiene agujeros para tornillos ni labio de centrado.** Un fichero que ya existe no se sobrescribe salvo que añada `--overwrite`.
+`tray.stl` mide 104 x 64 x 32 mm y `lid-flat.stl` 104 x 64 x 3 mm; los dos terminan con `Printable: closed, wound the same way everywhere and holds volume`. **La tapa hecha así es una placa lisa: no tiene agujeros para tornillos ni labio de centrado.** Un archivo que ya existe no se sobrescribe salvo que añada `--overwrite`.
 
 En la ventana (`eh3d-phoenix-cad box.phoenixproj`) la misma exportación está en el menú **Exportar**.
 

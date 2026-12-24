@@ -4,9 +4,9 @@
 
 *Traducción sin revisión de un hablante nativo.*
 
-**Nada de esta página se ha ejecutado en una impresora, un láser o una CNC de verdad, y una persona ha visto en pantalla las ventanas de los programas PHOENIX, funcionando bien, sin revisarlas punto por punto.** Un fichero que pasa una comprobación del programa no es un fichero seguro para su máquina.
+**Nada de esta página se ha ejecutado en una impresora, un láser o una CNC de verdad, y una persona ha visto en pantalla las ventanas de los programas PHOENIX, funcionando bien, sin revisarlas punto por punto.** Un archivo que pasa una comprobación del programa no es un archivo seguro para su máquina.
 
-Ejemplos resueltos: [de una pieza CAD a un fichero de impresión 3D](../tutorials/TUTORIAL_CAD_TO_3DP_spa.md) y [una placa en el láser y en la CNC](../tutorials/TUTORIAL_LASER_AND_CNC_spa.md).
+Ejemplos resueltos: [de una pieza CAD a un archivo de impresión 3D](../tutorials/TUTORIAL_CAD_TO_3DP_spa.md) y [una placa en el láser y en la CNC](../tutorials/TUTORIAL_LASER_AND_CNC_spa.md).
 
 ## Impresión 3D (EH3D-PHOENIX-3DP, `phoenix-3dp`)
 
@@ -36,7 +36,7 @@ phoenix-laser frame frame.nc --gcode part.nc
 phoenix-laser checklist
 ```
 
-Fije la potencia, la velocidad, las pasadas y el ancho del haz de cada capa en el fichero de ajustes (`docs/vector-settings.md` de ese repositorio); `verify` compara el programa con los límites que usted le dé. Haga primero la rejilla de calibración en un retal. Un láser necesita un cerramiento, las gafas adecuadas, una ventilación apropiada para el material y una persona vigilando; algunos materiales desprenden humos tóxicos y no deben cortarse. Ningún software de la suite sabe qué hay bajo el haz.
+Fije la potencia, la velocidad, las pasadas y el ancho del haz de cada capa en el archivo de ajustes (`docs/vector-settings.md` de ese repositorio); `verify` compara el programa con los límites que usted le dé. Haga primero la rejilla de calibración en un retal. Un láser necesita un cerramiento, las gafas adecuadas, una ventilación apropiada para el material y una persona vigilando; algunos materiales desprenden humos tóxicos y no deben cortarse. Ningún software de la suite sabe qué hay bajo el haz.
 
 ## CNC (EH3D-PHOENIX-CNC, `phoenix-cnc`)
 
@@ -60,4 +60,4 @@ Informa del tiempo (una cota superior), de los movimientos rápidos dentro del m
 
 ## De dónde salen los dibujos
 
-EH3D-PHOENIX-CAD (`eh3d-phoenix-cad export PROJECT --format stl|3mf|step|dxf|svg|...`) hace cajas y piezas; ningún otro programa CAD ha abierto sus ficheros y nada se ha impreso ni mecanizado a partir de ellos. Vea `docs/EXPORT.md` de ese repositorio.
+EH3D-PHOENIX-CAD (`eh3d-phoenix-cad export PROJECT --format stl|3mf|step|dxf|svg|...`) hace cajas y piezas; ningún otro programa CAD ha abierto sus archivos y nada se ha impreso ni mecanizado a partir de ellos. Vea `docs/EXPORT.md` de ese repositorio.

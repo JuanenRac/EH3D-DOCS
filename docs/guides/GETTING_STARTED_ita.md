@@ -43,7 +43,7 @@ cargo run --release -- isolate examples/sample.gtl out.nc --passes 2
 cargo run --release -- check examples/sample.gtl
 ```
 
-`check` termina con il codice 1 quando trova un punto in cui l'utensile non passa, e anche quando non ha potuto esaminare parte dello strato.
+`check` termina con il codice 1 quando trova un punto in cui l'utensile non passa, e anche quando non ha potuto esaminare parte del livello.
 
 ## 4. Eseguite il programma di foratura sul suo simulatore
 

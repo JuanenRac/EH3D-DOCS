@@ -4,7 +4,7 @@ Prepare la misma chapa pequeña (con un agujero y un panel) para un láser con E
 
 *Traducción sin revisión de un hablante nativo.*
 
-**Qué se ha comprobado:** todas las órdenes de abajo se ejecutaron con los paquetes publicados para Windows (PHOENIX-LASER 0.2.4, PHOENIX-CNC 0.3.3, CAM-DEBUGGER 0.1.5) sobre ficheros y simuladores. **No se ha quemado ni fresado nada y no se ha conectado ningún controlador real**, tampoco para el modo láser `$32=1`.
+**Qué se ha comprobado:** todas las órdenes de abajo se ejecutaron con los paquetes publicados para Windows (PHOENIX-LASER 0.2.4, PHOENIX-CNC 0.3.3, CAM-DEBUGGER 0.1.5) sobre archivos y simuladores. **No se ha quemado ni fresado nada y no se ha conectado ningún controlador real**, tampoco para el modo láser `$32=1`.
 
 ## Antes de empezar
 
@@ -16,7 +16,7 @@ Un láser necesita cerramiento, gafas para su longitud de onda, extracción y un
 
 ### 1. Modo láser del controlador
 
-Un controlador GRBL tiene que estar en modo láser, `$32=1`, y `$30` tiene que ser la potencia máxima del programa (1000 en `plate.cfg`). Con `$32=0` el haz puede quedarse encendido con el cabezal parado. Guarde en un fichero de texto la respuesta del controlador a `$$` y compruébela (no se envía nada a la máquina):
+Un controlador GRBL tiene que estar en modo láser, `$32=1`, y `$30` tiene que ser la potencia máxima del programa (1000 en `plate.cfg`). Con `$32=0` el haz puede quedarse encendido con el cabezal parado. Guarde en un archivo de texto la respuesta del controlador a `$$` y compruébela (no se envía nada a la máquina):
 
 ```bash
 phoenix-laser controller settings.txt --config examples/plate.cfg --lang en
@@ -30,7 +30,7 @@ Con `$32=0` termina con `1` y dice que el modo láser está apagado. Ponga `$32=
 phoenix-laser calibrate test.nc --powers 20:80:20 --feeds 1000:3000:1000
 ```
 
-Escribe 12 cuadros, potencias del 20 al 80 % contra 1000 a 3000 mm/min. Quémelos en un retal de su material y escriba la potencia y la velocidad elegidas en las capas del fichero `.cfg`.
+Escribe 12 cuadros, potencias del 20 al 80 % contra 1000 a 3000 mm/min. Quémelos en un retal de su material y escriba la potencia y la velocidad elegidas en las capas del archivo `.cfg`.
 
 ### 3. Hacer el programa
 
@@ -42,7 +42,7 @@ phoenix-laser verify plate.nc --config examples/safety.cfg
 
 `layers` dice qué hace cada color: aquí el rojo se corta al 90 % y 300 mm/min en dos pasadas y el azul se graba al 25 %. `verify` termina con `verdict: pass`.
 
-Por qué `--origin 40,40`: sin él la compensación del haz lleva el corte a -0.1 mm, fuera de la mesa, y además `safety.cfg` prohíbe quemar en una zona de mordaza de 0 a 25 mm; `verify` dice entonces `verdict: FAIL` y los motivos. Ponga su propia mesa (`bed_x_mm`, `bed_y_mm`) y sus zonas en el fichero de ajustes.
+Por qué `--origin 40,40`: sin él la compensación del haz lleva el corte a -0.1 mm, fuera de la mesa, y además `safety.cfg` prohíbe quemar en una zona de mordaza de 0 a 25 mm; `verify` dice entonces `verdict: FAIL` y los motivos. Ponga su propia mesa (`bed_x_mm`, `bed_y_mm`) y sus zonas en el archivo de ajustes.
 
 `plate.cfg` baja Z 0,1 mm en cada pasada de corte (`focus_step = -0.1`). Quite esa línea si su máquina no tiene eje Z controlado por software.
 
@@ -93,7 +93,7 @@ phoenix-cnc --format grbl part-run.nc --lang en
 eh3d-camdebug check part-run.nc --table 200,150 --require-end
 ```
 
-El informe dice `Nothing looks wrong` y `eh3d-camdebug` dice `no findings`: 38 x 23 mm, Z de -1 a 5 mm. Añada `--clamp X0,Y0,X1,Y1,ALTURA` por cada mordaza. Estas comprobaciones leen el fichero; no conocen su material ni su herramienta.
+El informe dice `Nothing looks wrong` y `eh3d-camdebug` dice `no findings`: 38 x 23 mm, Z de -1 a 5 mm. Añada `--clamp X0,Y0,X1,Y1,ALTURA` por cada mordaza. Estas comprobaciones leen el archivo; no conocen su material ni su herramienta.
 
 ### 8. Probarlo en la máquina simulada
 

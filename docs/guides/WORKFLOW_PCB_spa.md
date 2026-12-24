@@ -1,10 +1,10 @@
-# De una placa a los ficheros de máquina
+# De una placa a los archivos de máquina
 
 [English](WORKFLOW_PCB.md) · [Español](WORKFLOW_PCB_spa.md) · [Deutsch](WORKFLOW_PCB_deu.md) · [Français](WORKFLOW_PCB_fra.md) · [Italiano](WORKFLOW_PCB_ita.md) · [日本語](WORKFLOW_PCB_jpn.md) · [中文](WORKFLOW_PCB_zho.md) · [Português](WORKFLOW_PCB_por.md)
 
 *Traducción sin revisión de un hablante nativo.*
 
-Los pasos siguientes encadenan los programas de la suite. Cada orden sale de la documentación del propio programa, pero **la cadena completa nunca se ha ejecutado de principio a fin, nada hecho así se ha fresado, taladrado, cortado ni montado, y ninguna otra herramienta ha abierto los ficheros Gerber y de taladrado de PHOENIX-PCB.** Revise cada fichero antes del paso siguiente. Sustituya los nombres en mayúsculas por los suyos.
+Los pasos siguientes encadenan los programas de la suite. Cada orden sale de la documentación del propio programa, pero **la cadena completa nunca se ha ejecutado de principio a fin, nada hecho así se ha fresado, taladrado, cortado ni montado, y ninguna otra herramienta ha abierto los archivos Gerber y de taladrado de PHOENIX-PCB.** Revise cada archivo antes del paso siguiente. Sustituya los nombres en mayúsculas por los suyos.
 
 Un ejemplo resuelto con una placa pequeña está en el [tutorial de una PCB a los programas Bungard](../tutorials/TUTORIAL_PCB_TO_BUNGARD_spa.md).
 
@@ -14,14 +14,14 @@ board -> checks -> Gerber + drill + positions -> isolation / drills / outline / 
 
 ## 1. La placa
 
-EH3D-PHOENIX-PCB (`phoenix`) tiene su propio editor, lee diseños de EAGLE y KiCad (lectores prototipo) y revisa una placa. Sus tutoriales, en los ocho idiomas, están en `docs/tutorials/` de ese repositorio; empiece por [From a board to the fabrication files](https://github.com/JuanenRac/EH3D-PHOENIX-PCB/blob/main/docs/tutorials/TUTORIAL_BOARD_TO_FABRICATION.md). Las placas de otra herramienta de diseño pueden pasar al paso 3 con los ficheros Gerber y Excellon que esa herramienta escriba.
+EH3D-PHOENIX-PCB (`phoenix`) tiene su propio editor, lee diseños de EAGLE y KiCad (lectores prototipo) y revisa una placa. Sus tutoriales, en los ocho idiomas, están en `docs/tutorials/` de ese repositorio; empiece por [From a board to the fabrication files](https://github.com/JuanenRac/EH3D-PHOENIX-PCB/blob/main/docs/tutorials/TUTORIAL_BOARD_TO_FABRICATION.md). Las placas de otra herramienta de diseño pueden pasar al paso 3 con los archivos Gerber y Excellon que esa herramienta escriba.
 
 ```bash
 phoenix check --rules RULES.json BOARD
 phoenix export --out fab BOARD
 ```
 
-`export` escribe un fichero Gerber X2 por cada capa (`NN_<layer>.gbr`), `drill_pth.drl` y `drill_npth.drl`, `placement.csv`, `bom.csv` y `manifest.json` con el SHA-256 de cada fichero. Vuelve a leer los ficheros antes de escribirlos y nunca reemplaza un fichero que ya existe. Detalles: `docs/EXPORT.md` de ese repositorio.
+`export` escribe un archivo Gerber X2 por cada capa (`NN_<layer>.gbr`), `drill_pth.drl` y `drill_npth.drl`, `placement.csv`, `bom.csv` y `manifest.json` con el SHA-256 de cada archivo. Vuelve a leer los archivos antes de escribirlos y nunca reemplaza un archivo que ya existe. Detalles: `docs/EXPORT.md` de ese repositorio.
 
 ## 2. Mire antes de cortar
 
@@ -49,7 +49,7 @@ eh3d-isocam drills drill_pth.drl holes.ncd
 drillpro-plan holes.ncd
 ```
 
-`drillpro-plan` (como `routepro-plan` más abajo) no está en los paquetes de las releases: ejecútelo desde una copia del código fuente con `cargo run --release --bin drillpro-plan -- holes.ncd`. Calcula el trabajo sobre el papel con los mismos taladros, herramientas y fichero de máquina que usa un arranque (`--data DIR` es la carpeta con la tabla de herramientas y la configuración), e indica hasta dónde llega cada eje. Un fichero de taladrado que no dice cómo están escritos sus números se rechaza hasta que usted elija (`--drill-format`). Compare el número de taladros y el tamaño del recuadro con la placa. Después abra el fichero en `drillpro`; sin fichero de máquina se ejecuta en el simulador.
+`drillpro-plan` (como `routepro-plan` más abajo) no está en los paquetes de las releases: ejecútelo desde una copia del código fuente con `cargo run --release --bin drillpro-plan -- holes.ncd`. Calcula el trabajo sobre el papel con los mismos taladros, herramientas y archivo de máquina que usa un arranque (`--data DIR` es la carpeta con la tabla de herramientas y la configuración), e indica hasta dónde llega cada eje. Un archivo de taladrado que no dice cómo están escritos sus números se rechaza hasta que usted elija (`--drill-format`). Compare el número de taladros y el tamaño del recuadro con la placa. Después abra el archivo en `drillpro`; sin archivo de máquina se ejecuta en el simulador.
 
 ## 5. Fresado del contorno (EH3D-ROUTEPRO)
 
@@ -58,7 +58,7 @@ eh3d-isocam route OUTLINE.gbr outline.plt
 routepro-plan outline.plt
 ```
 
-ROUTEPRO lee HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; las demás órdenes se cuentan y se ignoran). La profundidad, las pasadas y los avances de cada pluma están en su tabla de herramientas. La compensación del radio de la fresa se fija con `cutter_mm` en el fichero de máquina, para que los recorridos no se desplacen dos veces. EH3D-BUNGARD-GUI abre ficheros de taladrado y HP-GL, y contornos Gerber y DXF, y ejecuta los dos tipos de trabajo.
+ROUTEPRO lee HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; las demás órdenes se cuentan y se ignoran). La profundidad, las pasadas y los avances de cada pluma están en su tabla de herramientas. La compensación del radio de la fresa se fija con `cutter_mm` en el archivo de máquina, para que los recorridos no se desplacen dos veces. EH3D-BUNGARD-GUI abre archivos de taladrado y HP-GL, y contornos Gerber y DXF, y ejecuta los dos tipos de trabajo.
 
 ## 6. Una mesa que no es plana
 
@@ -82,7 +82,7 @@ phoenix-pnp preflight POSITIONS.csv FEEDERS.csv
 phoenix-pnp simulate POSITIONS.csv FEEDERS.csv
 ```
 
-Lee ficheros de posiciones de KiCad y tablas CSV; ejecute primero `parts` y compruebe que ha entendido el suyo, incluida la rotación de los componentes de la cara inferior. La tabla de alimentadores la escribe usted (el repositorio tiene ejemplos). Todo se ejecuta en una máquina simulada: el programa no mueve ninguna máquina y no tiene cámara.
+Lee archivos de posiciones de KiCad y tablas CSV; ejecute primero `parts` y compruebe que ha entendido el suyo, incluida la rotación de los componentes de la cara inferior. La tabla de alimentadores la escribe usted (el repositorio tiene ejemplos). Todo se ejecuta en una máquina simulada: el programa no mueve ninguna máquina y no tiene cámara.
 
 ## El mismo trabajo dentro de un proyecto
 
