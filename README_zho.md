@@ -12,7 +12,7 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center"><a href="README.md">🇺🇸 English</a> | <a href="README_spa.md">🇪🇸 Español</a> | <a href="README_fra.md">🇫🇷 Français</a> | <a href="README_ita.md">🇮🇹 Italiano</a> | <a href="README_deu.md">🇩🇪 Deutsch</a> | 🇨🇳 <b>中文</b> | <a href="README_jpn.md">🇯🇵 日本語</a> | <a href="README_por.md">🇵🇹 Português</a></p>
 
-### EH3D Fabrication Suite 的地图、架构和如实的现状：每个仓库的用途、已测试的内容，以及尚未在机床上运行的内容
+### EH3D Fabrication Suite 的地图、架构和如实的现状：每个仓库的用途、已测试的内容，以及尚未在机器上运行的内容
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**诚实性核对 - 今天真正能运行的内容：** 文档和套件的工具，它们只在计算机上运行（每个仓库都带的仓库检查和图片绘制工具、仓库之间的契约、提升版本并准备发布的脚本、准备工作区的脚本，以及创建新仓库的脚本）。套件处于最初阶段：已发布四十一个仓库（库、Bungard 程序、服务器和 Studio、节点和触摸屏、手机应用、CAM 和实用程序、更新器、本仓库，以及电子设计项目的九个早期库和工具，各有首个发布版本和早期代码），三个仅处于计划中（用于小型触摸屏的手持控制器、通往 HYDRA-UMC 的适配器，以及目前只有 README 的手表应用）。已发布的内容都在计算机上测试过，界面使用套件的八种语言；整个套件中只有 EH3D-DRILLPRO 的串行协议让真实机床动过（在一台 Bungard CCD MTC 上做了参考运行和各轴运动），还没有任何完整作业在机床上运行过。14 个测试覆盖仓库检查。
+**诚实性核对 - 今天真正能运行的内容：** 文档和套件的工具，它们只在计算机上运行（每个仓库都带的仓库检查和图片绘制工具、仓库之间的契约、提升版本并准备发布的脚本、准备工作区的脚本，以及创建新仓库的脚本）。套件处于最初阶段：已发布四十一个仓库（库、Bungard 程序、服务器和 Studio、节点和触摸屏、手机应用、CAM 和实用程序、更新器、本仓库，以及电子设计项目的九个早期库和工具，各有首个发布版本和早期代码），三个仅处于计划中（用于小型触摸屏的手持控制器、通往 HYDRA-UMC 的适配器，以及目前只有 README 的手表应用）。已发布的内容都在计算机上测试过，界面使用套件的八种语言；整个套件中只有 EH3D-DRILLPRO 的串行协议让真实机器动过（在一台 Bungard CCD MTC 上做了参考运行和各轴运动），还没有任何完整作业在机器上运行过。14 个测试覆盖仓库检查。
 
 ---
 
-> **安全（safety）与信息安全现状：** 本仓库不在机床上运行任何东西，也不是安全系统（safety）。这里的任何文档都绝不能取代机床及其控制器的限位、联锁和急停。
+> **安全（safety）与信息安全现状：** 本仓库不在机器上运行任何东西，也不是安全系统（safety）。这里的任何文档都绝不能取代机器及其控制器的限位、联锁和急停。
 
 ## 📋 速览
 
@@ -62,8 +62,8 @@ GPL-3.0-or-later - see LICENSE
 ## 🎯 概述
 
 * **套件地图：** 每个仓库、它的用途，以及它是已发布、已开始（有代码和测试但尚无发行版）还是仅为计划。
-* **架构：** 两个共享库、计划依赖它们且彼此从不依赖的程序、通往机床的节点和服务器，以及每个仓库遵循的规则。
-* **能力矩阵：** 哪些已在计算机上测试，哪些在机床上运行过（只有 EH3D-DRILLPRO 的协议，在一台机床上），让人无需猜测。
+* **架构：** 两个共享库、计划依赖它们且彼此从不依赖的程序、通往机器的节点和服务器，以及每个仓库遵循的规则。
+* **能力矩阵：** 哪些已在计算机上测试，哪些在机器上运行过（只有 EH3D-DRILLPRO 的协议，在一台机器上），让人无需猜测。
 * **约定：** 每个仓库携带的清单、仓库检查和八种语言的 README 文件。
 * **检查与工具：** 仓库检查、文档之间的链接检查、两张 README 图片的绘制工具和状态灯，由本仓库复制到每个仓库（`tools/sync_shared_tools.py` 会指出谁落后了），以及退出码约定的检查器。`banner_check.py` 检查每个横幅的文字是否与清单一致，`docs/vendored.lock` 记录每个共享工具的来源和版本。
 * **套件契约：** `tools/suite_contract.py` 检查任何单个仓库都无法自行检查的关系：每个清单都能被 Updater 的解析器读取并带有其文件夹的名称，按路径依赖同级仓库时要写明所需版本，地图中的版本是最新发布的版本，屏幕和服务器在端口上一致，共享验证器处处相同，`docs/suite.json` 与重复其取值的位置一致，并且每个仓库都有问题表单。多数发现只是警告；地图落后于已发布的版本或清单无法读取则是错误。
@@ -89,7 +89,7 @@ EH3D-DOCS 是整体描述套件的地方。每个仓库在自己的 README 中�
 
 | 威胁 | 防御 |
 |---|---|
-| 声称套件的能力超过实际 | 能力矩阵把“在计算机上测试”与“在机床上运行”分开，在有任何人都能运行的代码之前，仓库一律列为计划中 |
+| 声称套件的能力超过实际 | 能力矩阵把“在计算机上测试”与“在机器上运行”分开，在有任何人都能运行的代码之前，仓库一律列为计划中 |
 | 不该公开的私有引用、人员或工具 | `tools/ci_validate.py` 会在每个文本文件中检查绝不能出现在公开文件里的词，并使检查失败 |
 | 文档之间的失效链接 | 当某个 Markdown 文件的相对链接指向不存在的文件时，`tools/check_links.py` 会失败 |
 | 某种语言的 README 与其他语言偏离 | 检查会比较八个文件的标题结构、项目状态的信号灯和版本 |
@@ -164,7 +164,7 @@ EH3D-DOCS/
 │   ├── STATUS.md                                已有的、缺少的和仍未决定的
 │   ├── SUITE_MAP.md                             每个仓库及其是否已存在
 │   ├── ARCHITECTURE.md                          分层和规则
-│   ├── CAPABILITY_MATRIX.md                     已测试的内容和在机床上运行过的内容
+│   ├── CAPABILITY_MATRIX.md                     已测试的内容和在机器上运行过的内容
 │   ├── CONVENTIONS.md                           清单、检查和 README
 │   ├── UPDATING.md                              CM5 与电脑的更新方式
 │   ├── LOCAL_WORK.md                            不依赖 GitHub 制作、保存和安装发布版本
@@ -225,12 +225,12 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 
 ## 🔗 相关项目
 
-* [EH3D-COMMON](https://github.com/JuanenRac/EH3D-COMMON)：项目容器、机床类型和节点的固件基础
+* [EH3D-COMMON](https://github.com/JuanenRac/EH3D-COMMON)：项目容器、机器类型和节点的固件基础
 * [EH3D-CORE-LIBS](https://github.com/JuanenRac/EH3D-CORE-LIBS)：Gerber、Excellon 和 G 代码的读取库
 * [EH3D-DRILLPRO](https://github.com/JuanenRac/EH3D-DRILLPRO) 和 [EH3D-ROUTEPRO](https://github.com/JuanenRac/EH3D-ROUTEPRO)：钻孔和铣削程序
-* [EH3D-BUNGARD-GUI](https://github.com/JuanenRac/EH3D-BUNGARD-GUI) 和 [EH3D-PHOENIX-CNC](https://github.com/JuanenRac/EH3D-PHOENIX-CNC)：Bungard 机床的现代界面和机床控制程序
-* [EH3D-SERVER](https://github.com/JuanenRac/EH3D-SERVER) 和 [EH3D-NODE-BUNGARD](https://github.com/JuanenRac/EH3D-NODE-BUNGARD)：程序的中心和通往机床的节点
-* [EH3D-STUDIO](https://github.com/JuanenRac/EH3D-STUDIO)、[EH3D-NODE-BUNGARD-HMI](https://github.com/JuanenRac/EH3D-NODE-BUNGARD-HMI) 和 [EH3D-NODE-BUNGARD-AUX](https://github.com/JuanenRac/EH3D-NODE-BUNGARD-AUX)：服务器的配置面板（含来自 GitHub 的更新）、机床的触摸屏，以及钻头上的节点（RTSP 与 ONVIF 摄像头、测量工作台的激光、主轴转速和温度）
+* [EH3D-BUNGARD-GUI](https://github.com/JuanenRac/EH3D-BUNGARD-GUI) 和 [EH3D-PHOENIX-CNC](https://github.com/JuanenRac/EH3D-PHOENIX-CNC)：Bungard 机器的现代界面和机器控制程序
+* [EH3D-SERVER](https://github.com/JuanenRac/EH3D-SERVER) 和 [EH3D-NODE-BUNGARD](https://github.com/JuanenRac/EH3D-NODE-BUNGARD)：程序的中心和通往机器的节点
+* [EH3D-STUDIO](https://github.com/JuanenRac/EH3D-STUDIO)、[EH3D-NODE-BUNGARD-HMI](https://github.com/JuanenRac/EH3D-NODE-BUNGARD-HMI) 和 [EH3D-NODE-BUNGARD-AUX](https://github.com/JuanenRac/EH3D-NODE-BUNGARD-AUX)：服务器的配置面板（含来自 GitHub 的更新）、机器的触摸屏，以及钻头上的节点（RTSP 与 ONVIF 摄像头、测量工作台的激光、主轴转速和温度）
 * [EH3D-UPDATER](https://github.com/JuanenRac/EH3D-UPDATER) 和 [ELECTRO-HOBBY-3D-UPDATER](https://github.com/JuanenRac/ELECTRO-HOBBY-3D-UPDATER)：安装和更新这些仓库
 * [EH3D-PHOENIX-PCB](https://github.com/JuanenRac/EH3D-PHOENIX-PCB) 和 [EH3D-PHOENIX-CAD](https://github.com/JuanenRac/EH3D-PHOENIX-CAD)（电子设计和机械设计，均已有首个发布版本），以及电子设计项目及其桥接的另外九个仓库（实验室、验证器、热实验室、通往 HYDRA-UMC 的适配器）：除仅处于计划中的 HYDRA-UMC 适配器外，均已有早期代码的首个发布版本
 
@@ -253,7 +253,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 
 * 提交 pull request 之前运行 `python -I tools/ci_validate.py`、`python -I tools/check_links.py` 和工具的测试：必须全部通过。见 [CONTRIBUTING.md](CONTRIBUTING.md) 和[行为准则](CODE_OF_CONDUCT.md)。
 * README 有八种语言：修改文字时要同步修改全部八个文件，两张图片由 `tools/make_architecture.py` 和 `tools/make_structure.py` 根据 `docs/architecture.json` 和 `docs/structure.json` 绘制。
-* 不要把只在计算机上试过的内容描述为能在机床上工作：能力矩阵会说明哪个是哪个。
+* 不要把只在计算机上试过的内容描述为能在机器上工作：能力矩阵会说明哪个是哪个。
 * 请私下报告漏洞：[SECURITY.md](SECURITY.md)。问题、想法和报告：electrohobby3d@gmail.com（[SUPPORT.md](SUPPORT.md)）。
 
 ## 👤 作者

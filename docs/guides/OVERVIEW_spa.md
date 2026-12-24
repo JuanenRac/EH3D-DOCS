@@ -4,7 +4,7 @@
 
 *Traducción sin revisión de un hablante nativo.*
 
-EH3D es un conjunto de programas separados para un taller pequeño. Cada uno sirve por sí solo; se intercambian **ficheros**, y los programas que mueven máquinas pueden además enviar su trabajo a un único **servidor**. Cada repositorio está en `https://github.com/JuanenRac/<name>`; la lista completa con las releases está en el [mapa de la suite](../SUITE_MAP.md). Nada de esto ha ejecutado un trabajo en una máquina: vea [la primera página de las guías](README_spa.md).
+EH3D es un conjunto de programas separados para un taller pequeño. Cada uno sirve por sí solo; se intercambian **archivos**, y los programas que mueven máquinas pueden además enviar su trabajo a un único **servidor**. Cada repositorio está en `https://github.com/JuanenRac/<name>`; la lista completa con las releases está en el [mapa de la suite](../SUITE_MAP.md). Nada de esto ha ejecutado un trabajo en una máquina: vea [la primera página de las guías](README_spa.md).
 
 ## Según lo que quiera hacer
 
@@ -12,7 +12,7 @@ EH3D es un conjunto de programas separados para un taller pequeño. Cada uno sir
 |---|---|---|
 | dibujar un esquema y una placa | EH3D-PHOENIX-PCB | `phoenix` |
 | dibujar una caja o una pieza mecánica | EH3D-PHOENIX-CAD | `eh3d-phoenix-cad` |
-| ver ficheros Gerber y de taladrado | EH3D-GERBERVIEWER | `eh3d-gerberview` |
+| ver archivos Gerber y de taladrado | EH3D-GERBERVIEWER | `eh3d-gerberview` |
 | fresar el cobre de una placa (aislamiento) | EH3D-ISOCAM | `eh3d-isocam` |
 | taladrar una placa en una Bungard CCD | EH3D-DRILLPRO, o EH3D-BUNGARD-GUI | `drillpro`, `drillpro-plan`, `bungard-gui` |
 | fresar el contorno de una placa en una Bungard CCD | EH3D-ROUTEPRO, o EH3D-BUNGARD-GUI | `routepro`, `routepro-plan`, `bungard-gui` |
@@ -48,14 +48,14 @@ Las herramientas de planificación `drillpro-plan` y `routepro-plan` se compilan
                   STUDIO (web), ANDROID and IOS apps, touch screens
 ```
 
-Las flechas muestran qué fichero o mensaje produce un programa para otro. No son una cadena probada: ningún diseño la ha recorrido entera, y la lectura de un fichero hecho por otro programa de la suite hay que comprobarla siempre (ábralo, cuente los taladros, mire el contorno).
+Las flechas muestran qué archivo o mensaje produce un programa para otro. No son una cadena probada: ningún diseño la ha recorrido entera, y la lectura de un archivo hecho por otro programa de la suite hay que comprobarla siempre (ábralo, cuente los taladros, mire el contorno).
 
 ## Las tres formas de compartir trabajo entre programas
 
-1. **Ficheros sueltos**: Gerber, Excellon, HP-GL, DXF, SVG, STL, código G, CSV.
-2. **El proyecto `.eh3d`**: un solo fichero con una rama para cada programa; cada programa escribe solo su rama y avisa cuando lo que hizo está desfasado ([PROJECT_FILE.md](../PROJECT_FILE.md)).
+1. **Archivos sueltos**: Gerber, Excellon, HP-GL, DXF, SVG, STL, código G, CSV.
+2. **El proyecto `.eh3d`**: un solo archivo con una rama para cada programa; cada programa escribe solo su rama y avisa cuando lo que hizo está desfasado ([PROJECT_FILE.md](../PROJECT_FILE.md)).
 3. **El servidor**: los programas envían trabajos o guardan resultados en EH3D-SERVER, que otros clientes leen después ([SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_spa.md)). Todos los programas funcionan sin él.
 
 ## Quién puede llegar a una máquina
 
-A una máquina llega un programa directamente (puerto serie o nodo, indicado en su fichero de máquina) o el servidor. El panel web, las aplicaciones de teléfono y las pantallas táctiles solo hablan con el servidor. Sin ninguna configuración, DRILLPRO, ROUTEPRO y BUNGARD-GUI funcionan sobre un **simulador** y no mueven nada.
+A una máquina llega un programa directamente (puerto serie o nodo, indicado en su archivo de máquina) o el servidor. El panel web, las aplicaciones de teléfono y las pantallas táctiles solo hablan con el servidor. Sin ninguna configuración, DRILLPRO, ROUTEPRO y BUNGARD-GUI funcionan sobre un **simulador** y no mueven nada.

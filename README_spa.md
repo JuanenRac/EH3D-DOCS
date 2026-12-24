@@ -64,12 +64,12 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 * **El mapa de la suite:** cada repositorio, para qué sirve y si está publicado, empezado (código con pruebas y sin versión todavía) o solo previsto.
 * **La arquitectura:** las dos bibliotecas compartidas, los programas que deben depender de ellas y nunca entre sí, el nodo y el servidor que llegan a la máquina, y las reglas que sigue cada repositorio.
 * **La matriz de capacidades:** qué se ha probado en un ordenador y qué se ha ejecutado en una máquina (solo el protocolo de EH3D-DRILLPRO, en una máquina), para que nadie tenga que adivinar.
-* **Las convenciones:** el manifiesto que lleva cada repositorio, la comprobación del repositorio y los ficheros README en ocho idiomas.
+* **Las convenciones:** el manifiesto que lleva cada repositorio, la comprobación del repositorio y los archivos README en ocho idiomas.
 * **Las comprobaciones y las herramientas:** la comprobación del repositorio, la de los enlaces entre los documentos, los dibujantes de las dos imágenes del README y las luces de estado, copiados en cada repositorio desde este (`tools/sync_shared_tools.py` dice quién va por detrás), y el verificador de la convención de códigos de salida; `banner_check.py` comprueba que el texto de cada banner dice lo que dice el manifiesto, y `docs/vendored.lock` anota el origen y la versión de cada herramienta compartida.
 * **El contrato de la suite:** `tools/suite_contract.py` comprueba las relaciones que ningún repositorio puede comprobar por sí solo: cada manifiesto se lee con el analizador del Updater y lleva el nombre de su carpeta, una dependencia de un hermano por ruta dice qué versión necesita, las versiones del mapa son las últimas releases, las pantallas y el servidor coinciden en el puerto, el validador compartido es el mismo en todas partes, `docs/suite.json` coincide con los sitios que repiten sus valores y cada repositorio tiene los formularios de incidencias. La mayoría de los hallazgos son avisos; un mapa atrasado respecto a una release publicada o un manifiesto que no se puede leer es un error.
 * **Versiones, publicaciones y trabajo nuevo:** `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py` y `vendored_tools_report.py` ([docs/RELEASING.md](docs/RELEASING.md)), un flujo de validación reutilizable ([docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md)), `bootstrap_workspace.py` para traer lo que necesita un repositorio y `new_repo.py` para crear un repositorio nuevo. `bump_version.py` también sube las dependencias internas que piden una versión mínima, las entradas de `Cargo.lock` de los paquetes de un espacio de trabajo y el manifiesto del actualizador de toda la familia.
 * **Cómo se actualiza:** un PC de desarrollo toma las **releases firmadas de una carpeta** con EH3D-UPDATER, sin GitHub; la CM5 del taller se actualiza **por releases**, subidas en la página de Studio o descargadas de GitHub ([docs/UPDATING.md](docs/UPDATING.md)). Cómo se hacen las releases, se guardan en `dist` y se comprueban sin GitHub está en [docs/LOCAL_WORK.md](docs/LOCAL_WORK.md).
-* **Las guías comunes:** lo que comparten varios repositorios se escribe aquí una sola vez y los repositorios lo enlazan: el marco de paneles de los programas, el contrato de ajustes y los clientes que lo siguen, los códigos de error y sus tablas, el paso a un solo lector de Gerber y Excellon, las bases de datos comunes, la cadena de publicación y las lecciones del CI, las reglas de diseño, los cinco documentos de cada repositorio, el glosario de nombres, el fichero de proyecto `.eh3d` y el aspecto que comparten los programas PHOENIX.
+* **Las guías comunes:** lo que comparten varios repositorios se escribe aquí una sola vez y los repositorios lo enlazan: el marco de paneles de los programas, el contrato de ajustes y los clientes que lo siguen, los códigos de error y sus tablas, el paso a un solo lector de Gerber y Excellon, las bases de datos comunes, la cadena de publicación y las lecciones del CI, las reglas de diseño, los cinco documentos de cada repositorio, el glosario de nombres, el archivo de proyecto `.eh3d` y el aspecto que comparten los programas PHOENIX.
 
 ## 🧩 Papel en EH3D
 
@@ -90,10 +90,10 @@ Este repositorio no tiene ningún programa que reciba entradas de fuera; lo que 
 | Amenaza | Defensa |
 |---|---|
 | Una afirmación de que la suite hace más de lo que hace | la matriz de capacidades separa «probado en un ordenador» de «ejecutado en una máquina», y un repositorio figura como previsto hasta que tenga código que cualquiera pueda ejecutar |
-| Una referencia privada, una persona o una herramienta que no debe ser pública | `tools/ci_validate.py` falla con las palabras que nunca deben aparecer en un fichero público, en cada fichero de texto |
-| Un enlace roto entre los documentos | `tools/check_links.py` falla cuando un enlace relativo de un fichero Markdown apunta a un fichero que no existe |
-| Un idioma del README que se desvía de los demás | la comprobación compara la estructura de los encabezados, los semáforos del estado del proyecto y la versión en los ocho ficheros |
-| Ficheros que no deben versionarse (compilaciones, claves, registros, ficheros grandes) | la comprobación del repositorio rechaza carpetas de compilación, carpetas privadas, ficheros de claves y de registros y ficheros de más de 1,5 MB bajo control de versiones |
+| Una referencia privada, una persona o una herramienta que no debe ser pública | `tools/ci_validate.py` falla con las palabras que nunca deben aparecer en un archivo público, en cada archivo de texto |
+| Un enlace roto entre los documentos | `tools/check_links.py` falla cuando un enlace relativo de un archivo Markdown apunta a un archivo que no existe |
+| Un idioma del README que se desvía de los demás | la comprobación compara la estructura de los encabezados, los semáforos del estado del proyecto y la versión en los ocho archivos |
+| Archivos que no deben versionarse (compilaciones, claves, registros, archivos grandes) | la comprobación del repositorio rechaza carpetas de compilación, carpetas privadas, archivos de claves y de registros y archivos de más de 1,5 MB bajo control de versiones |
 
 ## 🔌 Interfaces
 
@@ -113,12 +113,12 @@ Este repositorio no tiene ningún programa que reciba entradas de fuera; lo que 
 
 ## ⚙️ Configuración
 
-Las herramientas necesitan Python 3.10 o posterior y ninguna instalación, y leen los ficheros del repositorio en el que viven. Las reglas que aplican están en el código de `tools/ci_validate.py`, y los valores de la suite que repiten varios repositorios están en `docs/suite.json`:
+Las herramientas necesitan Python 3.10 o posterior y ninguna instalación, y leen los archivos del repositorio en el que viven. Las reglas que aplican están en el código de `tools/ci_validate.py`, y los valores de la suite que repiten varios repositorios están en `docs/suite.json`:
 
 | Regla | Límite | Dónde |
 |---|---|---|
-| Tamaño de un fichero versionado | como máximo 1 500 000 bytes | `MAX_TRACKED_BYTES` |
-| Idiomas del README | ocho ficheros, con la misma estructura de encabezados y los mismos semáforos | `LANGUAGES` |
+| Tamaño de un archivo versionado | como máximo 1 500 000 bytes | `MAX_TRACKED_BYTES` |
+| Idiomas del README | ocho archivos, con la misma estructura de encabezados y los mismos semáforos | `LANGUAGES` |
 | Campos del manifiesto | los 14 campos de `REQUIRED`; la versión del manifiesto es la de `VERSION` (`native_version`) y la de la entrada más reciente del registro de cambios | `REQUIRED` |
 | Las constantes de la suite | el puerto del servidor, el esquema del manifiesto, los ocho idiomas del README, el campo de rpm, la forma de una versión, los formularios de incidencias | `docs/suite.json` |
 | Excepciones conocidas del contrato | un `check repositorio` por línea, que se quita al arreglar la causa | `docs/suite_contract_allow.txt` |
@@ -144,7 +144,7 @@ Las herramientas tienen 684 pruebas (`python -I -m unittest discover -s tools -p
 
 ## 🏗️ Compilación y publicación
 
-La versión vive en el fichero `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). No hay nada que compilar; las versiones se publican en GitHub.
+La versión vive en el archivo `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). No hay nada que compilar; las versiones se publican en GitHub.
 
 ## 📂 Estructura del repositorio
 
@@ -239,7 +239,7 @@ El README y los textos existen en inglés, español, francés, italiano, alemán
 * [El mapa de la suite](docs/SUITE_MAP.md), [la arquitectura](docs/ARCHITECTURE.md), [la matriz de capacidades](docs/CAPABILITY_MATRIX.md) y [las convenciones](docs/CONVENTIONS.md).
 * [Publicar una versión](docs/RELEASING.md), [cómo se mantienen actualizadas las máquinas](docs/UPDATING.md) y [la validación reutilizable](docs/REUSABLE_VALIDATION.md).
 * **[Guías de usuario](docs/guides/README.md)** (en ocho idiomas, sin revisión de un hablante nativo): primeros pasos, instalar y verificar las descargas, flujos de trabajo, servidor y clientes, nodos y seguridad, ajustes y solución de problemas.
-* **[Tutoriales](docs/tutorials/README.md)** (en ocho idiomas): de una PCB a los programas Bungard, de una pieza CAD a un fichero de impresión 3D y una chapa en el láser y en la CNC. Además: [el servidor en una CM5](docs/tutorials/TUTORIAL_SERVER_ON_CM5_spa.md), desde una release, aún sin ejecutar en una CM5.
+* **[Tutoriales](docs/tutorials/README.md)** (en ocho idiomas): de una PCB a los programas Bungard, de una pieza CAD a un archivo de impresión 3D y una chapa en el láser y en la CNC. Además: [el servidor en una CM5](docs/tutorials/TUTORIAL_SERVER_ON_CM5_spa.md), desde una release, aún sin ejecutar en una CM5.
 * Las guías comunes: [paneles y menús](docs/DOCKING.md), [contrato de ajustes y clientes](docs/CLIENT_SYNC.md), [códigos de error](docs/ERROR_CODES.md), [un solo lector de Gerber](docs/GERBER_MIGRATION.md), [datos comunes](docs/MATERIALS_DATA.md), [cadena de publicación y lecciones del CI](docs/RELEASE_CHAIN.md), [reglas de diseño](docs/DESIGN_RULES.md), [los cinco documentos de un repositorio](docs/DOCS_TEMPLATE.md), [el glosario](docs/GLOSSARY.md), [el proyecto `.eh3d`](docs/PROJECT_FILE.md) y [la familia PHOENIX](docs/PHOENIX_FAMILY.md).
 * [Usar los crates compartidos desde otro repositorio](https://github.com/JuanenRac/EH3D-COMMON/blob/main/docs/CONSUMING.md): las carpetas hermanas, la línea de ruta y versión, las etiquetas contra las que compila la CI y `min_common`.
 * [Registro de cambios](CHANGELOG.md)

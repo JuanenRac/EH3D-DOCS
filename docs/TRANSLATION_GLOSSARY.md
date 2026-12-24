@@ -36,7 +36,7 @@ The parity of the eight languages in the texts of the repositories (missing keys
 | Warning | Aviso | Warnung | Avertissement | Avviso | 警告 | 警告 | Aviso |
 | Ready | Listo | Bereit | Prêt | Pronto | 準備完了 | 就绪 | Pronto |
 | Server | Servidor | Server | Serveur | Server | サーバー | 服务器 | Servidor |
-| Machine | Máquina | Maschine | Machine | Macchina | マシン | 机器 | Máquina |
+| Machine | Máquina | Maschine | Machine | Macchina | 機械 | 机器 | Máquina |
 | Job | Trabajo | Auftrag | Travail | Lavoro | ジョブ | 作业 | Trabalho |
 | User | Usuario | Benutzer | Utilisateur | Utente | ユーザー | 用户 | Utilizador |
 | Password | Contraseña | Passwort | Mot de passe | Password | パスワード | 密码 | Palavra-passe |

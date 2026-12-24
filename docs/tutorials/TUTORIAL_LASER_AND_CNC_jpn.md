@@ -65,9 +65,9 @@ phoenix-cnc --import examples/plate.dxf --out part.nc --lang en
 phoenix-cnc --report part.nc --lang en
 ```
 
-`--import` は 3 本のパスを読み、その上を深さ 1 mm、0.5 mm ずつ 2 回で切る動きを書きます（動作設定の `import_depth`、`import_pass`、`import_feed`）。工具中心が線上を通り、工具半径の補正はしません。`--report` は終了コード `1` で、**主軸が止まったまま** 切削することと、プログラムの終了がないことを警告します。
+`--import` は 3 本のパスを読み、その上を深さ 1 mm、0.5 mm ずつ 2 回で切る動きを書きます（動作設定の `import_depth`、`import_pass`、`import_feed`）。工具中心が線上を通り、工具半径の補正はしません。`--report` は終了コード `1` で、**スピンドルが止まったまま** 切削することと、プログラムの終了がないことを警告します。
 
-### 6. 主軸と終了を追加する
+### 6. スピンドルと終了を追加する
 
 `part.nc` をテキストエディターで開き、先頭に次の 2 行を入れます:
 

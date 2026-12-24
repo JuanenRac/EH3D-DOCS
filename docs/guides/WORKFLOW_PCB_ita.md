@@ -21,7 +21,7 @@ phoenix check --rules RULES.json BOARD
 phoenix export --out fab BOARD
 ```
 
-`export` scrive un file Gerber X2 per ogni strato (`NN_<layer>.gbr`), `drill_pth.drl` e `drill_npth.drl`, `placement.csv`, `bom.csv` e `manifest.json` con lo SHA-256 di ogni file. Rilegge i file prima di scriverli e non sostituisce mai un file esistente. Dettagli: `docs/EXPORT.md` di quel repository.
+`export` scrive un file Gerber X2 per ogni livello (`NN_<layer>.gbr`), `drill_pth.drl` e `drill_npth.drl`, `placement.csv`, `bom.csv` e `manifest.json` con lo SHA-256 di ogni file. Rilegge i file prima di scriverli e non sostituisce mai un file esistente. Dettagli: `docs/EXPORT.md` di quel repository.
 
 ## 2. Guardate prima di tagliare
 

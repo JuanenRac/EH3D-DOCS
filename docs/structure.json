@@ -5,7 +5,7 @@
   "exempt": [],
   "tagline": {
     "en": "Two levels: the folders, and the files that carry the logic.",
-    "es": "Dos niveles: las carpetas y los ficheros que llevan la lógica.",
+    "es": "Dos niveles: las carpetas y los archivos que llevan la lógica.",
     "de": "Zwei Ebenen: die Ordner und die Dateien, die die Logik tragen.",
     "fr": "Deux niveaux : les dossiers et les fichiers qui portent la logique.",
     "it": "Due livelli: le cartelle e i file che portano la logica.",
@@ -105,7 +105,7 @@
             "fr": "ce qui a été testé et ce qui a tourné sur une machine",
             "it": "cosa è stato provato e cosa eseguito su una macchina",
             "ja": "テスト済みのものと機械で動かしたもの",
-            "zh": "已测试的内容和在机床上运行过的内容",
+            "zh": "已测试的内容和在机器上运行过的内容",
             "pt": "o que foi testado e o que foi executado numa máquina"
           },
           "name": "CAPABILITY_MATRIX.md"

@@ -59,4 +59,4 @@ EH3D-DRILLPRO で `run.bat`（Windows）または `./run.sh`（Linux、macOS）�
 
 ## 実機を接続する前に
 
-[NODES_AND_SAFETY.md](NODES_AND_SAFETY_jpn.md) を読んでください。そのうえで、機械の非常停止に手が届く状態で、主軸に刃物を付けず、テーブルに何も置かずに始めてください。
+[NODES_AND_SAFETY.md](NODES_AND_SAFETY_jpn.md) を読んでください。そのうえで、機械の非常停止に手が届く状態で、スピンドルに刃物を付けず、テーブルに何も置かずに始めてください。

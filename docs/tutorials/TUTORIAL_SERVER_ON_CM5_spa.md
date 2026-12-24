@@ -4,11 +4,11 @@ Instalará EH3D-SERVER desde una release publicada en una CM5, como servicio que
 
 *Traducción sin revisión de un hablante nativo.*
 
-**Qué se ha comprobado:** los pasos salen del código, de los ficheros de `deploy/` y de `docs/DEPLOY.md` de EH3D-SERVER. La release 0.3.7 se descargó en un PC: sus firmas y su suma son correctas, y se leyeron su contenido y las bibliotecas que pide su programa. **Ninguna orden de esta página se ha ejecutado en una CM5** y no se conectó ninguna máquina. El servidor no es un sistema de seguridad.
+**Qué se ha comprobado:** los pasos salen del código, de los archivos de `deploy/` y de `docs/DEPLOY.md` de EH3D-SERVER. La release 0.3.7 se descargó en un PC: sus firmas y su suma son correctas, y se leyeron su contenido y las bibliotecas que pide su programa. **Ninguna orden de esta página se ha ejecutado en una CM5** y no se conectó ninguna máquina. El servidor no es un sistema de seguridad.
 
 ## Lo que esta página no sabe
 
-El código y los ficheros de despliegue no dicen nada de la placa portadora, sus pines o cableado, el almacenamiento, la preparación del sistema operativo, la red (direcciones, nombres, wifi, cortafuegos) ni la ubicación de las máquinas. Eso lo decide usted. `cm5.local`, `CODE`, `NAME` y `A-LONG-PASSWORD` son marcadores que debe sustituir.
+El código y los archivos de despliegue no dicen nada de la placa portadora, sus pines o cableado, el almacenamiento, la preparación del sistema operativo, la red (direcciones, nombres, wifi, cortafuegos) ni la ubicación de las máquinas. Eso lo decide usted. `cm5.local`, `CODE`, `NAME` y `A-LONG-PASSWORD` son marcadores que debe sustituir.
 
 ## 1. Comprobar el equipo
 
@@ -114,7 +114,7 @@ sudo systemctl restart eh3d-server
 
 ### HTTPS con Caddy
 
-Deje `listen` en `127.0.0.1:18200`. En el fichero, escriba el nombre de su CM5 donde dice `cm5.local`. Copie `/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt` a cada dispositivo y márquelo como de confianza. Detrás del proxy ponga además `trust_forwarded_for = true` (o `login_ip_limit = 0`) en `server.cfg` y reinicie el servidor.
+Deje `listen` en `127.0.0.1:18200`. En el archivo, escriba el nombre de su CM5 donde dice `cm5.local`. Copie `/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt` a cada dispositivo y márquelo como de confianza. Detrás del proxy ponga además `trust_forwarded_for = true` (o `login_ip_limit = 0`) en `server.cfg` y reinicie el servidor.
 
 ```bash
 sudo apt install caddy

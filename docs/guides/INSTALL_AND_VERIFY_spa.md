@@ -6,20 +6,20 @@
 
 ## Qué contiene una release
 
-| Fichero | Qué es |
+| Archivo | Qué es |
 |---|---|
 | el paquete | un programa (`.zip` para Windows, `.tar.gz` para Linux y macOS), una imagen de firmware (`.bin`), la aplicación Android (`.apk`), las páginas de Studio o un archivo del código fuente |
-| `<package>.sha256` | el SHA-256 de ese paquete: muestra que el fichero llegó entero |
+| `<package>.sha256` | el SHA-256 de ese paquete: muestra que el archivo llegó entero |
 | `<package>.sig` | una firma OpenSSH de ese paquete: muestra quién lo hizo (la aplicación Android no tiene una propia, la firma el registro) |
-| `eh3d-release.json` | el registro: el repositorio, la versión y cada fichero con su arquitectura, tamaño y SHA-256 |
+| `eh3d-release.json` | el registro: el repositorio, la versión y cada archivo con su arquitectura, tamaño y SHA-256 |
 | `eh3d-release.json.sig` | la firma del registro |
-| `SHA256SUMS` | en muchas releases, no en todas: el SHA-256 de los demás ficheros de la release en una sola lista |
+| `SHA256SUMS` | en muchas releases, no en todas: el SHA-256 de los demás archivos de la release en una sola lista |
 
-Cada paquete tiene su propio `.sha256`, y el registro los lista todos. `SHA256SUMS` no está firmado: como un `.sha256`, solo muestra que un fichero llegó entero, así que no sustituye a la comprobación de las firmas de más abajo. Las releases publicadas antes de que existiera el registro solo tienen el `.sha256` y el `.sig` de cada fichero.
+Cada paquete tiene su propio `.sha256`, y el registro los lista todos. `SHA256SUMS` no está firmado: como un `.sha256`, solo muestra que un archivo llegó entero, así que no sustituye a la comprobación de las firmas de más abajo. Las releases publicadas antes de que existiera el registro solo tienen el `.sha256` y el `.sig` de cada archivo.
 
 ## Qué paquete
 
-| Tiene | Coja el fichero que termina en |
+| Tiene | Coja el archivo que termina en |
 |---|---|
 | Windows de 64 bits (32 bits) | `windows-x86_64.zip` (`windows-x86.zip`) |
 | Linux en un PC | `linux-x86_64.tar.gz` |
@@ -31,8 +31,8 @@ No todos los repositorios publican todos los sistemas. DRILLPRO y ROUTEPRO publi
 
 ## Compruébelo
 
-1. Ponga el paquete y los otros cuatro ficheros en una carpeta.
-2. Guarde la clave pública de las releases en un fichero llamado `allowed_signers`. La línea que hay que guardar, y su huella, están en [RELEASE_KEY.md](../RELEASE_KEY.md). Tómela de este repositorio, no de la carpeta descargada.
+1. Ponga el paquete y los otros cuatro archivos en una carpeta.
+2. Guarde la clave pública de las releases en un archivo llamado `allowed_signers`. La línea que hay que guardar, y su huella, están en [RELEASE_KEY.md](../RELEASE_KEY.md). Tómela de este repositorio, no de la carpeta descargada.
 3. La forma fácil, con Python y `ssh-keygen`, desde una copia de este repositorio:
 
 ```bash
@@ -57,13 +57,13 @@ Get-Content .\PACKAGE.sha256
 cmd /c "ssh-keygen -Y verify -f allowed_signers -I eh3d-release -n eh3d-release -s PACKAGE.sig < PACKAGE"
 ```
 
-La respuesta debe ser `Good "eh3d-release" signature`. Después abra `eh3d-release.json` y compruebe que nombra el repositorio y la versión que quería, y su fichero con su SHA-256. Si algo no coincide, no ejecute el fichero.
+La respuesta debe ser `Good "eh3d-release" signature`. Después abra `eh3d-release.json` y compruebe que nombra el repositorio y la versión que quería, y su archivo con su SHA-256. Si algo no coincide, no ejecute el archivo.
 
 La firma la comprueba usted, no el sistema operativo: no es un certificado de firma de código de Windows ni de macOS.
 
 ## Instale
 
-Un programa de escritorio no necesita instalador: descomprima el archivo en una carpeta propia y ejecute el programa de dentro. Mantenga juntos los ficheros de la carpeta (algunos paquetes llevan junto al programa una biblioteca para ficheros PDF, ejemplos de configuración o guías).
+Un programa de escritorio no necesita instalador: descomprima el archivo en una carpeta propia y ejecute el programa de dentro. Mantenga juntos los archivos de la carpeta (algunos paquetes llevan junto al programa una biblioteca para archivos PDF, ejemplos de configuración o guías).
 
 * **Servidor y panel web**: [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_spa.md) y `docs/DEPLOY.md` de EH3D-SERVER.
 * **Aplicación Android**: compruebe la carpeta como arriba y después instale el `.apk` permitiendo la instalación desde ese origen. Una actualización solo se instala sobre la aplicación anterior cuando ambas están firmadas con la misma clave de Android.

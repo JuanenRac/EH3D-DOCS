@@ -4,7 +4,7 @@
 
 *本译文未经母语者审校。*
 
-**已验证的内容：**下面的每条命令都用已发布的 Windows 安装包运行过（PHOENIX-PCB 0.3.0、GERBERVIEWER 0.1.6、ISOCAM 0.2.7、DRILLPRO 0.3.1、ROUTEPRO 0.2.8），三个文件也在没有机床的情况下载入了两个 Bungard 程序。**没有钻孔、铣削或切割任何东西。**本套件从未在 Bungard 机床上完成过一个完整作业。
+**已验证的内容：**下面的每条命令都用已发布的 Windows 安装包运行过（PHOENIX-PCB 0.3.0、GERBERVIEWER 0.1.6、ISOCAM 0.2.7、DRILLPRO 0.3.1、ROUTEPRO 0.2.8），三个文件也在没有机器的情况下载入了两个 Bungard 程序。**没有钻孔、铣削或切割任何东西。**本套件从未在 Bungard 机器上完成过一个完整作业。
 
 ## 开始之前
 
@@ -47,7 +47,7 @@ eh3d-isocam check fab/02_f_cu.gbr
 eh3d-isocam isolate fab/02_f_cu.gbr iso.plt --passes 2 --offset-x-mm 5 --offset-y-mm 25 --hpgl-shift-negative no
 ```
 
-`check` 回答 `the tool fits between every piece of copper`。结果是给 ROUTEPRO 的 HP-GL 文件：8 条路径，第一遍用笔 `SP1`，第二遍用 `SP2`。刀具为 0.2 mm（`fine_tool_mm`）；`eh3d-isocam config` 列出所有设置及默认值。底层需要镜像（设置项 `mirror`）；本例只有顶层。用于 G 代码机床时改为输出 `iso.nc`，并用 `eh3d-isocam simulate iso.nc` 检查。
+`check` 回答 `the tool fits between every piece of copper`。结果是给 ROUTEPRO 的 HP-GL 文件：8 条路径，第一遍用笔 `SP1`，第二遍用 `SP2`。刀具为 0.2 mm（`fine_tool_mm`）；`eh3d-isocam config` 列出所有设置及默认值。底层需要镜像（设置项 `mirror`）；本例只有顶层。用于 G 代码机器时改为输出 `iso.nc`，并用 `eh3d-isocam simulate iso.nc` 检查。
 
 ## 5. 钻孔与外形
 
@@ -56,7 +56,7 @@ eh3d-isocam drills fab/drill_pth.drl holes.ncd --offset-x-mm 5 --offset-y-mm 25
 eh3d-isocam route fab/06_edge_cuts.gbr outline.plt --offset-x-mm 5 --offset-y-mm 25 --hpgl-shift-negative no
 ```
 
-`holes.ncd` 含 3 个孔：`T1`（0.3 mm，过孔）和 `T2`（0.8 mm，两个焊盘）。`outline.plt` 是一条路径，已按 1 mm 铣刀（`route_tool_mm`）的半径向外偏移。因此不要在 ROUTEPRO 的机床文件中设置 `cutter_mm`，否则会偏移两次。
+`holes.ncd` 含 3 个孔：`T1`（0.3 mm，过孔）和 `T2`（0.8 mm，两个焊盘）。`outline.plt` 是一条路径，已按 1 mm 铣刀（`route_tool_mm`）的半径向外偏移。因此不要在 ROUTEPRO 的机器文件中设置 `cutter_mm`，否则会偏移两次。
 
 ## 6. 钻孔：EH3D-DRILLPRO
 
@@ -64,7 +64,7 @@ eh3d-isocam route fab/06_edge_cuts.gbr outline.plt --offset-x-mm 5 --offset-y-mm
 drillpro holes.ncd --lang zh
 ```
 
-没有机床文件时，作业在内置模拟器上运行。主界面显示 `总数 00003`、文件名、X 15.01 到 24.99 mm、Y 13.00 到 15.01 mm。按每个标签中高亮的字母即按下对应按钮。加工真实电路板之前：
+没有机器文件时，作业在内置模拟器上运行。主界面显示 `总数 00003`、文件名、X 15.01 到 24.99 mm、Y 13.00 到 15.01 mm。按每个标签中高亮的字母即按下对应按钮。加工真实电路板之前：
 
 * **偏移**（两个输入框，以及通过移动机头来设定它们的 **原点** 按钮）：文件原点在台面上的位置。安装包初始值为 2.50 mm。
 * **板厚**（Z 下方）：电路板厚度。初始值 1.00；常见板子填 1.60。**垫板** 是下面的牺牲板。
@@ -88,8 +88,8 @@ routepro outline.plt --lang zh
 
 第一个界面显示 `总数 00008`，第二个显示 `总数 00001`，X 4.50 到 35.50 mm、Y 4.50 到 25.50 mm：即按铣刀半径放大的板子。把 **偏移** 和 **板厚** 设成与 DRILLPRO 相同，检查 **刀具**，然后按 **开始**。外形使用常规刀具表的第 `01` 行（1.8 mm，两遍）。
 
-在机床上合理的顺序是钻孔、隔离、外形，期间不要移动电路板。
+在机器上合理的顺序是钻孔、隔离、外形，期间不要移动电路板。
 
-## 使用真实机床之前
+## 使用真实机器之前
 
-程序默认在模拟器上运行。真实机床在 `machine.cfg` 文件中选择（复制 `machine.cfg.example`），此后 **按开始机床就会运动**。请阅读安装包中的 `GUIDE_zho.txt` 和 [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_zho.md)。先在主轴不装刀具、手放在电源开关旁的情况下试运行：这些程序不是安全系统。串口协议曾驱动过一台 Bungard CCD MTC 的各轴；但没有在其上运行过任何钻孔或铣削作业。
+程序默认在模拟器上运行。真实机器在 `machine.cfg` 文件中选择（复制 `machine.cfg.example`），此后 **按开始机器就会运动**。请阅读安装包中的 `GUIDE_zho.txt` 和 [NODES_AND_SAFETY.md](../guides/NODES_AND_SAFETY_zho.md)。先在主轴不装刀具、手放在电源开关旁的情况下试运行：这些程序不是安全系统。串口协议曾驱动过一台 Bungard CCD MTC 的各轴；但没有在其上运行过任何钻孔或铣削作业。

@@ -49,4 +49,4 @@ Este es el procedimiento de EH3D-NODE-BUNGARD (`docs/NODE_FIRMWARE.md`). Los dem
 
 ## Interruptores conservadores a propósito
 
-Los interruptores de seguridad del servidor y las barreras de las pantallas (confirmación en pantalla, parada de hardware enclavada, órdenes habladas apagadas) empiezan en la posición estricta. Un valor erróneo o desconocido en un fichero de ajustes se rechaza o vuelve al valor seguro por defecto. Aflojar uno es decisión suya: lea antes lo que hace.
+Los interruptores de seguridad del servidor y las barreras de las pantallas (confirmación en pantalla, parada de hardware enclavada, órdenes habladas apagadas) empiezan en la posición estricta. Un valor erróneo o desconocido en un archivo de ajustes se rechaza o vuelve al valor seguro por defecto. Aflojar uno es decisión suya: lea antes lo que hace.
