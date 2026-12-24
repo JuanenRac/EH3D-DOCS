@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The map of the suite and the capability matrix say what the repositories hold now:** the Release column is the newest release of each repository; EH3D-WATCH is listed with its code and has its row; the windows of the launcher, the tool crib, the G-code debugger, the fiducial finder and the height-map utility, the released number format of drilling files, the lists of projects, the encryption of a branch of a project, the printer orders of the server and the contract of the HYDRA-UMC bridge are told as they are.
+
 ### Added
 
 - **The parity of the eight languages is checked by a script** (`tools/i18n_parity.py`, settings in `tools/i18n_parity.json`): over the repositories next to this one it finds missing keys and languages, empty texts, English sentences left as they are and `{...}` markers that differ, in the files of each language, in JSON and Python maps and in the tables of the sources.
