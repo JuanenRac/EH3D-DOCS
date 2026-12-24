@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.1] - Accepted design records and updated suite map
+
 ### Fixed
 
 - **The map of the suite and the capability matrix say what the repositories hold now:** the Release column is the newest release of each repository; EH3D-WATCH is listed with its code and has its row; the windows of the launcher, the tool crib, the G-code debugger, the fiducial finder and the height-map utility, the released number format of drilling files, the lists of projects, the encryption of a branch of a project, the printer orders of the server and the contract of the HYDRA-UMC bridge are told as they are.
