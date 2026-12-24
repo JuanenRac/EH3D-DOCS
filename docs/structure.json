@@ -306,6 +306,19 @@
           }
         },
         {
+          "name": "TRANSLATION_GLOSSARY.md",
+          "desc": {
+            "en": "one word per term in the eight languages",
+            "es": "una palabra por término en los ocho idiomas",
+            "de": "ein Wort je Begriff in den acht Sprachen",
+            "fr": "un mot par terme dans les huit langues",
+            "it": "una parola per termine nelle otto lingue",
+            "ja": "8言語の用語対訳表",
+            "zh": "八种语言的统一术语",
+            "pt": "uma palavra por termo nos oito idiomas"
+          }
+        },
+        {
           "name": "PROJECT_FILE.md",
           "desc": {
             "en": "the .eh3d project: branches, attachments, viewer and signatures",

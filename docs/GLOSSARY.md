@@ -1,6 +1,6 @@
 # Glossary of the names of the suite
 
-The names as they are today, one line each. A repository is always called by the name of its repository; where a program has an executable or a command, it is given.
+The names as they are today, one line each. The word that each program of the suite uses for a term in the eight languages is in [TRANSLATION_GLOSSARY.md](TRANSLATION_GLOSSARY.md). A repository is always called by the name of its repository; where a program has an executable or a command, it is given.
 
 ## Platform
 

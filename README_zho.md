@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.2.0` |
 | 成熟度 | 可用 |
-| 测试 | 673 |
+| 测试 | 684 |
 | 技术栈 | Markdown，附带 Python 3.10+ 工具 |
 | 真实硬件 | 不适用：文档 |
 
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 仓库检查 | 🟡 | 仓库检查、文档之间的链接检查以及工具的测试都在 CI 中运行并通过。 |
-| 测试 | 🟠 | 工具的 673 个测试在计算机上通过，其中一些在小型玩具仓库上运行；文档及其中的说法靠手工和脚本阅读与核对。 |
+| 测试 | 🟠 | 工具的 684 个测试在计算机上通过，其中一些在小型玩具仓库上运行；文档及其中的说法靠手工和脚本阅读与核对。 |
 | 套件契约 | 🟡 | 仓库之间的契约用 Updater 的解析器读取每个清单，并对偏差发出警告（端口、README 语言、共享工具、问题表单）；它每天在 CI 中运行：地图落后于已发布的版本会使运行失败，其余只是警告，被点名的仓库会逐个更新。 |
 | 版本与发布工具 | 🟠 | 提升版本、撰写说明和检查发布的脚本，以及可复用的验证工作流，都在玩具仓库上测试过；还没有任何仓库用它们发布过版本。 |
 | 工作区与新仓库 | 🟠 | 列出并克隆仓库所需内容的脚本和创建新仓库的脚本，都在临时文件夹中的玩具仓库上测试过；两者都还没有建立过真实的工作区或创建过真实的仓库。 |
@@ -104,6 +104,7 @@ EH3D-DOCS 是整体描述套件的地方。每个仓库在自己的 README 中�
 | 链接检查 | `python -I tools/check_links.py` 输出 `LINKS=PASS`，或列出失效链接 | `tools/check_links.py` |
 | 检查的测试 | `python -I -m unittest discover -s tools -p "test_*.py"` | `tools/test_ci_validate.py` |
 | 套件契约 | `python -I tools/suite_contract.py --workspace ..` 输出 `SUITE_CONTRACT=PASS` 或列出发现的问题；`--write-map` 把清单中的版本写入地图 | `tools/suite_contract.py` |
+| 八种语言的一致性 | `python -I tools/i18n_parity.py --workspace ..` 输出 `I18N_PARITY=PASS` 或问题列表 | `tools/i18n_parity.py` |
 | 共享工具 | `python -I tools/sync_shared_tools.py` 指出哪些仓库的副本不同 | `tools/sync_shared_tools.py` |
 | 版本与发布 | `bump_version.py`、`release_notes.py`、`prerelease_check.py`、`readme_staleness.py`、`vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | 可复用工作流 | 使用 `on: workflow_call` 的验证，供各仓库调用 | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
@@ -139,7 +140,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 测试
 
-工具有 673 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查（`tools/ci_validate.py`）、文档之间的链接检查（`tools/check_links.py`）、两张图片的检查和这些测试；每日工作流运行套件契约。文档本身除此之外没有测试：它们的说法靠能力矩阵和人工阅读来保持诚实。CI 还会测量这些测试执行了工具代码的多少，低于 85% 即失败。
+工具有 684 个测试（`python -I -m unittest discover -s tools -p "test_*.py"`），并且都通过。CI 运行仓库检查（`tools/ci_validate.py`）、文档之间的链接检查（`tools/check_links.py`）、两张图片的检查和这些测试；每日工作流运行套件契约。文档本身除此之外没有测试：它们的说法靠能力矩阵和人工阅读来保持诚实。CI 还会测量这些测试执行了工具代码的多少，低于 85% 即失败。
 
 ## 🏗️ 构建与发布
 
@@ -179,6 +180,7 @@ EH3D-DOCS/
 │   ├── DESIGN_RULES.md                          整个套件的设计规则：安全、证据、数据
 │   ├── DOCS_TEMPLATE.md                         每个仓库的五份文档以及缺少者
 │   ├── GLOSSARY.md                              套件中的名称，每个一行
+│   ├── TRANSLATION_GLOSSARY.md                  八种语言的统一术语
 │   ├── PROJECT_FILE.md                          .eh3d 项目：分支、附件、查看器和签名
 │   ├── PHOENIX_FAMILY.md                        PHOENIX 程序：颜色、“关于”窗口和最近项目
 │   ├── guides/                                  用户指南：安装、流程、服务器、安全，8 种语言
