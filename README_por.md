@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.2.0` |
 | Maturidade | Funcional |
-| Testes | 673 |
+| Testes | 684 |
 | Tecnologias | Markdown, com ferramentas em Python 3.10+ |
 | Em hardware real | Não se aplica: documentação |
 
@@ -51,7 +51,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das ligações entre os documentos e os testes das ferramentas correm na CI e passam. |
-| Testes | 🟠 | 673 testes das ferramentas passam num computador, alguns sobre pequenos repositórios de brincar; os documentos e as afirmações que contêm são lidos e verificados à mão e pelos scripts. |
+| Testes | 🟠 | 684 testes das ferramentas passam num computador, alguns sobre pequenos repositórios de brincar; os documentos e as afirmações que contêm são lidos e verificados à mão e pelos scripts. |
 | Contrato da suite | 🟡 | O contrato entre os repositórios lê cada manifesto com o analisador do Updater e avisa dos desvios (portas, idiomas do README, ferramentas partilhadas, formulários de problemas); corre todos os dias na CI: um mapa atrasado face a uma release publicada faz falhar a execução, o resto são avisos, e os repositórios que nomeia são postos em dia um a um. |
 | Ferramentas de versão e publicação | 🟠 | Os scripts que sobem uma versão, escrevem as notas e verificam uma publicação, e o fluxo de validação reutilizável, estão testados em repositórios de brincar; nenhum repositório publicou ainda uma versão com eles. |
 | Espaço de trabalho e repositórios novos | 🟠 | Os scripts que listam e clonam o que um repositório precisa e que criam um repositório novo estão testados em repositórios de brincar numa pasta temporária; nenhum preparou ainda um espaço de trabalho real nem criou um repositório real. |
@@ -104,6 +104,7 @@ Este repositório não tem nenhum programa que receba entradas de fora; o que de
 | A verificação das ligações | `python -I tools/check_links.py` imprime `LINKS=PASS` ou lista as ligações quebradas | `tools/check_links.py` |
 | Os testes da verificação | `python -I -m unittest discover -s tools -p "test_*.py"` | `tools/test_ci_validate.py` |
 | O contrato da suite | `python -I tools/suite_contract.py --workspace ..` imprime `SUITE_CONTRACT=PASS` ou lista os achados; `--write-map` põe as versões dos manifestos no mapa | `tools/suite_contract.py` |
+| A paridade dos oito idiomas | `python -I tools/i18n_parity.py --workspace ..` escreve `I18N_PARITY=PASS` ou a lista de falhas | `tools/i18n_parity.py` |
 | As ferramentas partilhadas | `python -I tools/sync_shared_tools.py` diz que repositórios têm uma cópia diferente | `tools/sync_shared_tools.py` |
 | Versões e publicações | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | O fluxo reutilizável | validação com `on: workflow_call`, para os repositórios chamarem | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
@@ -139,7 +140,7 @@ Para ler os documentos, comece pelo [mapa da suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testes
 
-As ferramentas têm 673 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório (`tools/ci_validate.py`), a das ligações entre os documentos (`tools/check_links.py`), as verificações das duas imagens e esses testes; um fluxo diário executa o contrato da suite. Os documentos não têm mais testes do que esses: o que afirmam é mantido honesto pela matriz de capacidades e pela leitura. A CI mede ainda quanto do código das ferramentas é executado por esses testes e falha abaixo de 85 %.
+As ferramentas têm 684 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório (`tools/ci_validate.py`), a das ligações entre os documentos (`tools/check_links.py`), as verificações das duas imagens e esses testes; um fluxo diário executa o contrato da suite. Os documentos não têm mais testes do que esses: o que afirmam é mantido honesto pela matriz de capacidades e pela leitura. A CI mede ainda quanto do código das ferramentas é executado por esses testes e falha abaixo de 85 %.
 
 ## 🏗️ Compilação e publicação
 
@@ -179,6 +180,7 @@ EH3D-DOCS/
 │   ├── DESIGN_RULES.md                          as regras de projeto de toda a suite: segurança, evidência, dados
 │   ├── DOCS_TEMPLATE.md                         os cinco documentos de cada repositório e a quem faltam
 │   ├── GLOSSARY.md                              os nomes da suite, uma linha cada
+│   ├── TRANSLATION_GLOSSARY.md                  uma palavra por termo nos oito idiomas
 │   ├── PROJECT_FILE.md                          o projeto .eh3d: ramos, anexos, visualizador e assinaturas
 │   ├── PHOENIX_FAMILY.md                        os programas PHOENIX: cor, janela Acerca de e recentes
 │   ├── guides/                                  guias: instalar, usar, servidor, 8 idiomas

@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.0` |
 | Reifegrad | Funktionsfähig |
-| Tests | 673 |
+| Tests | 684 |
 | Technologie-Stack | Markdown, mit Python-3.10+-Werkzeugen |
 | Auf echter Hardware | Nicht zutreffend: Dokumentation |
 
@@ -51,7 +51,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Links zwischen den Dokumenten und die Tests der Werkzeuge laufen in der CI und bestehen. |
-| Tests | 🟠 | 673 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
+| Tests | 🟠 | 684 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
 | Vertrag der Suite | 🟡 | Der Vertrag zwischen den Repositories liest jedes Manifest mit dem Parser des Updaters und meldet Abweichungen (Ports, README-Sprachen, gemeinsame Werkzeuge, Issue-Formulare); er läuft täglich in der CI: Eine Karte, die hinter einem veröffentlichten Release zurückliegt, lässt den Lauf fehlschlagen, alles andere sind Warnungen, und die Repositories, die er nennt, werden eines nach dem anderen nachgezogen. |
 | Werkzeuge für Version und Veröffentlichung | 🟠 | Die Skripte, die eine Version erhöhen, die Notizen schreiben und eine Veröffentlichung prüfen, und der wiederverwendbare Validierungs-Workflow sind an Spielzeug-Repositories getestet; noch kein Repository hat damit eine Version veröffentlicht. |
 | Arbeitsbereich und neue Repositories | 🟠 | Die Skripte, die auflisten und klonen, was ein Repository braucht, und die ein neues Repository anlegen, sind an Spielzeug-Repositories in einem temporären Ordner getestet; keines hat bisher einen echten Arbeitsbereich eingerichtet oder ein echtes Repository angelegt. |
@@ -104,6 +104,7 @@ Dieses Repository hat kein Programm, das Eingaben von außen annimmt; es schütz
 | Die Link-Prüfung | `python -I tools/check_links.py` gibt `LINKS=PASS` aus oder listet die kaputten Links | `tools/check_links.py` |
 | Die Tests der Prüfung | `python -I -m unittest discover -s tools -p "test_*.py"` | `tools/test_ci_validate.py` |
 | Der Vertrag der Suite | `python -I tools/suite_contract.py --workspace ..` gibt `SUITE_CONTRACT=PASS` aus oder listet die Befunde; `--write-map` trägt die Versionen der Manifeste in die Karte ein | `tools/suite_contract.py` |
+| Die Gleichheit der acht Sprachen | `python -I tools/i18n_parity.py --workspace ..` gibt `I18N_PARITY=PASS` oder die Liste der Befunde aus | `tools/i18n_parity.py` |
 | Die gemeinsamen Werkzeuge | `python -I tools/sync_shared_tools.py` sagt, welche Repositories eine abweichende Kopie haben | `tools/sync_shared_tools.py` |
 | Versionen und Veröffentlichungen | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | Der wiederverwendbare Workflow | Validierung mit `on: workflow_call`, zum Aufrufen aus den Repositories | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
@@ -139,7 +140,7 @@ Zum Lesen der Dokumente beginne mit [der Karte der Suite](docs/SUITE_MAP.md).
 
 ## 🧪 Tests
 
-Die Werkzeuge haben 673 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
+Die Werkzeuge haben 684 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -179,6 +180,7 @@ EH3D-DOCS/
 │   ├── DESIGN_RULES.md                          die Entwurfsregeln der ganzen Suite: Sicherheit, Nachweis, Daten
 │   ├── DOCS_TEMPLATE.md                         die fünf Dokumente jedes Repositorys und wem sie fehlen
 │   ├── GLOSSARY.md                              die Namen der Suite, je eine Zeile
+│   ├── TRANSLATION_GLOSSARY.md                  ein Wort je Begriff in den acht Sprachen
 │   ├── PROJECT_FILE.md                          das .eh3d-Projekt: Zweige, Anhänge, Betrachter und Signaturen
 │   ├── PHOENIX_FAMILY.md                        die PHOENIX-Programme: Farbe, Über-Fenster, zuletzt verwendet
 │   ├── guides/                                  Anleitungen: Nutzung, Server, 8 Sprachen

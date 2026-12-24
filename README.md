@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.0` |
 | Maturity | Functional |
-| Tests | 673 |
+| Tests | 684 |
 | Stack | Markdown, with Python 3.10+ tools |
 | On real hardware | Not applicable: documentation |
 
@@ -51,7 +51,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the links between the documents and the tests of the tools run in CI and pass. |
-| Tests | 🟠 | 673 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
+| Tests | 🟠 | 684 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
 | Suite contract | 🟡 | The contract between the repositories reads every manifest with the parser of the Updater and warns about drift (ports, README languages, shared tools, issue forms); it runs every day in CI: a map behind a published release turns the run red, the rest are warnings, and the repositories it names are brought up to date one by one. |
 | Version and release tools | 🟠 | The scripts that raise a version, write the notes and check a release, and the reusable validation workflow, are tested on toy repositories; no repository has published a release with them yet. |
 | Workspace and new repositories | 🟠 | The scripts that list and clone what a repository needs and that make a new repository are tested on toy repositories in a temporary folder; neither has set up a real workspace or created a real repository yet. |
@@ -104,6 +104,7 @@ This repository has no program that takes input from outside; what it defends is
 | The link check | `python -I tools/check_links.py` prints `LINKS=PASS` or lists the broken links | `tools/check_links.py` |
 | The tests of the check | `python -I -m unittest discover -s tools -p "test_*.py"` | `tools/test_ci_validate.py` |
 | The suite contract | `python -I tools/suite_contract.py --workspace ..` prints `SUITE_CONTRACT=PASS` or lists the findings; `--write-map` puts the manifest versions in the map | `tools/suite_contract.py` |
+| The parity of the eight languages | `python -I tools/i18n_parity.py --workspace ..` prints `I18N_PARITY=PASS` or lists the findings | `tools/i18n_parity.py` |
 | The shared tools | `python -I tools/sync_shared_tools.py` says which repositories hold a different copy | `tools/sync_shared_tools.py` |
 | Versions and releases | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | The reusable workflow | validation with `on: workflow_call`, for the repositories to call | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
@@ -139,7 +140,7 @@ To read the documents, start with [the map of the suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testing
 
-The tools have 673 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
+The tools have 684 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
 
 ## 🏗️ Build & Release
 
@@ -179,6 +180,7 @@ EH3D-DOCS/
 │   ├── DESIGN_RULES.md                          the design rules of the whole suite: safety, evidence, data
 │   ├── DOCS_TEMPLATE.md                         the five documents of every repository, and who lacks them
 │   ├── GLOSSARY.md                              the names of the suite, one line each
+│   ├── TRANSLATION_GLOSSARY.md                  one word per term in the eight languages
 │   ├── PROJECT_FILE.md                          the .eh3d project: branches, attachments, viewer and signatures
 │   ├── PHOENIX_FAMILY.md                        the PHOENIX programs: colour, About window and recent projects
 │   ├── guides/                                  user guides: install, use, server, 8 languages

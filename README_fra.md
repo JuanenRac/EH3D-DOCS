@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.0` |
 | Maturité | Fonctionnel |
-| Tests | 673 |
+| Tests | 684 |
 | Pile technique | Markdown, avec des outils en Python 3.10+ |
 | Sur du matériel réel | Sans objet : documentation |
 
@@ -51,7 +51,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des liens entre les documents et les tests des outils tournent dans la CI et réussissent. |
-| Tests | 🟠 | 673 tests des outils réussissent sur un ordinateur, certains sur de petits dépôts jouets ; les documents et les affirmations qu'ils contiennent sont lus et vérifiés à la main et par les scripts. |
+| Tests | 🟠 | 684 tests des outils réussissent sur un ordinateur, certains sur de petits dépôts jouets ; les documents et les affirmations qu'ils contiennent sont lus et vérifiés à la main et par les scripts. |
 | Contrat de la suite | 🟡 | Le contrat entre les dépôts lit chaque manifeste avec l'analyseur de l'Updater et signale les dérives (ports, langues du README, outils partagés, formulaires de tickets) ; il tourne chaque jour dans la CI : une carte en retard sur une release publiée fait échouer l'exécution, le reste ne sont que des avertissements, et les dépôts qu'il nomme sont remis à jour un par un. |
 | Outils de version et de publication | 🟠 | Les scripts qui montent une version, écrivent les notes et vérifient une publication, ainsi que le workflow de validation réutilisable, sont testés sur des dépôts jouets ; aucun dépôt n'a encore publié de version avec eux. |
 | Espace de travail et nouveaux dépôts | 🟠 | Les scripts qui listent et clonent ce dont un dépôt a besoin et qui créent un nouveau dépôt sont testés sur des dépôts jouets dans un dossier temporaire ; aucun n'a encore préparé un vrai espace de travail ni créé un vrai dépôt. |
@@ -104,6 +104,7 @@ Ce dépôt n'a aucun programme qui reçoive des entrées de l'extérieur ; ce qu
 | Le contrôle des liens | `python -I tools/check_links.py` affiche `LINKS=PASS` ou liste les liens cassés | `tools/check_links.py` |
 | Les tests du contrôle | `python -I -m unittest discover -s tools -p "test_*.py"` | `tools/test_ci_validate.py` |
 | Le contrat de la suite | `python -I tools/suite_contract.py --workspace ..` affiche `SUITE_CONTRACT=PASS` ou liste les constats ; `--write-map` met les versions des manifestes dans la carte | `tools/suite_contract.py` |
+| La parité des huit langues | `python -I tools/i18n_parity.py --workspace ..` affiche `I18N_PARITY=PASS` ou la liste des défauts | `tools/i18n_parity.py` |
 | Les outils partagés | `python -I tools/sync_shared_tools.py` dit quels dépôts ont une copie différente | `tools/sync_shared_tools.py` |
 | Versions et publications | `bump_version.py`, `release_notes.py`, `prerelease_check.py`, `readme_staleness.py`, `vendored_tools_report.py` | [docs/RELEASING.md](docs/RELEASING.md) |
 | Le workflow réutilisable | validation avec `on: workflow_call`, à appeler depuis les dépôts | [docs/REUSABLE_VALIDATION.md](docs/REUSABLE_VALIDATION.md) |
@@ -139,7 +140,7 @@ Pour lire les documents, commence par [la carte de la suite](docs/SUITE_MAP.md).
 
 ## 🧪 Tests
 
-Les outils ont 673 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), et ils réussissent. La CI exécute le contrôle du dépôt (`tools/ci_validate.py`), celui des liens entre les documents (`tools/check_links.py`), les contrôles des deux images et ces tests ; un workflow quotidien exécute le contrat de la suite. Les documents n'ont pas d'autre test : ce qu'ils affirment est tenu honnête par la matrice des capacités et par leur relecture. La CI mesure en plus la part du code des outils que ces tests exécutent et échoue en dessous de 85 %.
+Les outils ont 684 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), et ils réussissent. La CI exécute le contrôle du dépôt (`tools/ci_validate.py`), celui des liens entre les documents (`tools/check_links.py`), les contrôles des deux images et ces tests ; un workflow quotidien exécute le contrat de la suite. Les documents n'ont pas d'autre test : ce qu'ils affirment est tenu honnête par la matrice des capacités et par leur relecture. La CI mesure en plus la part du code des outils que ces tests exécutent et échoue en dessous de 85 %.
 
 ## 🏗️ Compilation et publication
 
@@ -179,6 +180,7 @@ EH3D-DOCS/
 │   ├── DESIGN_RULES.md                          les règles de conception de toute la suite : sécurité, preuve, données
 │   ├── DOCS_TEMPLATE.md                         les cinq documents de chaque dépôt et à qui ils manquent
 │   ├── GLOSSARY.md                              les noms de la suite, une ligne chacun
+│   ├── TRANSLATION_GLOSSARY.md                  un mot par terme dans les huit langues
 │   ├── PROJECT_FILE.md                          le projet .eh3d : branches, pièces jointes, visionneuse, signatures
 │   ├── PHOENIX_FAMILY.md                        les programmes PHOENIX : couleur, fenêtre À propos et récents
 │   ├── guides/                                  guides : usage, serveur, 8 langues

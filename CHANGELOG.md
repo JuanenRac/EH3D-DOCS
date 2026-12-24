@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **The parity of the eight languages is checked by a script** (`tools/i18n_parity.py`, settings in `tools/i18n_parity.json`): over the repositories next to this one it finds missing keys and languages, empty texts, English sentences left as they are and `{...}` markers that differ, in the files of each language, in JSON and Python maps and in the tables of the sources.
+- **A glossary of translations** (`docs/TRANSLATION_GLOSSARY.md`): one word for each common term in the eight languages (not reviewed by native speakers).
 - **The suite contract checks what the programs ask for** (`tools/suite_contract.py`, three new checks): `routes`, every route of the server that a client writes in its sources has to be in the `openapi.json` of EH3D-SERVER, with its method when the call names it; `settings`, the copies of the settings contract of Studio, the phone apps and the two screens have to be the one of the server; `nodes`, the routes, query words and fields that the server asks the node of the drill head for have to be in its firmware. They are read from the sources as text: a route built in pieces while the program runs is only checked up to its first piece.
 
 ## [0.2.0] - Tutorials and user guides in eight languages (translations not reviewed by native speakers)

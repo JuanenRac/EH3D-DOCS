@@ -1,0 +1,20 @@
+{
+  "min_words": 2,
+  "same_allowed": [
+    "Distance {0} {1}, dx {2}, dy {3}, angle {4}°",
+    "Distance {0} mm (x {1}, y {2}, z {3} mm)",
+    "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "X {0}  Y {1}  table {2} mm",
+    "interval, kerf, controller, explain, record, merge",
+    "{0} {1} {2} mm: {3} rpm, {4} mm/min, {5}"
+  ],
+  "skip_paths": [
+    "(^|/)(tests?|Tests|dist|target|node_modules|fixtures|testdata|vendor)/",
+    "\\.test\\.tsx?$",
+    "(^|/)test_[^/]*\\.(py|cpp)$",
+    "_tests?\\.rs$",
+    "(^|/)package(-lock)?\\.json$",
+    "(^|/)tools/_readme_svg\\.py$"
+  ],
+  "ignore": []
+}
