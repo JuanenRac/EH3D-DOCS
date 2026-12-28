@@ -13,6 +13,7 @@ Guías para quien quiere usar la suite. Las páginas de referencia un nivel más
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY_spa.md) | descargar una release y comprobar quién la hizo |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB_spa.md) | pasar de una placa a los archivos Gerber, de taladrado, aislamiento, fresado de contorno, plantilla y colocación |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC_spa.md) | trabajar con una impresora 3D, un láser o una CNC |
+| [FABRICATION_spa.md](FABRICATION_spa.md) | mandar un diseño a fábrica, saber quién puede leerlo y recibir los resultados |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_spa.md) | poner en marcha el servidor y entrar desde la web, los programas y los teléfonos |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY_spa.md) | saber qué hacen las placas y de qué no le protege ningún software de la suite |
 | [SETTINGS_FILES.md](SETTINGS_FILES_spa.md) | encontrar el archivo que guarda un ajuste |

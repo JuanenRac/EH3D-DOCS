@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "id": "blink",
+      "name": "Blink firmware",
+      "components": [
+        "U1"
+      ],
+      "build": {
+        "toolchain": [
+          {
+            "name": "example-cc",
+            "version": "1.0"
+          }
+        ],
+        "command": "example-cc -o blink.bin main.c"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "plan": {
+    "id": "panel-check",
+    "version": 1
+  },
+  "instruments": [
+    {
+      "id": "meter",
+      "name": "Multimeter"
+    }
+  ],
+  "steps": [
+    {
+      "id": "rail",
+      "title": {
+        "en": "Supply rail",
+        "es": "Rail de alimentacion"
+      },
+      "kind": "measure",
+      "instrument": "meter",
+      "unit": "V",
+      "min": 3.2,
+      "max": 3.4
+    },
+    {
+      "id": "flash",
+      "title": {
+        "en": "Program the chip",
+        "es": "Programar el chip"
+      },
+      "kind": "program",
+      "firmware": {
+        "target": "mcu",
+        "image": "blink"
+      }
+    },
+    {
+      "id": "led",
+      "title": {
+        "en": "The LED blinks",
+        "es": "El LED parpadea"
+      },
+      "kind": "visual",
+      "expected": "blinking"
+    }
+  ]
+}

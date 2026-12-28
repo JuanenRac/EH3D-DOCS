@@ -10,3 +10,6 @@
 CHANGELOG.md merge=union
 CHANGELOG_*.md merge=union
 CHANGELOG.*.md merge=union
+
+# The example of the fabrication tutorial is packed byte for byte into its packages: git must not change its line endings.
+docs/tutorials/fabrication_example/** -text

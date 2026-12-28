@@ -12,5 +12,8 @@ Des travaux du début à la fin, avec la commande de chaque étape. Dans les tro
 | D'une pièce CAO à un fichier d'impression 3D | [en](TUTORIAL_CAD_TO_3DP.md) | [es](TUTORIAL_CAD_TO_3DP_spa.md) | [de](TUTORIAL_CAD_TO_3DP_deu.md) | [fr](TUTORIAL_CAD_TO_3DP_fra.md) | [it](TUTORIAL_CAD_TO_3DP_ita.md) | [ja](TUTORIAL_CAD_TO_3DP_jpn.md) | [zh](TUTORIAL_CAD_TO_3DP_zho.md) | [pt](TUTORIAL_CAD_TO_3DP_por.md) |
 | Une plaque au laser et à la CNC | [en](TUTORIAL_LASER_AND_CNC.md) | [es](TUTORIAL_LASER_AND_CNC_spa.md) | [de](TUTORIAL_LASER_AND_CNC_deu.md) | [fr](TUTORIAL_LASER_AND_CNC_fra.md) | [it](TUTORIAL_LASER_AND_CNC_ita.md) | [ja](TUTORIAL_LASER_AND_CNC_jpn.md) | [zh](TUTORIAL_LASER_AND_CNC_zho.md) | [pt](TUTORIAL_LASER_AND_CNC_por.md) |
 | Le serveur sur un Raspberry Pi CM5 | [en](TUTORIAL_SERVER_ON_CM5.md) | [es](TUTORIAL_SERVER_ON_CM5_spa.md) | [de](TUTORIAL_SERVER_ON_CM5_deu.md) | [fr](TUTORIAL_SERVER_ON_CM5_fra.md) | [it](TUTORIAL_SERVER_ON_CM5_ita.md) | [ja](TUTORIAL_SERVER_ON_CM5_jpn.md) | [zh](TUTORIAL_SERVER_ON_CM5_zho.md) | [pt](TUTORIAL_SERVER_ON_CM5_por.md) |
+| De la conception à l'usine et retour | [en](TUTORIAL_FABRICATION.md) | [es](TUTORIAL_FABRICATION_spa.md) | [de](TUTORIAL_FABRICATION_deu.md) | [fr](TUTORIAL_FABRICATION_fra.md) | [it](TUTORIAL_FABRICATION_ita.md) | [ja](TUTORIAL_FABRICATION_jpn.md) | [zh](TUTORIAL_FABRICATION_zho.md) | [pt](TUTORIAL_FABRICATION_por.md) |
+
+Le tutoriel de fabrication est différent : ses étapes ont été exécutées avec un programme compilé depuis la branche principale, sur l'exemple inventé qui l'accompagne. Aucune usine n'a participé.
 
 La vue plus courte de chaque flux de travail est dans les [guides de l'utilisateur](../guides/README_fra.md).

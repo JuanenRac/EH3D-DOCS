@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "variants": [
+    {
+      "id": "green",
+      "name": {
+        "en": "Green indicator",
+        "es": "Indicador verde"
+      },
+      "sku": "EXAMPLE-GRN"
+    }
+  ],
+  "labels": [
+    {
+      "id": "back",
+      "file": "labels/back.svg",
+      "variant": "green"
+    }
+  ],
+  "spares": [
+    {
+      "part_number": "EXAMPLE-M3X8",
+      "name": "Screw M3x8"
+    }
+  ],
+  "support": {
+    "url": "https://example.com/support"
+  }
+}

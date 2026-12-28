@@ -13,6 +13,7 @@
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY_zho.md) | 下载发行版并核实制作者 |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB_zho.md) | 从电路板生成 Gerber、钻孔、隔离、外形铣削、钢网和贴片位置文件 |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC_zho.md) | 使用 3D 打印机、激光或 CNC |
+| [FABRICATION_zho.md](FABRICATION_zho.md) | 把设计交给工厂、了解谁能读取、取回结果 |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_zho.md) | 运行服务器，并从网页、程序和手机登录 |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY_zho.md) | 了解各电路板的作用，以及本套件的任何软件都无法保护你免受什么 |
 | [SETTINGS_FILES.md](SETTINGS_FILES_zho.md) | 找到保存某项设置的文件 |

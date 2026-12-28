@@ -12,5 +12,8 @@
 | 从 CAD 零件到 3D 打印文件 | [en](TUTORIAL_CAD_TO_3DP.md) | [es](TUTORIAL_CAD_TO_3DP_spa.md) | [de](TUTORIAL_CAD_TO_3DP_deu.md) | [fr](TUTORIAL_CAD_TO_3DP_fra.md) | [it](TUTORIAL_CAD_TO_3DP_ita.md) | [ja](TUTORIAL_CAD_TO_3DP_jpn.md) | [zh](TUTORIAL_CAD_TO_3DP_zho.md) | [pt](TUTORIAL_CAD_TO_3DP_por.md) |
 | 在激光和 CNC 上做一块板 | [en](TUTORIAL_LASER_AND_CNC.md) | [es](TUTORIAL_LASER_AND_CNC_spa.md) | [de](TUTORIAL_LASER_AND_CNC_deu.md) | [fr](TUTORIAL_LASER_AND_CNC_fra.md) | [it](TUTORIAL_LASER_AND_CNC_ita.md) | [ja](TUTORIAL_LASER_AND_CNC_jpn.md) | [zh](TUTORIAL_LASER_AND_CNC_zho.md) | [pt](TUTORIAL_LASER_AND_CNC_por.md) |
 | 树莓派 CM5 上的服务器 | [en](TUTORIAL_SERVER_ON_CM5.md) | [es](TUTORIAL_SERVER_ON_CM5_spa.md) | [de](TUTORIAL_SERVER_ON_CM5_deu.md) | [fr](TUTORIAL_SERVER_ON_CM5_fra.md) | [it](TUTORIAL_SERVER_ON_CM5_ita.md) | [ja](TUTORIAL_SERVER_ON_CM5_jpn.md) | [zh](TUTORIAL_SERVER_ON_CM5_zho.md) | [pt](TUTORIAL_SERVER_ON_CM5_por.md) |
+| 从设计到工厂再返回 | [en](TUTORIAL_FABRICATION.md) | [es](TUTORIAL_FABRICATION_spa.md) | [de](TUTORIAL_FABRICATION_deu.md) | [fr](TUTORIAL_FABRICATION_fra.md) | [it](TUTORIAL_FABRICATION_ita.md) | [ja](TUTORIAL_FABRICATION_jpn.md) | [zh](TUTORIAL_FABRICATION_zho.md) | [pt](TUTORIAL_FABRICATION_por.md) |
+
+生产制造教程有所不同：其步骤使用从主分支构建的程序、在随附的虚构示例上执行。没有工厂参与。
 
 各工作流程的简要说明见[用户指南](../guides/README_zho.md)。
