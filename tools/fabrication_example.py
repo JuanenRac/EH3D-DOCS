@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         args = parser.parse_args(argv)
     except SystemExit as stop:
-        return 0 if stop.code == 0 else 1
+        return int(stop.code or 0)  # 0 for --help, 2 for wrong use
     try:
         if args.out.exists():
             raise Failed(f"{args.out} exists already")

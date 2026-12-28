@@ -110,6 +110,8 @@ class TheTool(unittest.TestCase):
 
         def run(*args, expect=0):
             calls.append(args)
+            if args[0] == "export" and "--yes" in args:
+                (out / args[2]).write_bytes(b"package")
             if args[0] == "new":
                 return "created panel.eh3d (01900000-0000-7000-8000-000000000000)"
             return listing if args[0] == "export" else ""
@@ -126,9 +128,7 @@ class TheTool(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
             run, calls = self.fake(out)
-            copy = fab.shutil.copyfile
-            with mock.patch.object(fab.shutil, "copyfile", lambda a, b: None if Path(a).name == "factory.eh3d" else copy(a, b)):
-                pairs = fab.flow(run, out)
+            pairs = fab.flow(run, out)
             imports = [c for c in calls if c[0] == "import-results"]
             self.assertEqual([("--yes" in c, "--pubkey" in c) for c in imports], [(False, False), (False, True), (True, True)])
             self.assertEqual(len(pairs), 3)
@@ -162,7 +162,7 @@ class TheTool(unittest.TestCase):
     def test_the_command_line(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(fab.main(["--help"]), 0)
-            self.assertEqual(fab.main([]), 1)
+            self.assertEqual(fab.main([]), 2)
             self.assertEqual(fab.main(["--project-tool", "t", "--out", folder]), 1)
             out = str(Path(folder) / "new")
             with mock.patch.object(fab, "flow", return_value=[]), mock.patch.object(fab, "validate"), mock.patch.object(fab, "publish"):
