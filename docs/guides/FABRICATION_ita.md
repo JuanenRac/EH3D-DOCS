@@ -27,7 +27,7 @@ Gli altri rami del progetto (scheda, dati di fabbricazione, piazzamento, CAD, pr
 | Creare un pacchetto firmato | sì; la firma si fa con `eh3d-project sign-request` | sì | sì |
 | Cifrare i rami con una password | quando si crea il pacchetto | no | `encrypt-branch` |
 | Importare i risultati di un lotto | sì, con la chiave pubblica della fabbrica | sì | sì |
-| Accettare risultati senza firma verificata | non offerto | solo con un'opzione spenta di serie | solo con `--accept-unsigned` |
+| Accettare risultati senza firma verificata | non offerto | non offerto | solo con `--accept-unsigned` |
 
 In Studio è la scheda **Fabbricazione** della pagina **Progettazione e produzione**. Richiede l'interruttore `fabrication_enabled` del server, spento finché un amministratore non lo accende; fino ad allora il server risponde `409 fabrication_off`. Le app per telefono e gli schermi tattili non hanno una sezione Fabbricazione.
 

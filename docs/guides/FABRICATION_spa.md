@@ -27,7 +27,7 @@ Las demás ramas del proyecto (placa, datos de fabricación, colocación, CAD, p
 | Hacer un paquete firmado | sí; la firma se hace con `eh3d-project sign-request` | sí | sí |
 | Cifrar ramas con contraseña | al hacer el paquete | no | `encrypt-branch` |
 | Importar los resultados de un lote | sí, con la clave pública de la fábrica | sí | sí |
-| Aceptar resultados sin firma verificada | no se ofrece | solo con una opción apagada de serie | solo con `--accept-unsigned` |
+| Aceptar resultados sin firma verificada | no se ofrece | no se ofrece | solo con `--accept-unsigned` |
 
 En Studio es la tarjeta **Fabricación** de la página **Diseño y fábrica**. Necesita el interruptor `fabrication_enabled` del servidor, apagado hasta que lo encienda un administrador; mientras tanto el servidor responde `409 fabrication_off`. Las apps de móvil y las pantallas táctiles no tienen sección de Fabricación.
 

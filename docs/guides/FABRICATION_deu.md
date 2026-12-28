@@ -27,7 +27,7 @@ Die übrigen Zweige des Projekts (Platine, Fertigungsdaten, Bestückung, CAD, Ma
 | Signiertes Paket erzeugen | ja; die Signatur entsteht mit `eh3d-project sign-request` | ja | ja |
 | Zweige mit Passwort verschlüsseln | beim Erzeugen des Pakets | nein | `encrypt-branch` |
 | Ergebnisse eines Loses importieren | ja, mit dem öffentlichen Schlüssel der Fabrik | ja | ja |
-| Ergebnisse ohne geprüfte Signatur annehmen | nicht angeboten | nur mit einer standardmäßig ausgeschalteten Option | nur mit `--accept-unsigned` |
+| Ergebnisse ohne geprüfte Signatur annehmen | nicht angeboten | nicht angeboten | nur mit `--accept-unsigned` |
 
 In Studio ist es die Karte **Fertigung** der Seite **Entwurf und Fertigung**. Sie braucht den Schalter `fabrication_enabled` des Servers, der aus ist, bis ein Administrator ihn einschaltet; bis dahin antwortet der Server mit `409 fabrication_off`. Die Telefon-Apps und die Touchscreens haben keinen Fertigungsbereich.
 
