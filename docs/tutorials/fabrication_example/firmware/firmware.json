@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "targets": [
+    {
+      "id": "mcu",
+      "component": {
+        "chip": "EXAMPLE-MCU",
+        "reference": "U1"
+      },
+      "interface": "swd",
+      "images": [
+        {
+          "id": "blink",
+          "file": "images/mcu/blink.bin",
+          "kind": "bin",
+          "address": 0,
+          "version": "1.0.0",
+          "size": 256,
+          "sha256": "14c6465094c9a5aabb678283f5d53ce1737e3ed256a6322a66237a1b7659dc8f"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "erase"
+        },
+        {
+          "kind": "write",
+          "image": "blink"
+        },
+        {
+          "kind": "verify",
+          "image": "blink"
+        },
+        {
+          "kind": "fuse",
+          "name": "READOUT_PROTECT",
+          "value": "1",
+          "irreversible": true
+        },
+        {
+          "kind": "reset"
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ Anleitungen für alle, die die Suite benutzen wollen. Die Referenzseiten eine Eb
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY_deu.md) | ein Release herunterzuladen und zu prüfen, von wem es stammt |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB_deu.md) | von einer Platine zu Gerber-, Bohr-, Isolations-, Konturfräs-, Schablonen- und Bestückungsdateien zu kommen |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC_deu.md) | mit 3D-Drucker, Laser oder CNC zu arbeiten |
+| [FABRICATION_deu.md](FABRICATION_deu.md) | einen Entwurf an eine Fabrik geben, wissen, wer ihn lesen darf, und Ergebnisse zurückerhalten |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_deu.md) | den Server zu betreiben und sich über Web, Programme und Telefone anzumelden |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY_deu.md) | zu wissen, was die Platinen tun und wovor keine Software der Suite schützt |
 | [SETTINGS_FILES.md](SETTINGS_FILES_deu.md) | die Datei zu finden, die eine Einstellung enthält |

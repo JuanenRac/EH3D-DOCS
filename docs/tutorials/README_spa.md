@@ -12,5 +12,8 @@ Trabajos de principio a fin, con la orden de cada paso. En los tres trabajos de 
 | De una pieza CAD a un archivo de impresión 3D | [en](TUTORIAL_CAD_TO_3DP.md) | [es](TUTORIAL_CAD_TO_3DP_spa.md) | [de](TUTORIAL_CAD_TO_3DP_deu.md) | [fr](TUTORIAL_CAD_TO_3DP_fra.md) | [it](TUTORIAL_CAD_TO_3DP_ita.md) | [ja](TUTORIAL_CAD_TO_3DP_jpn.md) | [zh](TUTORIAL_CAD_TO_3DP_zho.md) | [pt](TUTORIAL_CAD_TO_3DP_por.md) |
 | Una placa en el láser y en la CNC | [en](TUTORIAL_LASER_AND_CNC.md) | [es](TUTORIAL_LASER_AND_CNC_spa.md) | [de](TUTORIAL_LASER_AND_CNC_deu.md) | [fr](TUTORIAL_LASER_AND_CNC_fra.md) | [it](TUTORIAL_LASER_AND_CNC_ita.md) | [ja](TUTORIAL_LASER_AND_CNC_jpn.md) | [zh](TUTORIAL_LASER_AND_CNC_zho.md) | [pt](TUTORIAL_LASER_AND_CNC_por.md) |
 | El servidor en una Raspberry Pi CM5 | [en](TUTORIAL_SERVER_ON_CM5.md) | [es](TUTORIAL_SERVER_ON_CM5_spa.md) | [de](TUTORIAL_SERVER_ON_CM5_deu.md) | [fr](TUTORIAL_SERVER_ON_CM5_fra.md) | [it](TUTORIAL_SERVER_ON_CM5_ita.md) | [ja](TUTORIAL_SERVER_ON_CM5_jpn.md) | [zh](TUTORIAL_SERVER_ON_CM5_zho.md) | [pt](TUTORIAL_SERVER_ON_CM5_por.md) |
+| Del diseño a la fábrica y vuelta | [en](TUTORIAL_FABRICATION.md) | [es](TUTORIAL_FABRICATION_spa.md) | [de](TUTORIAL_FABRICATION_deu.md) | [fr](TUTORIAL_FABRICATION_fra.md) | [it](TUTORIAL_FABRICATION_ita.md) | [ja](TUTORIAL_FABRICATION_jpn.md) | [zh](TUTORIAL_FABRICATION_zho.md) | [pt](TUTORIAL_FABRICATION_por.md) |
+
+El tutorial de fabricación es distinto: sus pasos se ejecutaron con un programa compilado desde la rama principal, sobre el ejemplo inventado que lo acompaña. No participó ninguna fábrica.
 
 La visión más breve de cada flujo de trabajo está en las [guías de usuario](../guides/README_spa.md).

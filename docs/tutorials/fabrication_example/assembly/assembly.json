@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "parts": [
+    {
+      "id": "board",
+      "name": "Assembled board",
+      "quantity": 1
+    },
+    {
+      "id": "case",
+      "name": "Printed case",
+      "quantity": 1
+    },
+    {
+      "id": "screw",
+      "name": "Screw M3x8",
+      "quantity": 4,
+      "part_number": "EXAMPLE-M3X8"
+    }
+  ],
+  "steps": [
+    {
+      "id": "seat",
+      "title": {
+        "en": "Seat the board in the case",
+        "es": "Colocar la placa en la caja"
+      },
+      "parts": [
+        {
+          "id": "board",
+          "quantity": 1
+        },
+        {
+          "id": "case",
+          "quantity": 1
+        }
+      ],
+      "media": [
+        "media/seat.svg"
+      ]
+    },
+    {
+      "id": "fix",
+      "title": {
+        "en": "Tighten the four screws",
+        "es": "Apretar los cuatro tornillos"
+      },
+      "parts": [
+        {
+          "id": "screw",
+          "quantity": 4
+        }
+      ],
+      "torque_nm": 0.5
+    }
+  ]
+}

@@ -11,6 +11,7 @@ Guides for the person who wants to use the suite. The reference pages one level 
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY.md) | download a release and check who made it |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB.md) | go from a board to Gerber, drill, isolation, routing, stencil and placement files |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC.md) | work with a 3D printer, a laser or a CNC |
+| [FABRICATION.md](FABRICATION.md) | send a design to a factory, see who may read it, get the results back |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS.md) | run the server, sign in from the web, the programs and the phones |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY.md) | know what the boards do and what no software of the suite protects you from |
 | [SETTINGS_FILES.md](SETTINGS_FILES.md) | find the file that holds a setting |

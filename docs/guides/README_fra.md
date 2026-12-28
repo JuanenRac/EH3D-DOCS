@@ -13,6 +13,7 @@ Des guides pour qui veut utiliser la suite. Les pages de référence un niveau p
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY_fra.md) | télécharger une release et vérifier qui l'a faite |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB_fra.md) | passer d'une carte aux fichiers Gerber, de perçage, d'isolation, de détourage, de pochoir et de placement |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC_fra.md) | travailler avec une imprimante 3D, un laser ou une CNC |
+| [FABRICATION_fra.md](FABRICATION_fra.md) | envoyer une conception à une usine, savoir qui peut la lire et recevoir les résultats |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_fra.md) | faire tourner le serveur et se connecter depuis le web, les programmes et les téléphones |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY_fra.md) | savoir ce que font les cartes et de quoi aucun logiciel de la suite ne vous protège |
 | [SETTINGS_FILES.md](SETTINGS_FILES_fra.md) | trouver le fichier qui contient un réglage |

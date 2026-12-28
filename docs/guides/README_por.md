@@ -13,6 +13,7 @@ Guias para quem quer usar a suite. As páginas de referência um nível acima ([
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY_por.md) | descarregar uma release e verificar quem a fez |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB_por.md) | passar de uma placa aos ficheiros Gerber, de furação, isolamento, fresagem do contorno, stencil e colocação |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC_por.md) | trabalhar com uma impressora 3D, um laser ou uma CNC |
+| [FABRICATION_por.md](FABRICATION_por.md) | enviar um projeto para a fábrica, saber quem o pode ler e receber os resultados |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_por.md) | pôr o servidor a funcionar e entrar pela web, pelos programas e pelos telemóveis |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY_por.md) | saber o que fazem as placas e do que nenhum software da suite o protege |
 | [SETTINGS_FILES.md](SETTINGS_FILES_por.md) | encontrar o ficheiro que guarda uma definição |

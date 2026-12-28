@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "lot": "lot-001",
+  "project_id": "@PROJECT_ID@",
+  "prototype": true,
+  "quantity": 2
+}

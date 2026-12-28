@@ -13,6 +13,7 @@
 | [INSTALL_AND_VERIFY.md](INSTALL_AND_VERIFY_jpn.md) | リリースをダウンロードし、作成者を確認する方法 |
 | [WORKFLOW_PCB.md](WORKFLOW_PCB_jpn.md) | 基板から Gerber、ドリル、アイソレーション、外形加工、ステンシル、実装位置のファイルを作る流れ |
 | [WORKFLOW_PRINT_LASER_CNC.md](WORKFLOW_PRINT_LASER_CNC_jpn.md) | 3D プリンター、レーザー、CNC の使い方 |
+| [FABRICATION_jpn.md](FABRICATION_jpn.md) | 設計を工場に渡し、誰が読めるかを知り、結果を受け取る |
 | [SERVER_AND_CLIENTS.md](SERVER_AND_CLIENTS_jpn.md) | サーバーを動かし、Web、各プログラム、スマートフォンからサインインする方法 |
 | [NODES_AND_SAFETY.md](NODES_AND_SAFETY_jpn.md) | 各ボードの役割と、スイートのどのソフトウェアも守ってくれないこと |
 | [SETTINGS_FILES.md](SETTINGS_FILES_jpn.md) | 設定がどのファイルにあるか |

@@ -12,5 +12,8 @@
 | CAD 部品から 3D プリントファイルまで | [en](TUTORIAL_CAD_TO_3DP.md) | [es](TUTORIAL_CAD_TO_3DP_spa.md) | [de](TUTORIAL_CAD_TO_3DP_deu.md) | [fr](TUTORIAL_CAD_TO_3DP_fra.md) | [it](TUTORIAL_CAD_TO_3DP_ita.md) | [ja](TUTORIAL_CAD_TO_3DP_jpn.md) | [zh](TUTORIAL_CAD_TO_3DP_zho.md) | [pt](TUTORIAL_CAD_TO_3DP_por.md) |
 | レーザーと CNC でのプレート | [en](TUTORIAL_LASER_AND_CNC.md) | [es](TUTORIAL_LASER_AND_CNC_spa.md) | [de](TUTORIAL_LASER_AND_CNC_deu.md) | [fr](TUTORIAL_LASER_AND_CNC_fra.md) | [it](TUTORIAL_LASER_AND_CNC_ita.md) | [ja](TUTORIAL_LASER_AND_CNC_jpn.md) | [zh](TUTORIAL_LASER_AND_CNC_zho.md) | [pt](TUTORIAL_LASER_AND_CNC_por.md) |
 | Raspberry Pi CM5 上のサーバー | [en](TUTORIAL_SERVER_ON_CM5.md) | [es](TUTORIAL_SERVER_ON_CM5_spa.md) | [de](TUTORIAL_SERVER_ON_CM5_deu.md) | [fr](TUTORIAL_SERVER_ON_CM5_fra.md) | [it](TUTORIAL_SERVER_ON_CM5_ita.md) | [ja](TUTORIAL_SERVER_ON_CM5_jpn.md) | [zh](TUTORIAL_SERVER_ON_CM5_zho.md) | [pt](TUTORIAL_SERVER_ON_CM5_por.md) |
+| 設計から工場へ、そして戻るまで | [en](TUTORIAL_FABRICATION.md) | [es](TUTORIAL_FABRICATION_spa.md) | [de](TUTORIAL_FABRICATION_deu.md) | [fr](TUTORIAL_FABRICATION_fra.md) | [it](TUTORIAL_FABRICATION_ita.md) | [ja](TUTORIAL_FABRICATION_jpn.md) | [zh](TUTORIAL_FABRICATION_zho.md) | [pt](TUTORIAL_FABRICATION_por.md) |
+
+製造のチュートリアルは異なります。メインブランチからビルドしたプログラムを使い、添付の架空の例で手順を実行しました。工場は関わっていません。
 
 各作業の流れの短い概要は[ユーザーガイド](../guides/README_jpn.md)にあります。

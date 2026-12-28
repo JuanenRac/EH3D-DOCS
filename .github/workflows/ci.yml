@@ -57,6 +57,28 @@ jobs:
       - name: Registry of container codes
         run: python -I -m unittest discover -s registry -p "test_*.py"
 
+  fabrication-example:
+    name: The fabrication example passes the validator of the specification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/EH3D-SPEC
+          ref: a74e9b4874e83c1f7f0add8aefc6591143b86dc5 # v1.1.0
+          path: .spec
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: The packages of the example and their signatures
+        env:
+          EH3D_SPEC_DIR: ${{ github.workspace }}/.spec
+        run: python -m unittest discover -s tools -p "test_fabrication_example.py"
+
   coverage:
     name: Coverage of the tools
     runs-on: ubuntu-latest
