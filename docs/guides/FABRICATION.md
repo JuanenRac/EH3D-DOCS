@@ -27,7 +27,7 @@ The other branches of the project (board, fabrication data, placements, CAD, mac
 | Make a signed package | yes; the signature is made with `eh3d-project sign-request` | yes | yes |
 | Encrypt branches with a password | when the package is made | no | `encrypt-branch` |
 | Import the results of a lot | yes, with the public key of the factory | yes | yes |
-| Take results with no verified signature | not offered | only with an option that is off | only with `--accept-unsigned` |
+| Take results with no verified signature | not offered | not offered | only with `--accept-unsigned` |
 
 In Studio it is the card **Fabrication** of the page **Design and factory**. It needs the switch `fabrication_enabled` of the server, which is off until an administrator turns it on; until then the server answers `409 fabrication_off`. The phone apps and the touch screens have no Fabrication section.
 

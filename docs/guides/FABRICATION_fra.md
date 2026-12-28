@@ -27,7 +27,7 @@ Les autres branches du projet (carte, données de fabrication, placement, CAO, p
 | Faire un paquet signé | oui ; la signature se fait avec `eh3d-project sign-request` | oui | oui |
 | Chiffrer des branches avec un mot de passe | à la création du paquet | non | `encrypt-branch` |
 | Importer les résultats d'un lot | oui, avec la clé publique de l'usine | oui | oui |
-| Accepter des résultats sans signature vérifiée | non proposé | seulement avec une option désactivée par défaut | seulement avec `--accept-unsigned` |
+| Accepter des résultats sans signature vérifiée | non proposé | non proposé | seulement avec `--accept-unsigned` |
 
 Dans Studio, c'est la carte **Fabrication** de la page **Conception et fabrication**. Elle demande l'interrupteur `fabrication_enabled` du serveur, coupé tant qu'un administrateur ne l'active pas ; d'ici là le serveur répond `409 fabrication_off`. Les applications de téléphone et les écrans tactiles n'ont pas de section Fabrication.
 

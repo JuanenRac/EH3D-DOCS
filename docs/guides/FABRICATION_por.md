@@ -27,7 +27,7 @@ Os restantes ramos do projeto (placa, dados de fabrico, colocação, CAD, progra
 | Fazer um pacote assinado | sim; a assinatura é feita com `eh3d-project sign-request` | sim | sim |
 | Cifrar ramos com palavra-passe | ao fazer o pacote | não | `encrypt-branch` |
 | Importar os resultados de um lote | sim, com a chave pública da fábrica | sim | sim |
-| Aceitar resultados sem assinatura verificada | não é oferecido | apenas com uma opção desligada de origem | apenas com `--accept-unsigned` |
+| Aceitar resultados sem assinatura verificada | não é oferecido | não é oferecido | apenas com `--accept-unsigned` |
 
 No Studio é o cartão **Fabrico** da página **Projeto e fábrica**. Precisa do interruptor `fabrication_enabled` do servidor, desligado até um administrador o ligar; até lá o servidor responde `409 fabrication_off`. As aplicações de telemóvel e os ecrãs táteis não têm secção de Fabrico.
 

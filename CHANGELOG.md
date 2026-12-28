@@ -10,6 +10,10 @@ All notable changes to this project are documented here.
 - **An invented example that validates** (`docs/tutorials/fabrication_example/`): a project with its five branches, the signed package for a factory and the simulated return, with public keys only. `tools/fabrication_example.py` runs the whole flow again with a real `eh3d-project`, and CI reads the packages with `validate.py` of EH3D-SPEC.
 - **Two rows of fabrication in the capability matrix.**
 
+### Fixed
+
+- **The launcher does not take results without a verified signature:** the row of the fabrication guide, in the eight languages, says so.
+
 ## [0.2.1] - Accepted design records and updated suite map
 
 ### Fixed
