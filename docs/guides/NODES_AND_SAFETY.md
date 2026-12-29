@@ -13,7 +13,7 @@
 | EH3D-NODE-BUNGARD (ESP32-S3) | puts the RS-232 port of a Bungard CCD control unit on the network, reads its lamps, drives a spindle | firmware builds; never run on a board; the carrier board is a design on paper |
 | EH3D-NODE-BUNGARD-AUX (ESP32-S3) | on the drill head: height of the table by laser, speed and temperature of the spindle, camera, LED ring, a protect output | firmware builds; never run; no sensor has been read |
 | EH3D-NODE-BUNGARD-HMI, EH3D-NODE-HMI-GUI (ESP32-P4 screens) | touch panel next to a machine | images built; never run on a module; no link to a machine by hand yet |
-| EH3D-NODE-PNP-HEAD, EH3D-NODE-PNP-FEEDER | head and tape feeders of a pick-and-place machine | rules and a simulator only; **no firmware** |
+| EH3D-NODE-PNP-HEAD, EH3D-NODE-PNP-FEEDER | head and tape feeders of a pick-and-place machine | rules and a simulator; experimental images released, **never run on a board** |
 
 ## What the node of the machine does when something goes wrong (tested on a computer only)
 
