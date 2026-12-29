@@ -1,6 +1,6 @@
-# Registry of container codes: `EH3D-PKG-001` to `EH3D-PKG-026`
+# Registry of container codes: `EH3D-PKG-001` to `EH3D-PKG-030`
 
-These are the stable codes that the shared project container (the `eh3d-container` crate of EH3D-COMMON) and the `.eh3d` project container with branches (the `eh3d-project` crate) report when they refuse a package or fail to write one. Codes 001 to 014 are those of the container; 015 to 026 are those of the project with branches. A code never changes its meaning and is never reused; a new reason gets a new number. Programs show the text through the translation key `diag.<code>` and fill in the entry name; the codes themselves are never translated.
+These are the stable codes that the shared project container (the `eh3d-container` crate of EH3D-COMMON) and the `.eh3d` project container with branches (the `eh3d-project` crate) report when they refuse a package, fail to write one or warn about one. Codes 001 to 014 are those of the container; 015 to 030 are those of the project with branches. A code never changes its meaning and is never reused; a new reason gets a new number. Programs show the text through the translation key `diag.<code>` and fill in the entry name; the codes themselves are never translated.
 
 The rules in the table are the **strict policy** that applies to new formats (`.phoenixproj`, `.eh3dproj` 1.1.0). The `.eh3dproj` 1.0.0 preset keeps the behaviour of its readers and writers: names by the old rule, exact duplicates only, and flags and data after the archive not examined.
 
@@ -32,10 +32,14 @@ The rules in the table are the **strict policy** that applies to new formats (`.
 | EH3D-PKG-024 | Branch format version newer than supported | The format of a branch is newer than the program that opens it supports. Only that branch is affected. | project reader |
 | EH3D-PKG-025 | File changed on disk since it was read | Another program saved the project, or took it away, after it was read: nothing is written over it. The program offers to read it again or to save under another name. | project writer |
 | EH3D-PKG-026 | Signature there already and its replacement not agreed | Signing would put another signature over one that is there and nobody agreed to replace it. | project writer |
+| EH3D-PKG-027 | Name that some systems cannot hold or that misleads | A name of an entry or of an attachment that some system cannot hold, or that shows something else than it is. A warning: a file that has such a name is read; a writer adds no new one. | project reader |
+| EH3D-PKG-028 | Records of manufacture that do not agree | Records of manufacture that cannot all be true, for instance a unit that passed with a value outside its limits. A warning. | project reader |
+| EH3D-PKG-029 | Extensions are not those the project signature names | The `x-` folders of the file are not those listed in what the signature of the project covers. A warning. | project reader |
+| EH3D-PKG-030 | Preview that cannot be used | The preview picture named by `common/meta/meta.json` is missing or cannot be used. A warning. | project reader |
 
 ## Notes
 
 * Integrity is not authenticity: `integrity.json` does not prove who wrote the package.
 * A missing `integrity.json` is 010; any other missing required entry is 009.
-* Integrity is not authenticity; 021 and 022 are about authenticity (a signature), which is optional. 019 is the only warning; every other code is a refusal.
+* Integrity is not authenticity; 021 and 022 are about authenticity (a signature), which is optional. 019 and 027 to 030 are warnings; every other code is a refusal.
 * Adding a code is a documentation change here and a change in the container crate in the same step; the test `test_error_codes.py` and a test in the container crate keep both lists in agreement.
