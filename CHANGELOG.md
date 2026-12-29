@@ -9,6 +9,7 @@ All notable changes to this project are documented here.
 - **A guide and a tutorial of fabrication in the eight languages** (`docs/guides/FABRICATION.md`, `docs/tutorials/TUTORIAL_FABRICATION.md`): the branches of manufacture, where each task is done (Studio with the server, the launcher, the command line), who may see the sources, secrets and licences, the profiles of a package, and lots and results. Tried on computers only: no factory, chip or instrument has taken part, and the translations have not been reviewed by a native speaker.
 - **An invented example that validates** (`docs/tutorials/fabrication_example/`): a project with its five branches, the signed package for a factory and the simulated return, with public keys only. `tools/fabrication_example.py` runs the whole flow again with a real `eh3d-project`, and CI reads the packages with `validate.py` of EH3D-SPEC.
 - **Two rows of fabrication in the capability matrix.**
+- **Four warnings in the registry of container codes:** `EH3D-PKG-027` (a name that some systems cannot hold or that misleads), `028` (records of manufacture that do not agree), `029` (extensions that are not those the project signature names) and `030` (a preview that cannot be used).
 
 ### Fixed
 
