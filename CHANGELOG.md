@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.2] - Docs: package warning codes and suite documentation
+
 ### Added
 
 - **A guide and a tutorial of fabrication in the eight languages** (`docs/guides/FABRICATION.md`, `docs/tutorials/TUTORIAL_FABRICATION.md`): the branches of manufacture, where each task is done (Studio with the server, the launcher, the command line), who may see the sources, secrets and licences, the profiles of a package, and lots and results. Tried on computers only: no factory, chip or instrument has taken part, and the translations have not been reviewed by a native speaker.
