@@ -15,7 +15,7 @@
 | EH3D-NODE-BUNGARD（ESP32-S3） | 把 Bungard CCD 控制单元的 RS-232 端口接入网络，读取其指示灯，驱动主轴 | 固件可构建；从未在电路板上运行；载板只是纸面设计 |
 | EH3D-NODE-BUNGARD-AUX（ESP32-S3） | 装在钻头上：激光测台面高度、主轴转速和温度、相机、LED 灯环、一个保护输出 | 固件可构建；从未运行；没有读取过任何传感器 |
 | EH3D-NODE-BUNGARD-HMI、EH3D-NODE-HMI-GUI（ESP32-P4 屏幕） | 机器旁的触摸面板 | 映像已构建；从未在模块上运行；尚未与机器直接连接 |
-| EH3D-NODE-PNP-HEAD、EH3D-NODE-PNP-FEEDER | 贴片机的贴装头和带式供料器 | 只有规则和模拟器；**没有固件** |
+| EH3D-NODE-PNP-HEAD、EH3D-NODE-PNP-FEEDER | 贴片机的贴装头和带式供料器 | 规则和模拟器；已发布实验性固件映像，**从未在电路板上运行** |
 
 ## 出现故障时机器节点的行为（仅在电脑上测试过）
 

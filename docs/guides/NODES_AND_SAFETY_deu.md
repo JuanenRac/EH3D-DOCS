@@ -15,7 +15,7 @@
 | EH3D-NODE-BUNGARD (ESP32-S3) | bringt die RS-232-Schnittstelle der Steuereinheit einer Bungard CCD ins Netz, liest ihre Lampen, treibt eine Spindel | Firmware baut; nie auf einer Platine gelaufen; die Trägerplatine ist ein Entwurf auf dem Papier |
 | EH3D-NODE-BUNGARD-AUX (ESP32-S3) | am Bohrkopf: Höhe des Tisches per Laser, Drehzahl und Temperatur der Spindel, Kamera, LED-Ring, ein Schutzausgang | Firmware baut; nie gelaufen; kein Sensor wurde ausgelesen |
 | EH3D-NODE-BUNGARD-HMI, EH3D-NODE-HMI-GUI (ESP32-P4-Bildschirme) | Touch-Panel neben einer Maschine | Images gebaut; nie auf einem Modul gelaufen; noch keine direkte Verbindung zu einer Maschine |
-| EH3D-NODE-PNP-HEAD, EH3D-NODE-PNP-FEEDER | Kopf und Band-Feeder eines Bestückungsautomaten | nur Regeln und ein Simulator; **keine Firmware** |
+| EH3D-NODE-PNP-HEAD, EH3D-NODE-PNP-FEEDER | Kopf und Band-Feeder eines Bestückungsautomaten | Regeln und ein Simulator; experimentelle Images veröffentlicht, **nie auf einer Platine gelaufen** |
 
 ## Was der Knoten der Maschine tut, wenn etwas schiefgeht (nur am Rechner getestet)
 

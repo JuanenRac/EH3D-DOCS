@@ -15,7 +15,7 @@
 | EH3D-NODE-BUNGARD (ESP32-S3) | met sur le réseau le port RS-232 de l'unité de commande d'une Bungard CCD, lit ses voyants, pilote une broche | le firmware compile ; jamais exécuté sur une carte ; la carte porteuse est un dessin sur le papier |
 | EH3D-NODE-BUNGARD-AUX (ESP32-S3) | sur la tête de perçage : hauteur de la table au laser, vitesse et température de la broche, caméra, anneau de LED, une sortie de protection | le firmware compile ; jamais exécuté ; aucun capteur n'a été lu |
 | EH3D-NODE-BUNGARD-HMI, EH3D-NODE-HMI-GUI (écrans ESP32-P4) | panneau tactile à côté d'une machine | images compilées ; jamais exécutées sur un module ; pas encore de liaison directe avec une machine |
-| EH3D-NODE-PNP-HEAD, EH3D-NODE-PNP-FEEDER | tête et chargeurs à bande d'une machine de placement | des règles et un simulateur seulement ; **pas de firmware** |
+| EH3D-NODE-PNP-HEAD, EH3D-NODE-PNP-FEEDER | tête et chargeurs à bande d'une machine de placement | des règles et un simulateur ; images expérimentales publiées, **jamais exécutées sur une carte** |
 
 ## Ce que fait le nœud de la machine quand quelque chose tourne mal (testé sur ordinateur seulement)
 
