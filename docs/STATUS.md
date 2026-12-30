@@ -6,7 +6,7 @@ EH3D-DOCS works on a computer: the repository check, the check of the links, the
 
 ## Capabilities
 
-The official state of each capability is in `REQUIREMENTS.md`. The register has 34 requirements: 31 implemented, 0 prototype, 3 planned and 0 validated. By progress: 31 done, 0 partial, 0 pending and 3 blocked. This page never states a state that `REQUIREMENTS.md` does not.
+The official state of each capability is in `REQUIREMENTS.md`. The register has 35 requirements: 32 implemented, 0 prototype, 3 planned and 0 validated. By progress: 32 done, 0 partial, 0 pending and 3 blocked. This page never states a state that `REQUIREMENTS.md` does not.
 
 ## Open questions
 

@@ -11,12 +11,14 @@
     python tools/verify_release.py --all --signers allowed_signers                # the same for the desktop programs of the suite
     python tools/verify_release.py --all --dist .. --signers allowed_signers      # without GitHub: the newest release of every repository in the folder of releases
 
-A package is every file that has a `.sha256` next to it. The sum must match; the `.sig` must be a good signature of the namespace `eh3d-release` made by a signer
-of the file given with --signers. A package without a `.sig` is a failure (nothing signed it).
+Every file of the folder has to be vouched for, and each one that nothing vouches for is named and fails. A `.sha256` next to a file must match it and a `.sig` must be a
+good signature of the namespace `eh3d-release` made by a signer of the file given with --signers; a file with a `.sha256` and no `.sig` is a failure (nothing signed it),
+except an `.apk`. A file with neither has to be named by the signed record with its sum. SHA256SUMS must agree with the files that are here, and a folder inside the folder
+is a failure. A file that the record names and is not there is a warning with --dir and a failure with --repo and --all.
 
 The record of a release, `eh3d-release.json` (repository, version, and the name, architecture, size and SHA-256 of every file), is signed the same way. It is demanded for
 every version later than the last one of the repository published without it (`LAST_WITHOUT_RECORD`; a repository that is not listed never published without one) and by
-any release that publishes the record or its signature. When it is there it must be signed, and every package must be listed in it with its sum, of its repository and
+any release that publishes the record or its signature. When it is there it must be signed, and every file must be listed in it with its sum, of its repository and
 version. An earlier release that publishes neither is judged by the `.sig` of each package, as before. An `.apk` has no `.sig` of its own: the record is what signs it.
 
 The version is checked too: with --repo and --all the files and the record must be of the tag of the release; with --version (any mode) they must be of that version.
@@ -36,6 +38,8 @@ from pathlib import Path
 NAMESPACE = "eh3d-release"
 OWNER = "JuanenRac"
 RECORD = "eh3d-release.json"
+SUMS = "SHA256SUMS"
+SIDECARS = (".sha256", ".sig")
 APK_REPO = "EH3D-ANDROID-CONTROL"
 # the last version of each repository that was published without a record; every later one has it
 LAST_WITHOUT_RECORD = {
@@ -151,35 +155,79 @@ def read_record(folder: Path, signers: Path) -> tuple[dict | None, list[str]]:
     return {"repository": document["repository"], "version": document["version"], "files": files}, []
 
 
-def verify_folder(folder: Path, signers: Path, repo: str | None = None, version: str | None = None) -> list[str]:
-    """The problems of the packages in a folder (empty: every package is good). Without a package at all it is a problem too. `repo` and `version` are what the release
-    is expected to be, when that is known."""
-    problems: list[str] = []
-    packages = sorted(p for p in folder.iterdir() if p.is_file() and p.with_name(p.name + ".sha256").is_file())
-    if not packages:
-        return [f"{folder.name}: no package with a .sha256 in it"]
-    record, problems = None, []
-    record_read = False
-    for package in packages:
-        if sum_of(package) != expected_sum(package.with_name(package.name + ".sha256")):
+def sum_list_problems(folder: Path) -> list[str]:
+    """What is wrong with SHA256SUMS against the files that are here (a name that is not here is not judged: the record says what is missing)."""
+    listed = folder / SUMS
+    if not listed.is_file():
+        return []
+    problems = []
+    for line in listed.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line.strip():
+            continue
+        found = re.fullmatch(r"([0-9a-fA-F]{64}) [ *](.+)", line.rstrip())
+        if not found:
+            problems.append(f"{SUMS}: a line is not `sum  name`")
+            continue
+        path = folder / found.group(2)
+        if Path(found.group(2)).name == found.group(2) and path.is_file() and sum_of(path) != found.group(1).lower():
+            problems.append(f"{SUMS}: the sum of {path.name} does not match")
+    return problems
+
+
+def files_to_check(folder: Path, signers: Path) -> tuple[list[Path], list[str]]:
+    """Every file of a folder that has to be vouched for, and a problem for each entry that nothing can check.
+
+    A `.sha256` or a `.sig` is checked together with the file it is next to. The record, its signature, SHA256SUMS and the file of signers are judged apart."""
+    entries = sorted(folder.iterdir())
+    names = {entry.name for entry in entries if entry.is_file()}
+    apart = {RECORD, RECORD + ".sig", SUMS}
+    main_names = {name for name in names if not name.endswith(SIDECARS)}
+    files, problems = [], []
+    for entry in entries:
+        name = entry.name
+        if entry.is_dir():
+            problems.append(f"{name}: a folder, nothing in it is checked")
+        elif name in apart or (signers.is_file() and entry.samefile(signers)):
+            continue
+        elif not name.endswith(SIDECARS):
+            files.append(entry)
+        elif name.rsplit(".", 1)[0] not in main_names | apart:
+            problems.append(f"{name}: the file it belongs to is not here, so nothing checks it")
+    return files, problems
+
+
+def verify_folder(folder: Path, signers: Path, repo: str | None = None, version: str | None = None, absent: list[str] | None = None) -> list[str]:
+    """The problems of the files in a folder (empty: every one is good). Without a package at all it is a problem too. `repo` and `version` are what the release
+    is expected to be, when that is known. A file that the record names and is not here is a problem, unless a list `absent` is given to receive it instead."""
+    files, problems = files_to_check(folder, signers)
+    if not files:
+        return problems + [f"{folder.name}: no package in it"]
+    record, found = read_record(folder, signers)
+    problems.extend(found)
+    if record is not None:
+        if repo and record["repository"] != f"{OWNER}/{repo}":
+            problems.append(f"{RECORD} is the record of {record['repository']}, not of {OWNER}/{repo}")
+        if version and record["version"] != version:
+            problems.append(f"{RECORD} is the record of the version {record['version']}, not of {version}")
+        here = {path.name for path in files}
+        gone = [f"{name}: {RECORD} names it and it is not here" for name in sorted(record["files"]) if name not in here]
+        (problems if absent is None else absent).extend(gone)
+    problems.extend(sum_list_problems(folder))
+    for package in files:
+        sha_file, signature = package.with_name(package.name + ".sha256"), package.with_name(package.name + ".sig")
+        if sha_file.is_file() and sum_of(package) != expected_sum(sha_file):
             problems.append(f"{package.name}: the sum does not match its .sha256")
             continue
-        if not record_read:
-            record, found = read_record(folder, signers)
-            record_read = True
-            problems.extend(found)
-            if record is not None:
-                if repo and record["repository"] != f"{OWNER}/{repo}":
-                    problems.append(f"{RECORD} is the record of {record['repository']}, not of {OWNER}/{repo}")
-                if version and record["version"] != version:
-                    problems.append(f"{RECORD} is the record of the version {record['version']}, not of {version}")
-        signature = package.with_name(package.name + ".sig")
         if signature.is_file():
             if not verify_signature(package, signature, signers):
                 problems.append(f"{package.name}: the signature is not a good one of the release key")
                 continue
-        elif not (package.suffix == ".apk" and record is not None):
-            problems.append(f"{package.name}: no .sig next to it (nobody signed it)")
+        elif sha_file.is_file():
+            if not (package.suffix == ".apk" and record is not None):
+                problems.append(f"{package.name}: no .sig next to it (nobody signed it)")
+                continue
+        elif record is None:
+            problems.append(f"{package.name}: nothing to check it with (no .sig, no .sha256 and no good {RECORD})")
             continue
         problems.extend(check_release(package, record, repo, version))
     return problems
@@ -265,7 +313,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     problems: list[str] = []
     if args.dir:
-        problems = verify_folder(Path(args.dir), signers, version=args.version)
+        absent: list[str] = []
+        problems = verify_folder(Path(args.dir), signers, version=args.version, absent=absent)
+        for line in absent:
+            print("WARNING " + line)
     elif args.dist:
         root = Path(args.dist)
         if not root.is_dir():

@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because these are documents and tools that run on a computer and nowhere else, the tools have been tried on toy repositories and on the repositories of the suite, and no repository has published a release with the release tools.
 
-The register has 34 requirements: 31 implemented, 0 prototype, 3 planned and 0 validated. By progress: 31 done, 0 partial, 0 pending and 3 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 35 requirements: 32 implemented, 0 prototype, 3 planned and 0 validated. By progress: 32 done, 0 partial, 0 pending and 3 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -93,3 +93,4 @@ The check is `tools/test_requirements.py`: it reads this table, finds each test 
 | ID | Requirement | State | Progress | Evidence | Test | Limits |
 |---|---|---|---|---|---|---|
 | DOCS-034 | The releases of a folder of releases are checked without GitHub. | implemented | done | simulator | `test_verify_release::test_the_newest_release_of_a_folder_of_releases_is_checked_without_github` | Tried with releases made and signed by the test. |
+| DOCS-035 | A file of a release that nothing vouches for is named and fails, also when its `.sha256` was removed. | implemented | done | host-test | `test_verify_release::test_a_changed_package_without_its_sum_file_does_not_pass` | - |

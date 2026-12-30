@@ -39,7 +39,7 @@
 python tools/verify_release.py --dir path/to/folder --signers allowed_signers
 ```
 
-`VERIFY_RELEASE=PASS`（退出码 0）表示每个带 `.sha256` 的软件包都与之相符、由该密钥签名并与已签名的记录一致。退出码 1 表示有问题，每行说明是什么问题；2 表示用法错误。
+`VERIFY_RELEASE=PASS`（退出码 0）表示文件夹中的每个文件都有依据：与其 `.sha256` 相符、其 `.sig` 是该密钥的有效签名，并与已签名的记录一致。没有任何依据的文件（新加入文件夹的文件，或其中的子文件夹）会被点名并判为失败。记录中列出但文件夹里没有的文件，用 `--dir` 时只给出警告（`WARNING`），用 `--repo` 和 `--all` 时判为失败。退出码 1 表示有问题，每行说明是什么问题；2 表示用法错误。
 
 4. 手动（Linux 或 macOS）：
 

@@ -39,7 +39,7 @@ Nem todos os repositórios publicam todos os sistemas. O DRILLPRO e o ROUTEPRO p
 python tools/verify_release.py --dir path/to/folder --signers allowed_signers
 ```
 
-`VERIFY_RELEASE=PASS` (código de saída 0) significa que cada pacote com um `.sha256` coincide com ele, está assinado pela chave e concorda com o registo assinado. O código de saída 1 significa que algo está errado e cada linha diz o quê; 2 é um uso incorreto.
+`VERIFY_RELEASE=PASS` (código de saída 0) significa que cada ficheiro da pasta está garantido: coincide com o seu `.sha256`, o seu `.sig` é uma assinatura válida da chave e concorda com o registo assinado. Um ficheiro que nada garante (acrescentado à pasta, ou uma pasta dentro dela) é nomeado e faz falhar a verificação. Um ficheiro que o registo nomeia e que não está na pasta só dá um aviso (`WARNING`) com `--dir`, e faz falhar com `--repo` e `--all`. O código de saída 1 significa que algo está errado e cada linha diz o quê; 2 é um uso incorreto.
 
 4. À mão, no Linux ou no macOS:
 

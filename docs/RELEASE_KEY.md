@@ -40,4 +40,4 @@ A signature of a file does not say what the file is, and every repository is sig
 * Check the record like any file: `ssh-keygen -Y verify -f allowed_signers -I eh3d-release -n eh3d-release -s eh3d-release.json.sig < eh3d-release.json`.
 * Check that it names the repository and the version you wanted, and your package with its SHA-256.
 
-`tools/verify_release.py` does all these checks. A release that has a record must be checked against it. The releases published before the record existed have only the `.sig` of each file and stay valid; the tool keeps, for each repository, the last version published without a record, and for any later version a missing record is a failure.
+`tools/verify_release.py` does all these checks, starting from the record: every file of the folder has to be vouched for, and one that nothing vouches for is named and fails. A release that has a record must be checked against it. The releases published before the record existed have only the `.sig` of each file and stay valid; the tool keeps, for each repository, the last version published without a record, and for any later version a missing record is a failure.
