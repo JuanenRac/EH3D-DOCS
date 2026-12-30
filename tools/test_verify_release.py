@@ -6,7 +6,9 @@
 """tools/verify_release.py: the sum, the signature and the way a folder of packages is judged."""
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import shutil
 import subprocess
@@ -201,6 +203,83 @@ class RecordTests(unittest.TestCase):
         self._record(path, arch="any")
         self.assertEqual(self._problems(repo="EH3D-AUTOLEVEL", version="0.1.3"), "")
         self.assertIn("not of JuanenRac/EH3D-ISOCAM", self._problems(repo="EH3D-ISOCAM"))
+
+    def _two_packages(self) -> tuple[Path, Path]:
+        """A good release of two signed packages and its signed record."""
+        good = self._package()
+        other = package(self.work, "eh3d-autolevel-0.1.3-windows-x86_64.zip", b"program")
+        self._sign(other)
+        record = self.work / vr.RECORD
+        files = [{"name": p.name, "arch": "any", "size": p.stat().st_size, "sha256": vr.sum_of(p)} for p in (good, other)]
+        record.write_text(json.dumps({"format": "eh3d-release", "format_version": 1, "repository": "JuanenRac/EH3D-AUTOLEVEL", "version": "0.1.3", "files": files}), encoding="utf-8")
+        self._sign(record)
+        return good, other
+
+    def _sidecars_off(self, path: Path, *suffixes: str) -> None:
+        for suffix in suffixes:
+            path.with_name(path.name + suffix).unlink()
+
+    def test_a_changed_package_without_its_sum_file_does_not_pass(self) -> None:
+        _good, other = self._two_packages()
+        self.assertEqual(self._problems(), "")
+        other.write_bytes(b"replaced by somebody else")
+        self._sidecars_off(other, ".sha256")
+        self.assertIn(f"{other.name}: the signature is not a good one", self._problems())
+        self._sidecars_off(other, ".sig")
+        self.assertIn(f"{other.name}: it is not the file that eh3d-release.json names", self._problems())
+        self.assertEqual(vr.main(["--dir", str(self.work), "--signers", str(self.signers)]), 1)
+
+    def test_a_file_that_nothing_vouches_for_is_named_and_fails(self) -> None:
+        self._two_packages()
+        (self.work / "setup.exe").write_bytes(b"added")
+        self.assertIn("setup.exe: eh3d-release.json does not name it", self._problems())
+        (self.work / "setup.exe").rename(self.work / "gone.zip.sha256")
+        self.assertIn("gone.zip.sha256", self._problems())
+        (self.work / "gone.zip.sha256").unlink()
+        (self.work / "unpacked").mkdir()
+        self.assertIn("unpacked: a folder, nothing in it is checked", self._problems())
+
+    def test_a_file_that_only_the_record_vouches_for_is_checked_against_it(self) -> None:
+        good, other = self._two_packages()
+        self._sidecars_off(other, ".sha256", ".sig")
+        self.assertEqual(self._problems(), "")
+        self._sidecars_off(good, ".sha256", ".sig")
+        self.assertEqual(self._problems(), "")
+
+    def test_without_a_record_a_file_with_no_sum_and_no_signature_fails(self) -> None:
+        self._package("0.1.2")
+        (self.work / "setup.exe").write_bytes(b"added")
+        self.assertIn("setup.exe: nothing to check it with", self._problems())
+
+    def test_the_list_of_sums_is_checked_and_the_signers_file_is_left_out(self) -> None:
+        good, other = self._two_packages()
+        inside = self.work / "allowed_signers"
+        inside.write_text(self.signers.read_text(encoding="utf-8"), encoding="utf-8")
+        sums = self.work / "SHA256SUMS"
+        sums.write_text("".join(f"{vr.sum_of(p)}  {p.name}\n" for p in (good, other)) + "0" * 64 + "  not-downloaded.zip\n", encoding="utf-8")
+        self.assertEqual(vr.verify_folder(self.work, inside), [])
+        sums.write_text("0" * 64 + f"  {good.name}\n", encoding="utf-8")
+        self.assertIn(f"SHA256SUMS: the sum of {good.name} does not match", " | ".join(vr.verify_folder(self.work, inside)))
+        sums.write_text("not a list", encoding="utf-8")
+        self.assertIn("SHA256SUMS: a line is not", " | ".join(vr.verify_folder(self.work, inside)))
+
+    def test_a_file_the_record_names_and_is_not_there_warns_with_dir_and_fails_for_a_release(self) -> None:
+        _good, other = self._two_packages()
+        other.unlink()
+        self._sidecars_off(other, ".sha256", ".sig")
+        said = f"{other.name}: eh3d-release.json names it and it is not here"
+        self.assertIn(said, self._problems())
+        absent: list[str] = []
+        self.assertEqual(vr.verify_folder(self.work, self.signers, absent=absent), [])
+        self.assertEqual(absent, [said])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(vr.main(["--dir", str(self.work), "--signers", str(self.signers)]), 0)
+        self.assertIn("WARNING " + said, out.getvalue())
+        releases = self.root / "releases"
+        shutil.copytree(self.work, releases / "EH3D-AUTOLEVEL" / "dist" / "release-0.1.3")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(vr.main(["--repo", "EH3D-AUTOLEVEL", "--dist", str(releases), "--signers", str(self.signers)]), 1)
 
     def test_a_folder_of_releases_that_is_not_there_is_a_wrong_use(self) -> None:
         self.assertEqual(vr.main(["--all", "--signers", str(self.signers), "--dist", str(self.root / "nothing")]), 2)

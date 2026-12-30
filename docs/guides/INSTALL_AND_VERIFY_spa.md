@@ -39,7 +39,7 @@ No todos los repositorios publican todos los sistemas. DRILLPRO y ROUTEPRO publi
 python tools/verify_release.py --dir path/to/folder --signers allowed_signers
 ```
 
-`VERIFY_RELEASE=PASS` (código de salida 0) significa que cada paquete con un `.sha256` coincide con él, está firmado por la clave y concuerda con el registro firmado. El código de salida 1 significa que algo está mal y cada línea dice qué; 2 es un uso incorrecto.
+`VERIFY_RELEASE=PASS` (código de salida 0) significa que cada archivo de la carpeta está respaldado: coincide con su `.sha256`, su `.sig` es una firma válida de la clave y concuerda con el registro firmado. Un archivo que nada respalda (añadido a la carpeta, o una carpeta dentro de ella) se nombra y hace fallar la comprobación. Un archivo que el registro nombra y que no está en la carpeta solo da un aviso (`WARNING`) con `--dir`, y hace fallar con `--repo` y `--all`. El código de salida 1 significa que algo está mal y cada línea dice qué; 2 es un uso incorrecto.
 
 4. A mano, en Linux o macOS:
 

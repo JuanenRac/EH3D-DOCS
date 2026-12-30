@@ -39,7 +39,7 @@ Nicht jedes Repository veröffentlicht jedes System. DRILLPRO und ROUTEPRO verö
 python tools/verify_release.py --dir path/to/folder --signers allowed_signers
 ```
 
-`VERIFY_RELEASE=PASS` (Exit-Code 0) bedeutet, dass jedes Paket mit einer `.sha256` dazu passt, mit dem Schlüssel signiert ist und mit dem signierten Protokoll übereinstimmt. Exit-Code 1 bedeutet, dass etwas nicht stimmt, und jede Zeile sagt was; 2 ist eine falsche Benutzung.
+`VERIFY_RELEASE=PASS` (Exit-Code 0) bedeutet, dass jede Datei im Ordner belegt ist: Sie passt zu ihrer `.sha256`, ihre `.sig` ist eine gültige Signatur des Schlüssels und sie stimmt mit dem signierten Protokoll überein. Eine Datei, für die nichts bürgt (zum Ordner hinzugefügt, oder ein Ordner darin), wird genannt und lässt die Prüfung scheitern. Eine Datei, die das Protokoll nennt und die nicht im Ordner liegt, ergibt mit `--dir` nur eine Warnung (`WARNING`) und lässt die Prüfung mit `--repo` und `--all` scheitern. Exit-Code 1 bedeutet, dass etwas nicht stimmt, und jede Zeile sagt was; 2 ist eine falsche Benutzung.
 
 4. Von Hand, unter Linux oder macOS:
 
