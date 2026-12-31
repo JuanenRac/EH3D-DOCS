@@ -34,9 +34,11 @@ Sehen Sie sich das Bild an: Maße in Millimetern, Bohrungen innerhalb des Kupfer
 
 ## 3. Isolation des Kupfers (EH3D-ISOCAM)
 
+**Ein Ursprung für alle Dateien.** ISOCAM verschiebt einen Plot (`.plt`), sodass keine Koordinate negativ ist, und lässt die Bohrdatei, wo sie ist, und eine Platine aus KiCad hat meist negative Y-Werte: Die Kontur würde gegenüber den Bohrungen versetzt gefräst. Geben Sie `isolate`, `drills` (Schritt 4) und `route` (Schritt 5) dieselben Werte für `--offset-x-mm` und `--offset-y-mm`, groß genug, dass alle Koordinaten positiv sind, und ergänzen Sie bei jedem Plot `--hpgl-shift-negative no`. Das [Tutorial](../tutorials/TUTORIAL_PCB_TO_BUNGARD_deu.md) rechnet die Zahlen für seine Platine aus.
+
 ```bash
 eh3d-isocam check COPPER.gbr
-eh3d-isocam isolate COPPER.gbr iso.nc --passes 2
+eh3d-isocam isolate COPPER.gbr iso.nc --passes 2 --offset-x-mm X_MM --offset-y-mm Y_MM
 eh3d-isocam simulate iso.nc
 ```
 
@@ -45,7 +47,7 @@ Die Ausgabe ist G-Code für `.nc`, HP-GL für `.plt` und DXF für `.dxf`. Werkze
 ## 4. Bohren (EH3D-DRILLPRO, Bungard CCD)
 
 ```bash
-eh3d-isocam drills drill_pth.drl holes.ncd
+eh3d-isocam drills drill_pth.drl holes.ncd --offset-x-mm X_MM --offset-y-mm Y_MM
 drillpro-plan holes.ncd
 ```
 
@@ -54,11 +56,11 @@ drillpro-plan holes.ncd
 ## 5. Kontur fräsen (EH3D-ROUTEPRO)
 
 ```bash
-eh3d-isocam route OUTLINE.gbr outline.plt
+eh3d-isocam route OUTLINE.gbr outline.plt --offset-x-mm X_MM --offset-y-mm Y_MM --hpgl-shift-negative no
 routepro-plan outline.plt
 ```
 
-ROUTEPRO liest HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; andere Befehle werden gezählt und ignoriert). Tiefe, Durchgänge und Vorschübe jedes Stifts stehen in seiner Werkzeugtabelle. Der Ausgleich des Fräserradius wird mit `cutter_mm` in der Maschinendatei gesetzt, damit die Bahnen nicht zweimal versetzt werden. EH3D-BUNGARD-GUI öffnet Bohr- und HP-GL-Dateien sowie Gerber- und DXF-Konturen und führt beide Auftragsarten aus.
+ROUTEPRO liest HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; andere Befehle werden gezählt und ignoriert). Tiefe, Durchgänge und Vorschübe jedes Stifts stehen in seiner Werkzeugtabelle. `eh3d-isocam route` hat die Kontur bereits um den Fräserradius nach außen versetzt (`route_tool_mm`, standardmäßig 1 mm), lassen Sie also bei seinem Plot `cutter_mm` in der Maschinendatei weg: ROUTEPRO würde die Bahn ein zweites Mal versetzen und die Platine würde größer. `cutter_mm` ist nur für eine Kontur, die in ihrem wirklichen Maß gezeichnet ist. EH3D-BUNGARD-GUI öffnet Bohr- und HP-GL-Dateien sowie Gerber- und DXF-Konturen und führt beide Auftragsarten aus.
 
 ## 6. Ein unebener Tisch
 

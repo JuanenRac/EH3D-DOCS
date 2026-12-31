@@ -22,7 +22,8 @@
 * Sans le bon jeton il n'accepte rien qui bouge ; sans jeton configuré il refuse le contrôle.
 * Les octets ne sont acceptés que pendant que la liaison est armée.
 * Une liaison muette pendant 3 secondes (`idle_ms`) ou qui tombe : la file est vidée, les pilotes de moteur s'éteignent et la vitesse de broche passe à 0. Un interrupteur, désactivé par défaut, lui permet au contraire de finir le travail en file.
-* Son panneau a un bouton d'arrêt pour les administrateurs. Il n'a **pas d'entrée d'arrêt d'urgence physique** et ne voit les fins de course qu'à travers les voyants.
+* Son panneau a un bouton d'arrêt pour les administrateurs.
+* Il a une **entrée d'arrêt d'urgence physique, désactivée d'usine** (`machine.estop`) : tant qu'elle est désactivée, le nœud ne lit pas un bouton qui y est câblé. Activez-la avec `estop.enabled` (le panneau redemande le mot de passe), câblez le bouton en boucle normalement fermée vers la masse à travers une entrée protégée (`docs/WIRING.md`) et essayez-la, en appuyant puis en débranchant un fil (`docs/HARDWARE_CHECKLIST.md`). Elle arrête la broche et le mouvement par le firmware, elle ne remplace donc pas le circuit d'arrêt de la machine. Le nœud ne voit les fins de course qu'à travers les voyants.
 * La liaison n'est pas chiffrée. Gardez les nœuds sur un réseau à eux.
 
 Le nœud de la tête de perçage ouvre sa sortie de protection quand la broche est trop rapide ou trop chaude, et compte un capteur de température muet comme chaud. Cette sortie est un signal pour la ligne d'arrêt de l'unité de commande, pas son remplacement : câblez-la pour qu'un nœud mort arrête la broche.

@@ -34,9 +34,11 @@ Regardez l'image : dimensions en millimètres, trous à l'intérieur du cuivre, 
 
 ## 3. Isolation du cuivre (EH3D-ISOCAM)
 
+**Une seule origine pour tous les fichiers.** ISOCAM déplace un tracé (`.plt`) pour qu'aucune coordonnée ne soit négative et laisse le fichier de perçage où il est, et une carte issue de KiCad a en général des Y négatifs : le contour serait découpé décalé par rapport aux trous. Donnez les mêmes `--offset-x-mm` et `--offset-y-mm` à `isolate`, `drills` (étape 4) et `route` (étape 5), assez grands pour que toutes les coordonnées soient positives, et ajoutez `--hpgl-shift-negative no` à chaque tracé. Le [tutoriel](../tutorials/TUTORIAL_PCB_TO_BUNGARD_fra.md) calcule les valeurs pour sa carte.
+
 ```bash
 eh3d-isocam check COPPER.gbr
-eh3d-isocam isolate COPPER.gbr iso.nc --passes 2
+eh3d-isocam isolate COPPER.gbr iso.nc --passes 2 --offset-x-mm X_MM --offset-y-mm Y_MM
 eh3d-isocam simulate iso.nc
 ```
 
@@ -45,7 +47,7 @@ La sortie est du G-code pour `.nc`, du HP-GL pour `.plt` et du DXF pour `.dxf`. 
 ## 4. Perçage (EH3D-DRILLPRO, Bungard CCD)
 
 ```bash
-eh3d-isocam drills drill_pth.drl holes.ncd
+eh3d-isocam drills drill_pth.drl holes.ncd --offset-x-mm X_MM --offset-y-mm Y_MM
 drillpro-plan holes.ncd
 ```
 
@@ -54,11 +56,11 @@ drillpro-plan holes.ncd
 ## 5. Détourage du contour (EH3D-ROUTEPRO)
 
 ```bash
-eh3d-isocam route OUTLINE.gbr outline.plt
+eh3d-isocam route OUTLINE.gbr outline.plt --offset-x-mm X_MM --offset-y-mm Y_MM --hpgl-shift-negative no
 routepro-plan outline.plt
 ```
 
-ROUTEPRO lit le HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR` ; les autres commandes sont comptées et ignorées). La profondeur, les passes et les avances de chaque plume sont dans sa table d'outils. La compensation du rayon de fraise est réglée par `cutter_mm` dans le fichier de machine, pour que les parcours ne soient pas décalés deux fois. EH3D-BUNGARD-GUI ouvre les fichiers de perçage et HP-GL, ainsi que les contours Gerber et DXF, et exécute les deux sortes de travaux.
+ROUTEPRO lit le HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR` ; les autres commandes sont comptées et ignorées). La profondeur, les passes et les avances de chaque plume sont dans sa table d'outils. `eh3d-isocam route` a déjà décalé le contour vers l'extérieur du rayon de la fraise (`route_tool_mm`, 1 mm par défaut) : avec son tracé, ne mettez donc pas `cutter_mm` dans le fichier de machine, sinon ROUTEPRO décalerait le parcours une seconde fois et la carte sortirait plus grande. `cutter_mm` ne sert que pour un contour dessiné à sa taille réelle. EH3D-BUNGARD-GUI ouvre les fichiers de perçage et HP-GL, ainsi que les contours Gerber et DXF, et exécute les deux sortes de travaux.
 
 ## 6. Une table qui n'est pas plane
 

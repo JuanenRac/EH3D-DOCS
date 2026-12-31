@@ -34,9 +34,11 @@ eh3d-gerberview render view.svg COPPER.gbr DRILL.drl OUTLINE.gbr
 
 ## 3. 銅のアイソレーション（EH3D-ISOCAM）
 
+**すべてのファイルで原点を 1 つに。** ISOCAM は座標が負にならないようにプロット（`.plt`）を移動しますが、ドリル ファイルはそのままにします。KiCad の基板は通常 Y が負なので、外形が穴からずれて切られてしまいます。`isolate`、`drills`（手順 4）、`route`（手順 5）には、すべての座標が正になる大きさの同じ `--offset-x-mm` と `--offset-y-mm` を指定し、すべてのプロットに `--hpgl-shift-negative no` を付けてください。[チュートリアル](../tutorials/TUTORIAL_PCB_TO_BUNGARD_jpn.md)では、その例の基板の数値を計算しています。
+
 ```bash
 eh3d-isocam check COPPER.gbr
-eh3d-isocam isolate COPPER.gbr iso.nc --passes 2
+eh3d-isocam isolate COPPER.gbr iso.nc --passes 2 --offset-x-mm X_MM --offset-y-mm Y_MM
 eh3d-isocam simulate iso.nc
 ```
 
@@ -45,7 +47,7 @@ eh3d-isocam simulate iso.nc
 ## 4. 穴あけ（EH3D-DRILLPRO、Bungard CCD）
 
 ```bash
-eh3d-isocam drills drill_pth.drl holes.ncd
+eh3d-isocam drills drill_pth.drl holes.ncd --offset-x-mm X_MM --offset-y-mm Y_MM
 drillpro-plan holes.ncd
 ```
 
@@ -54,11 +56,11 @@ drillpro-plan holes.ncd
 ## 5. 外形加工（EH3D-ROUTEPRO）
 
 ```bash
-eh3d-isocam route OUTLINE.gbr outline.plt
+eh3d-isocam route OUTLINE.gbr outline.plt --offset-x-mm X_MM --offset-y-mm Y_MM --hpgl-shift-negative no
 routepro-plan outline.plt
 ```
 
-ROUTEPRO は HP-GL を読みます（`IN`、`SP`、`PU`、`PD`、`PA`、`PR`。その他の命令は数えて無視します）。各ペンの深さ、パス数、送りは工具表にあります。カッター半径の補正は機械ファイルの `cutter_mm` で設定するため、パスが二重にずれることはありません。EH3D-BUNGARD-GUI はドリルと HP-GL のファイル、Gerber と DXF の外形を開き、両方の作業を実行します。
+ROUTEPRO は HP-GL を読みます（`IN`、`SP`、`PU`、`PD`、`PA`、`PR`。その他の命令は数えて無視します）。各ペンの深さ、パス数、送りは工具表にあります。`eh3d-isocam route` は外形をカッター半径（`route_tool_mm`、既定は 1 mm）だけ既に外側へずらしています。そのため、そのプロットを使うときは機械ファイルに `cutter_mm` を書かないでください。ROUTEPRO がパスをもう一度ずらし、基板が大きくなります。`cutter_mm` は実寸で描いた外形にだけ使います。EH3D-BUNGARD-GUI はドリルと HP-GL のファイル、Gerber と DXF の外形を開き、両方の作業を実行します。
 
 ## 6. 平らでないテーブル
 

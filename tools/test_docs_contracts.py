@@ -273,6 +273,47 @@ class ReadmeParityTests(unittest.TestCase):
                     self.assertNotIn(mark, body)
 
 
+class GuideClaimTests(unittest.TestCase):
+    """What the guides tell a person at the machine, checked in the eight languages against what the programs do."""
+
+    SUFFIXES = ("", "_spa", "_deu", "_fra", "_ita", "_jpn", "_zho", "_por")
+
+    def pages(self, stem: str):
+        for suffix in self.SUFFIXES:
+            yield f"{stem}{suffix}.md", text(f"{stem}{suffix}.md")
+
+    def test_the_safety_guide_tells_of_the_stop_input_of_the_node_and_that_it_is_off(self) -> None:
+        for name, page in self.pages("docs/guides/NODES_AND_SAFETY"):
+            with self.subTest(page=name):
+                line = next((line for line in page.split("\n") if "`machine.estop`" in line), "")
+                self.assertIn("`estop.enabled`", line)
+                self.assertIn("docs/WIRING.md", line)
+
+    def test_the_outline_of_isocam_is_not_compensated_a_second_time(self) -> None:
+        for name, page in self.pages("docs/guides/WORKFLOW_PCB"):
+            with self.subTest(page=name):
+                about_the_cutter = [line for line in page.split("\n") if "`cutter_mm`" in line]
+                self.assertEqual(len(about_the_cutter), 1)
+                self.assertIn("`route_tool_mm`", about_the_cutter[0])
+
+    def test_every_file_of_isocam_in_the_board_guide_shares_one_origin(self) -> None:
+        for name, page in self.pages("docs/guides/WORKFLOW_PCB"):
+            commands = [line for line in page.split("\n") if re.match(r"eh3d-isocam (isolate|drills|route) ", line)]
+            with self.subTest(page=name):
+                self.assertEqual([line.split()[1] for line in commands], ["isolate", "drills", "route"])
+                for command in commands:
+                    self.assertIn("--offset-x-mm X_MM --offset-y-mm Y_MM", command)
+                    if ".plt" in command:
+                        self.assertIn("--hpgl-shift-negative no", command)
+
+    def test_the_read_only_claim_of_the_printers_covers_the_watched_list_only(self) -> None:
+        page = text("docs/CLIENT_SYNC.md")
+        section = page[page.index("## Example: the printers the server watches"):]
+        self.assertNotIn("there is no route that sends a printer", section)
+        for named in ("`/api/v1/printers", "`printer3d`", "`bambu_write_enabled`", "`compat_api`", "`compat_write`"):
+            self.assertIn(named, section)
+
+
 class VendoredLockTests(unittest.TestCase):
     def lock(self) -> dict:
         return json.loads(text("docs/vendored.lock"))

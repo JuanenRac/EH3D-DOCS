@@ -38,7 +38,17 @@ The clients also keep the sentences of the error codes in the eight languages (s
 
 ## Example: the printers the server watches, read only
 
-The server can keep a list of 3D printers (Bambu Lab in LAN mode, Klipper through Moonraker, or simulated ones) and read their state. It is **read only** from end to end: there is no route that sends a printer an order, a temperature, G-code or a file.
+The server can keep a list of 3D printers (Bambu Lab in LAN mode, Klipper through Moonraker, or simulated ones) and read their state. This watched list is **read only** from end to end: none of its routes (`/api/v1/printers...`) sends a printer an order, a temperature, G-code or a file.
+
+The server does have **other routes that write to a printer**, apart from this list. They act on the machines of the work (`/api/v1/work/...`), so whoever opens the server on a network has to count them too:
+
+| Routes | What they send | What has to be on |
+|---|---|---|
+| the jobs and `PUT .../machines/{id}/temperatures` of a `printer3d` machine | files, print orders and temperatures | no switch: a machine whose `connection` names a Klipper (Moonraker) or OctoPrint printer; the default connection is the simulator |
+| `.../machines/{id}/bambu/light`, `fan`, `temperature`, `print` (pause or stop) | orders to a `bambu` machine; only the simulated printer takes them so far | `bambu_write_enabled`, the switch of the group and the settings of the machine; off by default |
+| the Moonraker and OctoPrint shapes (`/printer/print/start`, `/api/job`, the uploads and the like) | upload, start, pause, resume and cancel of a `printer3d` machine | `compat_api` and `compat_write`, off by default, and a key made to write; a start also needs `compat_start` of the machine |
+
+Nothing of this has run against a real printer.
 
 | Client | What it shows | State |
 |---|---|---|

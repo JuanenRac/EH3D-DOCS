@@ -20,7 +20,8 @@
 * Without the right token it accepts nothing that moves; with no token set it refuses control.
 * Bytes are accepted only while the link is armed.
 * A link that is quiet for 3 seconds (`idle_ms`) or drops: the queue is emptied, the drivers go off and the spindle speed goes to 0. A switch, off by default, lets it finish the queued job instead.
-* Its panel has a stop button for administrators. It has **no physical emergency-stop input** and does not see the limit switches except through the lamps.
+* Its panel has a stop button for administrators.
+* It has a **physical emergency-stop input, turned off from the factory** (`machine.estop`): while it is off the node does not read a button wired to it. Turn it on with `estop.enabled` (the panel asks for the password again), wire the button as a normally closed loop to ground through a protected input (`docs/WIRING.md`) and try it, with a press and with a wire pulled off (`docs/HARDWARE_CHECKLIST.md`). It stops the spindle and the movement through the firmware, so it does not replace the stop circuit of the machine. The node does not see the limit switches except through the lamps.
 * The link is not encrypted. Keep the nodes on a network of their own.
 
 The node of the drill head opens its protect output when the spindle is too fast or too hot, and counts a silent temperature sensor as hot. That output is a signal for the stop line of the control unit, not a replacement for it: wire it so that a dead node stops the spindle.

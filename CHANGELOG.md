@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The guide of nodes and safety tells of the physical stop input of the Bungard node** (`docs/guides/NODES_AND_SAFETY.md`, eight languages): it said there was none. There is one, turned off from the factory; the guide says how to turn it on, wire it and try it, and that it does not replace the stop circuit of the machine.
+- **The board guide no longer leads to compensating the cutter of the outline twice** (`docs/guides/WORKFLOW_PCB.md`, eight languages): with the plot of `eh3d-isocam route`, `cutter_mm` is left out of the machine file.
+- **The board guide gives the outline, the holes and the copper one origin** (eight languages): the commands of `isolate`, `drills` and `route` carry the same offset, and the plot is not moved by its own amount.
+- **`docs/CLIENT_SYNC.md` no longer says that no route of the server writes to a printer:** only the watched list is read only; the routes that write are named with their switches.
 - **A check of the shared tools never writes, and a copy with local changes is not overwritten** (`tools/sync_shared_tools.py`): `--check` together with `--write` or `--lock` is a wrong use (exit code 2). `--write` refuses a copy that has changes not committed, or that git cannot vouch for, unless `--force` is given, and replaces the file whole.
 - **The header tool no longer removes the authorship of other people** (`tools/headers.py`): a file whose comments name another holder or licence is listed and left as it was, and the check fails until a person decides; files of third parties can be listed in `third_party_files` of `tools/ci_config.json`.
 - **Writing the headers no longer breaks a script that starts with a byte order mark** (`tools/headers.py`): the mark stays first, and so do a `#!` line of any language and `// swift-tools-version`. A file that is not UTF-8 is now listed as not checked.

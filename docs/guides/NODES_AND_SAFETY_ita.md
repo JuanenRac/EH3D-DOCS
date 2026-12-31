@@ -22,7 +22,8 @@
 * Senza il token giusto non accetta nulla che muova; senza token impostato rifiuta il controllo.
 * I byte sono accettati solo mentre il collegamento è armato.
 * Un collegamento muto per 3 secondi (`idle_ms`) o caduto: la coda viene svuotata, i driver dei motori si spengono e la velocità del mandrino va a 0. Un interruttore, spento per impostazione predefinita, gli permette invece di finire il lavoro in coda.
-* Il suo pannello ha un pulsante di arresto per gli amministratori. **Non ha un ingresso fisico di arresto di emergenza** e vede i finecorsa solo attraverso le spie.
+* Il suo pannello ha un pulsante di arresto per gli amministratori.
+* Ha un **ingresso fisico di arresto di emergenza, disattivato di fabbrica** (`machine.estop`): finché è disattivato, il nodo non legge un pulsante collegato a esso. Lo attivi con `estop.enabled` (il pannello richiede di nuovo la password), colleghi il pulsante come anello normalmente chiuso verso massa attraverso un ingresso protetto (`docs/WIRING.md`) e lo provi, premendo e staccando un filo (`docs/HARDWARE_CHECKLIST.md`). Ferma il mandrino e il movimento tramite il firmware, quindi non sostituisce il circuito di arresto della macchina. Il nodo vede i finecorsa solo attraverso le spie.
 * Il collegamento non è cifrato. Tenete i nodi su una rete propria.
 
 Il nodo della testa di foratura apre la sua uscita di protezione quando il mandrino è troppo veloce o troppo caldo, e considera caldo un sensore di temperatura muto. Quell'uscita è un segnale per la linea di arresto dell'unità di controllo, non un suo sostituto: cablatela in modo che un nodo morto fermi il mandrino.

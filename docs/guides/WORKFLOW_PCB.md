@@ -32,9 +32,11 @@ Look at the picture: size in millimetres, holes inside the copper, layers over e
 
 ## 3. Isolation of the copper (EH3D-ISOCAM)
 
+**One origin for every file.** ISOCAM moves a plot (`.plt`) so that no coordinate is negative and leaves the drill file where it is, and a board from KiCad usually has negative Y: the outline would be cut away from the holes. Give the same `--offset-x-mm` and `--offset-y-mm` to `isolate`, `drills` (step 4) and `route` (step 5), large enough to make every coordinate positive, and add `--hpgl-shift-negative no` to every plot. The [tutorial](../tutorials/TUTORIAL_PCB_TO_BUNGARD.md) works out the numbers for its board.
+
 ```bash
 eh3d-isocam check COPPER.gbr
-eh3d-isocam isolate COPPER.gbr iso.nc --passes 2
+eh3d-isocam isolate COPPER.gbr iso.nc --passes 2 --offset-x-mm X_MM --offset-y-mm Y_MM
 eh3d-isocam simulate iso.nc
 ```
 
@@ -43,7 +45,7 @@ The output is G-code for `.nc`, HP-GL for `.plt` and DXF for `.dxf`. The tool di
 ## 4. Drilling (EH3D-DRILLPRO, Bungard CCD)
 
 ```bash
-eh3d-isocam drills drill_pth.drl holes.ncd
+eh3d-isocam drills drill_pth.drl holes.ncd --offset-x-mm X_MM --offset-y-mm Y_MM
 drillpro-plan holes.ncd
 ```
 
@@ -52,11 +54,11 @@ drillpro-plan holes.ncd
 ## 5. Routing the outline (EH3D-ROUTEPRO)
 
 ```bash
-eh3d-isocam route OUTLINE.gbr outline.plt
+eh3d-isocam route OUTLINE.gbr outline.plt --offset-x-mm X_MM --offset-y-mm Y_MM --hpgl-shift-negative no
 routepro-plan outline.plt
 ```
 
-ROUTEPRO reads HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; other commands are counted and ignored). The depth, passes and feeds of each pen are in its tool table. The compensation of the cutter radius is set by `cutter_mm` in the machine file, so the paths are not moved twice. EH3D-BUNGARD-GUI opens drilling and HP-GL files, and Gerber and DXF outlines, and runs both kinds of job.
+ROUTEPRO reads HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; other commands are counted and ignored). The depth, passes and feeds of each pen are in its tool table. `eh3d-isocam route` has already moved the outline outwards by the radius of the cutter (`route_tool_mm`, 1 mm by default), so with its plot leave `cutter_mm` out of the machine file: ROUTEPRO would move the path a second time and the board would come out larger. `cutter_mm` is only for an outline drawn at its real size. EH3D-BUNGARD-GUI opens drilling and HP-GL files, and Gerber and DXF outlines, and runs both kinds of job.
 
 ## 6. A table that is not flat
 

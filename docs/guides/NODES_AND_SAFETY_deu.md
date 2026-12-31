@@ -22,7 +22,8 @@
 * Ohne das richtige Token nimmt er nichts an, was bewegt; ohne gesetztes Token verweigert er die Steuerung.
 * Bytes werden nur angenommen, solange die Verbindung scharfgeschaltet ist.
 * Eine Verbindung, die 3 Sekunden schweigt (`idle_ms`) oder abbricht: Die Warteschlange wird geleert, die Motortreiber werden abgeschaltet und die Spindeldrehzahl geht auf 0. Ein Schalter, standardmäßig aus, lässt ihn stattdessen den eingereihten Auftrag beenden.
-* Seine Oberfläche hat eine Stopptaste für Administratoren. Er hat **keinen physischen Not-Aus-Eingang** und sieht die Endschalter nur über die Lampen.
+* Seine Oberfläche hat eine Stopptaste für Administratoren.
+* Er hat einen **physischen Not-Aus-Eingang, der ab Werk ausgeschaltet ist** (`machine.estop`): Solange er aus ist, liest der Knoten eine daran angeschlossene Taste nicht. Schalten Sie ihn mit `estop.enabled` ein (die Oberfläche fragt das Kennwort erneut ab), verdrahten Sie die Taste als Öffnerschleife gegen Masse über einen geschützten Eingang (`docs/WIRING.md`) und prüfen Sie ihn, durch Drücken und durch Abziehen einer Ader (`docs/HARDWARE_CHECKLIST.md`). Er stoppt Spindel und Bewegung über die Firmware und ersetzt daher nicht den Stoppkreis der Maschine. Die Endschalter sieht der Knoten nur über die Lampen.
 * Die Verbindung ist nicht verschlüsselt. Halten Sie die Knoten in einem eigenen Netz.
 
 Der Knoten des Bohrkopfs öffnet seinen Schutzausgang, wenn die Spindel zu schnell oder zu heiß ist, und wertet einen stummen Temperatursensor als heiß. Dieser Ausgang ist ein Signal für die Stoppleitung der Steuereinheit, kein Ersatz dafür: Verdrahten Sie ihn so, dass ein toter Knoten die Spindel anhält.
