@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **A check can no longer accept the findings it is looking for** (`tools/workflow_hygiene.py`): `--check` together with `--write-baseline` is a wrong use (exit code 2), a baseline is written for one repository only (`--root` a repository, or `--repo`), and the number of findings it silences is printed.
 - **The guide of nodes and safety tells of the physical stop input of the Bungard node** (`docs/guides/NODES_AND_SAFETY.md`, eight languages): it said there was none. There is one, turned off from the factory; the guide says how to turn it on, wire it and try it, and that it does not replace the stop circuit of the machine.
 - **The board guide no longer leads to compensating the cutter of the outline twice** (`docs/guides/WORKFLOW_PCB.md`, eight languages): with the plot of `eh3d-isocam route`, `cutter_mm` is left out of the machine file.
 - **The board guide gives the outline, the holes and the copper one origin** (eight languages): the commands of `isolate`, `drills` and `route` carry the same offset, and the plot is not moved by its own amount.
