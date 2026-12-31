@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A check of the shared tools never writes, and a copy with local changes is not overwritten** (`tools/sync_shared_tools.py`): `--check` together with `--write` or `--lock` is a wrong use (exit code 2). `--write` refuses a copy that has changes not committed, or that git cannot vouch for, unless `--force` is given, and replaces the file whole.
+
 ### Security
 
 - **The check of a release no longer passes a changed package whose `.sha256` was removed** (`tools/verify_release.py`): every file of the folder has to be vouched for by its `.sha256` and `.sig` or by the signed record, and one that nothing vouches for, or a folder inside it, is named and fails. `SHA256SUMS` is compared with the files. A file that the record names and is not there is a warning with `--dir` and a failure with `--repo` and `--all`. The installing guide says so in the eight languages.
