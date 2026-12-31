@@ -313,6 +313,13 @@ class GuideClaimTests(unittest.TestCase):
         for named in ("`/api/v1/printers", "`printer3d`", "`bambu_write_enabled`", "`compat_api`", "`compat_write`"):
             self.assertIn(named, section)
 
+    def test_the_project_page_tells_of_the_protections_and_the_lists_that_exist(self) -> None:
+        page = text("docs/PROJECT_FILE.md")
+        for outdated in ("the cipher is not written", "and have no password", "not released yet", "do not use it yet", "| nothing yet |"):
+            self.assertNotIn(outdated, page)
+        for named in ("`encrypt-branch", "`decrypt-branch", "protect-key KEYFILE`", "`--no-password`", "`GET /api/v1/folder-projects`", "`project_folder`"):
+            self.assertIn(named, page)
+
 
 class VendoredLockTests(unittest.TestCase):
     def lock(self) -> dict:
