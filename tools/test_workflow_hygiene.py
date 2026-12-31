@@ -322,6 +322,33 @@ class BaselineAndConfigTests(unittest.TestCase):
             self.run_main("--root", str(repo), "--check", "--detail")
             self.assertFalse((repo / "tools").exists())
 
+    def test_check_and_write_baseline_together_are_a_wrong_use(self):
+        tmp, repo = self.single()
+        with tmp:
+            code, _, err = self.run_main("--root", str(repo), "--check", "--write-baseline")
+            self.assertEqual(code, 2)
+            self.assertIn("--check", err)
+            self.assertFalse((repo / "tools").exists())
+            self.assertEqual(self.run_main("--root", str(repo), "--check")[0], 1)
+
+    def test_a_baseline_is_written_for_one_repository_and_says_what_it_silences(self):
+        tmp, repo = self.single()
+        with tmp:
+            other = repo.parent / "ARMOR-TWO"
+            (other / ".github" / "workflows").mkdir(parents=True)
+            (other / ".github" / "workflows" / "ci.yml").write_text(BAD, encoding="utf-8")
+            for only in ((), ("--repo", "ARMOR-NONE")):
+                code, _, err = self.run_main("--root", str(repo.parent), "--write-baseline", *only)
+                self.assertEqual(code, 2, only)
+                self.assertIn("--repo", err)
+                self.assertFalse((repo / "tools").exists())
+                self.assertFalse((other / "tools").exists())
+            code, _, err = self.run_main("--root", str(repo.parent), "--repo", "ARMOR-ONE", "--write-baseline")
+            self.assertEqual(code, 0)
+            found = json.loads((repo / "tools" / "workflow_hygiene_baseline.json").read_text(encoding="utf-8"))["findings"]
+            self.assertIn(f"silences {sum(found.values())} finding(s)", err)
+            self.assertFalse((other / "tools").exists())
+
 
 class CiStepTests(unittest.TestCase):
     run_main = ScanTests.run_main
