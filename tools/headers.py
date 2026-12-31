@@ -16,6 +16,9 @@ check runs in `tools/ci_validate.py` of a repository that has this tool.
 
 A file whose comments name another holder or another licence is never written: it is listed and the check fails until a person decides. A file
 of a third party that lives outside those folders goes in `"third_party_files"` of `tools/ci_config.json` (paths or patterns such as `ext/*`).
+
+The header goes after what has to stay first: a byte order mark, a `#!` line, the Python encoding line and `// swift-tools-version`. A file that
+is not UTF-8 is listed as not checked and is not written.
 """
 from __future__ import annotations
 
@@ -69,7 +72,7 @@ def candidates(root: Path) -> list[str]:
 
 
 def head_of(text: str) -> str:
-    return "\n".join(text.splitlines()[:12]).lower()
+    return "\n".join(text.lstrip("\ufeff").splitlines()[:12]).lower()
 
 
 def needs(text: str) -> bool:
@@ -133,10 +136,13 @@ def header(repo: str, name: str, mark: str) -> str:
 
 def with_header(text: str, repo: str, name: str, mark: str) -> str:
     newline = "\r\n" if "\r\n" in text else "\n"
-    lines = text.split("\n")
+    bom = "\ufeff" if text.startswith("\ufeff") else ""
+    lines = text[len(bom):].split("\n")
     keep = 0
-    # a `#!` line (of a script; `#![...]` of Rust is code) and a Python encoding line stay first
-    if mark == "#" and lines and lines[0].startswith("#!"):
+    # a `#!` line (of a script; `#![...]` of Rust is code), `// swift-tools-version` and a Python encoding line stay first
+    if lines[0].startswith("#!") and not lines[0].startswith("#!["):
+        keep = 1
+    elif re.match(r"//\s*swift-tools-version", lines[0]):
         keep = 1
     if mark == "#" and len(lines) > keep and "coding" in lines[keep] and lines[keep].startswith("#"):
         keep += 1
@@ -150,11 +156,11 @@ def with_header(text: str, repo: str, name: str, mark: str) -> str:
                 if not inner:
                     inner = [f"{mark} {repo} - {name}{cr}"]
                 done = lines[:keep + 1] + inner + [f"{mark} {AUTHOR}{cr}", f"{mark} {LICENCE}{cr}"] + lines[end:]
-                return "\n".join(done)
+                return bom + "\n".join(done)
     top = "\n".join(lines[:keep])
     rest = "\n".join(lines[keep:])
     block = header(repo, name, mark).replace("\n", newline)
-    return (top + ("\n" if keep else "")) + block + rest
+    return bom + (top + ("\n" if keep else "")) + block + rest
 
 
 def missing(root: Path) -> list[str]:
@@ -169,6 +175,19 @@ def missing(root: Path) -> list[str]:
             continue
         if needs(text):
             out.append(name)
+    return out
+
+
+def not_utf8(root: Path) -> list[str]:
+    """The code files that cannot be read as UTF-8: their header is neither checked nor written."""
+    out = []
+    for name in candidates(root):
+        try:
+            (root / name).read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            out.append(name)
+        except OSError:
+            continue
     return out
 
 
@@ -207,6 +226,8 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as error:
         print(f"  {error}", file=sys.stderr)
         return 2
+    for name in not_utf8(root):
+        print(f"  not UTF-8, not checked: {name}")
     foreign = {}
     for name in files:
         notice = foreign_notice((root / name).read_text(encoding="utf-8"))

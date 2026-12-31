@@ -116,5 +116,37 @@ class ForeignNoticeTests(unittest.TestCase):
             self.assertEqual(h.missing(root), [])
 
 
+class FirstLineTests(unittest.TestCase):
+    def test_the_byte_order_mark_stays_first_in_the_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            toy(root, {"a.ps1": b"\xef\xbb\xbfparam([string]$Name)\r\nWrite-Output $Name\r\n"})
+            self.assertEqual(run("--write", "--root", tmp)[0], 0)
+            data = (root / "a.ps1").read_bytes()
+            self.assertTrue(data.startswith(b"\xef\xbb\xbf# ="), data[:20])
+            self.assertEqual(data.count(b"\xef\xbb\xbf"), 1)
+            self.assertTrue(data.endswith(b"\r\nparam([string]$Name)\r\nWrite-Output $Name\r\n"))
+            self.assertEqual(h.missing(root), [])
+
+    def test_the_first_line_a_format_needs_stays_first(self) -> None:
+        for name, first in (("Package.swift", "// swift-tools-version:5.9"), ("cli.mjs", "#!/usr/bin/env node"), ("run.kts", "#!/usr/bin/env kotlin")):
+            out = h.with_header(first + "\nlet a = 1\n", "EH3D-X", name, "//")
+            lines = out.splitlines()
+            self.assertEqual(lines[0], first, name)
+            self.assertEqual(lines[2], f"// EH3D-X - {name}")
+            self.assertEqual(lines[-1], "let a = 1")
+
+    def test_a_file_that_is_not_utf_8_is_listed_as_not_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = "param()\n".encode("utf-16")
+            toy(root, {"a.ps1": data})
+            for args in (["--root", tmp], ["--write", "--root", tmp]):
+                code, out = run(*args)
+                self.assertIn("not UTF-8, not checked: a.ps1", out)
+                self.assertEqual(code, 0)
+            self.assertEqual((root / "a.ps1").read_bytes(), data)
+
+
 if __name__ == "__main__":
     unittest.main()
