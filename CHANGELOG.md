@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - **The header tool no longer removes the authorship of other people** (`tools/headers.py`): a file whose comments name another holder or licence is listed and left as it was, and the check fails until a person decides; files of third parties can be listed in `third_party_files` of `tools/ci_config.json`.
 - **Writing the headers no longer breaks a script that starts with a byte order mark** (`tools/headers.py`): the mark stays first, and so do a `#!` line of any language and `// swift-tools-version`. A file that is not UTF-8 is now listed as not checked.
 - **The page of the `.eh3d` project tells what exists today** (`docs/PROJECT_FILE.md`): it said that the cipher of an encrypted branch was not written, that a signature key had no password, that the list of projects was not released and that the server did nothing with a project. It now names `encrypt-branch` and `decrypt-branch`, the password of a key (`keygen`, `protect-key`), the two read-only calls of the list with their setting, and what EH3D-PHOENIX-3DP and the server do with a project.
+- **No page promises a daily check of the suite contract any more** (the eight READMEs, `docs/STATUS.md`, `docs/NOT_YET.md`, `docs/REQUIREMENTS.md`): the workflow has no schedule and is started by hand.
 
 ### Security
 

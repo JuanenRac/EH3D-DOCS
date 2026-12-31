@@ -52,7 +52,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Links zwischen den Dokumenten und die Tests der Werkzeuge laufen in der CI und bestehen. |
 | Tests | 🟠 | 718 Tests der Werkzeuge bestehen auf einem Rechner, einige davon auf kleinen Spielzeug-Repositories; die Dokumente und ihre Aussagen werden von Hand und mit den Skripten gelesen und geprüft. |
-| Vertrag der Suite | 🟡 | Der Vertrag zwischen den Repositories liest jedes Manifest mit dem Parser des Updaters und meldet Abweichungen (Ports, README-Sprachen, gemeinsame Werkzeuge, Issue-Formulare); er läuft täglich in der CI: Eine Karte, die hinter einem veröffentlichten Release zurückliegt, lässt den Lauf fehlschlagen, alles andere sind Warnungen, und die Repositories, die er nennt, werden eines nach dem anderen nachgezogen. |
+| Vertrag der Suite | 🟡 | Der Vertrag zwischen den Repositories liest jedes Manifest mit dem Parser des Updaters und meldet Abweichungen (Ports, README-Sprachen, gemeinsame Werkzeuge, Issue-Formulare); er wird von Hand gestartet, auf einem Rechner oder über seinen Workflow: Eine Karte, die hinter einem veröffentlichten Release zurückliegt, lässt ihn fehlschlagen, alles andere sind Warnungen, und die Repositories, die er nennt, werden eines nach dem anderen nachgezogen. |
 | Werkzeuge für Version und Veröffentlichung | 🟠 | Die Skripte, die eine Version erhöhen, die Notizen schreiben und eine Veröffentlichung prüfen, und der wiederverwendbare Validierungs-Workflow sind an Spielzeug-Repositories getestet; noch kein Repository hat damit eine Version veröffentlicht. |
 | Arbeitsbereich und neue Repositories | 🟠 | Die Skripte, die auflisten und klonen, was ein Repository braucht, und die ein neues Repository anlegen, sind an Spielzeug-Repositories in einem temporären Ordner getestet; keines hat bisher einen echten Arbeitsbereich eingerichtet oder ein echtes Repository angelegt. |
 | Karte und Fähigkeitsmatrix | 🟡 | Die Karte der Suite, die Architekturnotizen und die Fähigkeitsmatrix decken die vierundvierzig Repositories ab: die einundvierzig veröffentlichten mit der Version jedes einzelnen (neun davon frühe Bibliotheken und Werkzeuge mit Code und Tests) und drei geplante (ein geschriebener Umfang und kein Code); sie werden von Hand geschrieben und können hinter den Repositories zurückbleiben. |
@@ -140,7 +140,7 @@ Zum Lesen der Dokumente beginne mit [der Karte der Suite](docs/SUITE_MAP.md).
 
 ## 🧪 Tests
 
-Die Werkzeuge haben 718 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; ein täglicher Workflow führt den Vertrag der Suite aus. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
+Die Werkzeuge haben 718 Tests (`python -I -m unittest discover -s tools -p "test_*.py"`), und sie bestehen. Die CI führt die Repository-Prüfung (`tools/ci_validate.py`), die Prüfung der Links zwischen den Dokumenten (`tools/check_links.py`), die Prüfungen der beiden Bilder und diese Tests aus; der Vertrag der Suite hat einen eigenen Workflow, der von Hand gestartet wird. Die Dokumente selbst haben keinen weiteren Test: Was sie behaupten, wird durch die Fähigkeitsmatrix und durch Lesen ehrlich gehalten. Die CI misst außerdem, wie viel vom Code der Werkzeuge diese Tests ausführen, und schlägt unter 85 % fehl.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -211,13 +211,13 @@ EH3D-DOCS/
 * Nur die veröffentlichten Repositories sind ausführlich beschrieben; die begonnenen und die geplanten Programme sind je eine entsprechend markierte Zeile der Karte.
 * Die Dokumente haben keinen eigenen Test außer der Repository-Prüfung und der Link-Prüfung.
 * Die Skripte für Veröffentlichung, Arbeitsbereich und neue Repositories wurden nur an Spielzeug-Repositories ausprobiert; keines wurde bisher für eine echte Veröffentlichung oder zum Anlegen eines echten Repositorys benutzt.
-* Der Vertrag der Suite warnt nur, und mehrere Repositories haben noch eine ältere Kopie des gemeinsamen Validators.
+* Nichts startet den Vertrag der Suite von selbst, die meisten seiner Befunde sind nur Warnungen, und mehrere Repositories haben noch eine ältere Kopie des gemeinsamen Validators.
 
 **Als Nächstes**
 
 * Die Karte und die Fähigkeitsmatrix mit jedem Repository im Gleichschritt halten, wenn es veröffentlicht wird oder sich ändert.
 * Die Karte gegen die Manifeste der Repositories prüfen, damit ein neues Repository darin nicht fehlen kann.
-* Die Skripte für die nächste echte Veröffentlichung verwenden, den wiederverwendbaren Workflow in den Repositories einführen und den Vertrag der Suite blockierend machen, sobald seine bekannten Befunde verschwunden sind.
+* Die Skripte für die nächste echte Veröffentlichung verwenden, den wiederverwendbaren Workflow in den Repositories einführen und auch die Warnungen des Vertrags der Suite fehlschlagen lassen, sobald die bekannten verschwunden sind.
 
 ## 🌍 Sprachen
 

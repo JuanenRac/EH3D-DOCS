@@ -52,7 +52,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de los enlaces entre los documentos y las pruebas de las herramientas se ejecutan en el CI y pasan. |
 | Pruebas | 🟠 | 718 pruebas de las herramientas pasan en un ordenador, algunas sobre pequeños repositorios de juguete; los documentos y las afirmaciones que contienen se leen y comprueban a mano y con los scripts. |
-| Contrato de la suite | 🟡 | El contrato entre los repositorios lee cada manifiesto con el analizador del Updater y avisa de las desviaciones (puertos, idiomas del README, herramientas compartidas, formularios de incidencias); se ejecuta cada día en el CI: un mapa atrasado respecto a una release publicada pone la ejecución en rojo y lo demás son avisos, y los repositorios que nombra se ponen al día uno a uno. |
+| Contrato de la suite | 🟡 | El contrato entre los repositorios lee cada manifiesto con el analizador del Updater y avisa de las desviaciones (puertos, idiomas del README, herramientas compartidas, formularios de incidencias); se lanza a mano, en un ordenador o arrancando su flujo: un mapa atrasado respecto a una release publicada lo hace fallar y lo demás son avisos, y los repositorios que nombra se ponen al día uno a uno. |
 | Herramientas de versión y publicación | 🟠 | Los scripts que suben una versión, escriben las notas y comprueban una publicación, y el flujo de validación reutilizable, están probados sobre repositorios de juguete; ningún repositorio ha publicado todavía una versión con ellos. |
 | Espacio de trabajo y repositorios nuevos | 🟠 | Los scripts que listan y clonan lo que necesita un repositorio y que crean un repositorio nuevo están probados sobre repositorios de juguete en una carpeta temporal; ninguno ha preparado aún un espacio de trabajo real ni creado un repositorio real. |
 | Mapa y matriz de capacidades | 🟡 | El mapa de la suite, las notas de arquitectura y la matriz de capacidades cubren los cuarenta y cuatro repositorios: los cuarenta y uno publicados con la versión de cada uno (nueve son bibliotecas y herramientas iniciales con código y pruebas) y tres previstos (un alcance escrito y sin código); se escriben a mano y pueden quedar por detrás de los repositorios. |
@@ -140,7 +140,7 @@ Para leer los documentos, empieza por [el mapa de la suite](docs/SUITE_MAP.md).
 
 ## 🧪 Pruebas
 
-Las herramientas tienen 718 pruebas (`python -I -m unittest discover -s tools -p "test_*.py"`), y pasan. El CI ejecuta la comprobación del repositorio (`tools/ci_validate.py`), la de los enlaces entre los documentos (`tools/check_links.py`), las comprobaciones de las dos imágenes y esas pruebas; un flujo diario ejecuta el contrato de la suite. Los documentos no tienen más pruebas que esas: lo que afirman se mantiene honesto con la matriz de capacidades y leyéndolos. El CI mide además cuánto del código de las herramientas ejecutan esas pruebas y falla si baja del 85 %.
+Las herramientas tienen 718 pruebas (`python -I -m unittest discover -s tools -p "test_*.py"`), y pasan. El CI ejecuta la comprobación del repositorio (`tools/ci_validate.py`), la de los enlaces entre los documentos (`tools/check_links.py`), las comprobaciones de las dos imágenes y esas pruebas; el contrato de la suite tiene un flujo propio, que se lanza a mano. Los documentos no tienen más pruebas que esas: lo que afirman se mantiene honesto con la matriz de capacidades y leyéndolos. El CI mide además cuánto del código de las herramientas ejecutan esas pruebas y falla si baja del 85 %.
 
 ## 🏗️ Compilación y publicación
 
@@ -211,13 +211,13 @@ EH3D-DOCS/
 * Solo los repositorios publicados se describen con detalle; los programas empezados y los previstos son una línea del mapa cada uno, marcada como tal.
 * Los documentos no tienen más pruebas propias que la comprobación del repositorio y la de los enlaces.
 * Los scripts de publicación, de espacio de trabajo y de repositorio nuevo solo se han probado en repositorios de juguete; ninguno se ha usado aún en una publicación real ni para crear un repositorio real.
-* El contrato de la suite solo avisa, y varios repositorios siguen con una copia anterior del validador compartido.
+* Nada arranca solo el contrato de la suite, la mayoría de sus hallazgos son solo avisos, y varios repositorios siguen con una copia anterior del validador compartido.
 
 **Siguiente**
 
 * Mantener el mapa y la matriz de capacidades al ritmo de cada repositorio cuando se publica o cambia.
 * Comprobar el mapa contra los manifiestos de los repositorios, para que un repositorio nuevo no pueda faltar en él.
-* Usar los scripts en la próxima publicación real, adoptar el flujo reutilizable en los repositorios y hacer que el contrato de la suite bloquee cuando desaparezcan sus hallazgos conocidos.
+* Usar los scripts en la próxima publicación real, adoptar el flujo reutilizable en los repositorios y hacer que también fallen los avisos del contrato de la suite cuando desaparezcan los conocidos.
 
 ## 🌍 Idiomas
 

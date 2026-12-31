@@ -11,7 +11,7 @@ The official state of each capability is in `REQUIREMENTS.md`. The register has 
 ## Open questions
 
 * How much of the capability matrix should be written by a script from the manifests instead of by hand.
-* Whether the daily contract check should fail, and not only warn, once the repositories it names are up to date.
+* Whether the warnings of the contract check, which is run by hand, should fail too once the repositories it names are up to date.
 
 ## What it needs from other repositories
 
