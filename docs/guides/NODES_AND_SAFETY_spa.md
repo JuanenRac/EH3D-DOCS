@@ -22,7 +22,8 @@
 * Sin el token correcto no acepta nada que mueva; sin token configurado se niega a que lo controlen.
 * Los bytes solo se aceptan mientras el enlace está armado.
 * Un enlace que calla 3 segundos (`idle_ms`) o que se cae: se vacía la cola, se apagan los controladores de motor y la velocidad del husillo pasa a 0. Un interruptor, apagado por defecto, le permite terminar el trabajo en cola.
-* Su panel tiene un botón de parada para los administradores. **No tiene entrada física de parada de emergencia** y no ve los finales de carrera salvo a través de los pilotos.
+* Su panel tiene un botón de parada para los administradores.
+* Tiene una **entrada física de parada de emergencia, apagada de fábrica** (`machine.estop`): mientras está apagada, el nodo no lee un pulsador cableado a ella. Actívela con `estop.enabled` (el panel vuelve a pedir la contraseña), cablee el pulsador como un lazo normalmente cerrado a masa a través de una entrada protegida (`docs/WIRING.md`) y pruébela, pulsando y soltando un cable (`docs/HARDWARE_CHECKLIST.md`). Detiene el husillo y el movimiento a través del firmware, así que no sustituye al circuito de parada de la máquina. El nodo no ve los finales de carrera salvo a través de los pilotos.
 * El enlace no va cifrado. Mantenga los nodos en una red propia.
 
 El nodo del cabezal de taladrado abre su salida de protección cuando el husillo va demasiado rápido o está demasiado caliente, y cuenta un sensor de temperatura mudo como caliente. Esa salida es una señal para la línea de parada de la unidad de control, no un sustituto de ella: cabléela de modo que un nodo muerto detenga el husillo.

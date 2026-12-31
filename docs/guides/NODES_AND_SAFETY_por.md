@@ -22,7 +22,8 @@
 * Sem o token certo não aceita nada que se mova; sem token definido recusa o controlo.
 * Os bytes só são aceites enquanto a ligação está armada.
 * Uma ligação calada durante 3 segundos (`idle_ms`) ou que cai: a fila é esvaziada, os controladores dos motores desligam-se e a velocidade do mandril passa a 0. Um interruptor, desligado por predefinição, permite-lhe em vez disso terminar o trabalho em fila.
-* O seu painel tem um botão de paragem para os administradores. **Não tem entrada física de paragem de emergência** e não vê os fins de curso senão através das luzes.
+* O seu painel tem um botão de paragem para os administradores.
+* Tem uma **entrada física de paragem de emergência, desligada de fábrica** (`machine.estop`): enquanto está desligada, o nó não lê um botão ligado a ela. Ative-a com `estop.enabled` (o painel volta a pedir a palavra-passe), ligue o botão como um anel normalmente fechado à massa através de uma entrada protegida (`docs/WIRING.md`) e experimente-a, carregando no botão e soltando um fio (`docs/HARDWARE_CHECKLIST.md`). Para o mandril e o movimento através do firmware, por isso não substitui o circuito de paragem da máquina. O nó não vê os fins de curso senão através das luzes.
 * A ligação não é cifrada. Mantenha os nós numa rede própria.
 
 O nó da cabeça de furação abre a sua saída de proteção quando o mandril está demasiado rápido ou demasiado quente, e conta um sensor de temperatura mudo como quente. Essa saída é um sinal para a linha de paragem da unidade de controlo, não um substituto dela: cable-a de modo que um nó morto pare o mandril.

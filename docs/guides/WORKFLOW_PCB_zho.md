@@ -34,9 +34,11 @@ eh3d-gerberview render view.svg COPPER.gbr DRILL.drl OUTLINE.gbr
 
 ## 3. 铜层隔离（EH3D-ISOCAM）
 
+**所有文件使用同一个原点。** ISOCAM 会移动绘图文件（`.plt`），使坐标不为负，而钻孔文件保持原位；KiCad 的电路板通常 Y 为负值，这样外形就会相对于孔错位切割。给 `isolate`、`drills`（第 4 步）和 `route`（第 5 步）指定相同的 `--offset-x-mm` 和 `--offset-y-mm`，数值要大到使所有坐标为正，并给每个绘图文件加上 `--hpgl-shift-negative no`。[教程](../tutorials/TUTORIAL_PCB_TO_BUNGARD_zho.md)中算出了示例电路板的数值。
+
 ```bash
 eh3d-isocam check COPPER.gbr
-eh3d-isocam isolate COPPER.gbr iso.nc --passes 2
+eh3d-isocam isolate COPPER.gbr iso.nc --passes 2 --offset-x-mm X_MM --offset-y-mm Y_MM
 eh3d-isocam simulate iso.nc
 ```
 
@@ -45,7 +47,7 @@ eh3d-isocam simulate iso.nc
 ## 4. 钻孔（EH3D-DRILLPRO，Bungard CCD）
 
 ```bash
-eh3d-isocam drills drill_pth.drl holes.ncd
+eh3d-isocam drills drill_pth.drl holes.ncd --offset-x-mm X_MM --offset-y-mm Y_MM
 drillpro-plan holes.ncd
 ```
 
@@ -54,11 +56,11 @@ drillpro-plan holes.ncd
 ## 5. 铣外形（EH3D-ROUTEPRO）
 
 ```bash
-eh3d-isocam route OUTLINE.gbr outline.plt
+eh3d-isocam route OUTLINE.gbr outline.plt --offset-x-mm X_MM --offset-y-mm Y_MM --hpgl-shift-negative no
 routepro-plan outline.plt
 ```
 
-ROUTEPRO 读取 HP-GL（`IN`、`SP`、`PU`、`PD`、`PA`、`PR`；其他命令计数后忽略）。每支笔的深度、遍数和进给在其刀具表中。刀具半径补偿由机器文件中的 `cutter_mm` 设置，因此路径不会被偏移两次。EH3D-BUNGARD-GUI 可打开钻孔和 HP-GL 文件以及 Gerber 和 DXF 外形，并运行两类作业。
+ROUTEPRO 读取 HP-GL（`IN`、`SP`、`PU`、`PD`、`PA`、`PR`；其他命令计数后忽略）。每支笔的深度、遍数和进给在其刀具表中。`eh3d-isocam route` 已经把外形按刀具半径（`route_tool_mm`，默认 1 mm）向外偏移了，因此使用它生成的绘图文件时，不要在机器文件中写 `cutter_mm`：否则 ROUTEPRO 会把路径再偏移一次，做出的电路板会偏大。`cutter_mm` 只用于按实际尺寸绘制的外形。EH3D-BUNGARD-GUI 可打开钻孔和 HP-GL 文件以及 Gerber 和 DXF 外形，并运行两类作业。
 
 ## 6. 不平的台面
 

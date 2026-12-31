@@ -34,9 +34,11 @@ Veja a imagem: tamanho em milímetros, furos dentro do cobre, camadas umas sobre
 
 ## 3. Isolamento do cobre (EH3D-ISOCAM)
 
+**Uma só origem para todos os ficheiros.** O ISOCAM move um plot (`.plt`) para que nenhuma coordenada seja negativa e deixa o ficheiro de furação onde está, e uma placa do KiCad tem normalmente o Y negativo: o contorno seria cortado deslocado em relação aos furos. Dê os mesmos `--offset-x-mm` e `--offset-y-mm` a `isolate`, `drills` (passo 4) e `route` (passo 5), suficientemente grandes para que todas as coordenadas sejam positivas, e acrescente `--hpgl-shift-negative no` a cada plot. O [tutorial](../tutorials/TUTORIAL_PCB_TO_BUNGARD_por.md) calcula os números para a sua placa.
+
 ```bash
 eh3d-isocam check COPPER.gbr
-eh3d-isocam isolate COPPER.gbr iso.nc --passes 2
+eh3d-isocam isolate COPPER.gbr iso.nc --passes 2 --offset-x-mm X_MM --offset-y-mm Y_MM
 eh3d-isocam simulate iso.nc
 ```
 
@@ -45,7 +47,7 @@ A saída é código G para `.nc`, HP-GL para `.plt` e DXF para `.dxf`. Os diâme
 ## 4. Furação (EH3D-DRILLPRO, Bungard CCD)
 
 ```bash
-eh3d-isocam drills drill_pth.drl holes.ncd
+eh3d-isocam drills drill_pth.drl holes.ncd --offset-x-mm X_MM --offset-y-mm Y_MM
 drillpro-plan holes.ncd
 ```
 
@@ -54,11 +56,11 @@ drillpro-plan holes.ncd
 ## 5. Fresagem do contorno (EH3D-ROUTEPRO)
 
 ```bash
-eh3d-isocam route OUTLINE.gbr outline.plt
+eh3d-isocam route OUTLINE.gbr outline.plt --offset-x-mm X_MM --offset-y-mm Y_MM --hpgl-shift-negative no
 routepro-plan outline.plt
 ```
 
-O ROUTEPRO lê HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; os outros comandos são contados e ignorados). A profundidade, as passagens e os avanços de cada caneta estão na sua tabela de ferramentas. A compensação do raio da fresa é definida por `cutter_mm` no ficheiro de máquina, para que os percursos não sejam deslocados duas vezes. O EH3D-BUNGARD-GUI abre ficheiros de furação e HP-GL, e contornos Gerber e DXF, e executa os dois tipos de trabalho.
+O ROUTEPRO lê HP-GL (`IN`, `SP`, `PU`, `PD`, `PA`, `PR`; os outros comandos são contados e ignorados). A profundidade, as passagens e os avanços de cada caneta estão na sua tabela de ferramentas. O `eh3d-isocam route` já deslocou o contorno para fora do raio da fresa (`route_tool_mm`, 1 mm por predefinição), por isso, com o seu plot, não coloque `cutter_mm` no ficheiro de máquina: o ROUTEPRO deslocaria o percurso uma segunda vez e a placa sairia maior. `cutter_mm` serve apenas para um contorno desenhado na sua medida real. O EH3D-BUNGARD-GUI abre ficheiros de furação e HP-GL, e contornos Gerber e DXF, e executa os dois tipos de trabalho.
 
 ## 6. Uma mesa que não é plana
 
