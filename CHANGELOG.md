@@ -16,6 +16,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **Three warnings in the registry of container codes:** `EH3D-PKG-031` (an encryption that this version cannot open), `032` (an attachment inside whose identifier is not that of its content) and `033` (bytes after the end of the compressed data of an entry), as in version 1.2 of the specification of the file.
 - **The suite map, the capability matrix and the guide of nodes and safety are up to date with the releases of the repositories:** the versions of the map, the firmware images of the pick-and-place nodes, the Wear OS application, manufacture, the firmware update of the nodes, the check and outputs of a pick-and-place head the files of a Bambu printer and a row for the specification of the `.eh3d` file. Nothing of it has been tried on a machine or a board.
 
 ## [0.2.2] - Docs: package warning codes and suite documentation

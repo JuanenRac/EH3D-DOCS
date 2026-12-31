@@ -1,6 +1,6 @@
-# Registry of container codes: `EH3D-PKG-001` to `EH3D-PKG-030`
+# Registry of container codes: `EH3D-PKG-001` to `EH3D-PKG-033`
 
-These are the stable codes that the shared project container (the `eh3d-container` crate of EH3D-COMMON) and the `.eh3d` project container with branches (the `eh3d-project` crate) report when they refuse a package, fail to write one or warn about one. Codes 001 to 014 are those of the container; 015 to 030 are those of the project with branches. A code never changes its meaning and is never reused; a new reason gets a new number. Programs show the text through the translation key `diag.<code>` and fill in the entry name; the codes themselves are never translated.
+These are the stable codes that the shared project container (the `eh3d-container` crate of EH3D-COMMON) and the `.eh3d` project container with branches (the `eh3d-project` crate) report when they refuse a package, fail to write one or warn about one. Codes 001 to 014 are those of the container; 015 to 033 are those of the project with branches. A code never changes its meaning and is never reused; a new reason gets a new number. Programs show the text through the translation key `diag.<code>` and fill in the entry name; the codes themselves are never translated.
 
 The rules in the table are the **strict policy** that applies to new formats (`.phoenixproj`, `.eh3dproj` 1.1.0). The `.eh3dproj` 1.0.0 preset keeps the behaviour of its readers and writers: names by the old rule, exact duplicates only, and flags and data after the archive not examined.
 
@@ -36,10 +36,13 @@ The rules in the table are the **strict policy** that applies to new formats (`.
 | EH3D-PKG-028 | Records of manufacture that do not agree | Records of manufacture that cannot all be true, for instance a unit that passed with a value outside its limits. A warning. | project reader |
 | EH3D-PKG-029 | Extensions are not those the project signature names | The `x-` folders of the file are not those listed in what the signature of the project covers. A warning. | project reader |
 | EH3D-PKG-030 | Preview that cannot be used | The preview picture named by `common/meta/meta.json` is missing or cannot be used. A warning. | project reader |
+| EH3D-PKG-031 | Encryption that this version cannot open | The record of the encryption of a branch, or one of its encrypted files, has a form that this version cannot open. A warning when the file is opened; to decrypt the branch is refused with 015. | project reader |
+| EH3D-PKG-032 | Attachment inside whose identifier is not that of its content | The parts of an attachment stored in the project are not together the content of its identifier. A warning when the file is opened; to hand the attachment over is refused with 015. | project reader |
+| EH3D-PKG-033 | Bytes after the end of the compressed data of an entry | The compressed size of an entry counts bytes after the end of its deflate stream. A warning: they are not used, and a writer leaves them out. | project reader |
 
 ## Notes
 
 * Integrity is not authenticity: `integrity.json` does not prove who wrote the package.
 * A missing `integrity.json` is 010; any other missing required entry is 009.
-* Integrity is not authenticity; 021 and 022 are about authenticity (a signature), which is optional. 019 and 027 to 030 are warnings; every other code is a refusal.
+* Integrity is not authenticity; 021 and 022 are about authenticity (a signature), which is optional. 019 and 027 to 033 are warnings; every other code is a refusal.
 * Adding a code is a documentation change here and a change in the container crate in the same step; the test `test_error_codes.py` and a test in the container crate keep both lists in agreement.
