@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.2.2` |
 | Maturità | Funzionale |
-| Test | 718 |
+| Test | 720 |
 | Stack tecnologico | Markdown, con strumenti in Python 3.10+ |
 | Su hardware reale | Non applicabile: documentazione |
 
@@ -51,8 +51,8 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello dei link tra i documenti e i test degli strumenti girano nella CI e passano. |
-| Test | 🟠 | 718 test degli strumenti passano su un computer, alcuni su piccoli repository giocattolo; i documenti e le affermazioni che contengono sono letti e verificati a mano e dagli script. |
-| Contratto della suite | 🟡 | Il contratto tra i repository legge ogni manifesto con il parser dell'Updater e segnala le derive (porte, lingue del README, strumenti condivisi, moduli per le segnalazioni); gira ogni giorno nella CI: una mappa indietro rispetto a una release pubblicata fa fallire l'esecuzione, il resto sono avvisi, e i repository che nomina vengono aggiornati uno alla volta. |
+| Test | 🟠 | 720 test degli strumenti passano su un computer, alcuni su piccoli repository giocattolo; i documenti e le affermazioni che contengono sono letti e verificati a mano e dagli script. |
+| Contratto della suite | 🟡 | Il contratto tra i repository legge ogni manifesto con il parser dell'Updater e segnala le derive (porte, lingue del README, strumenti condivisi, moduli per le segnalazioni); si lancia a mano, su un computer o avviando il suo workflow: una mappa indietro rispetto a una release pubblicata lo fa fallire, il resto sono avvisi, e i repository che nomina vengono aggiornati uno alla volta. |
 | Strumenti di versione e rilascio | 🟠 | Gli script che alzano una versione, scrivono le note e controllano un rilascio, e il workflow di validazione riutilizzabile, sono provati su repository giocattolo; nessun repository ha ancora pubblicato un rilascio con essi. |
 | Spazio di lavoro e nuovi repository | 🟠 | Gli script che elencano e clonano ciò che serve a un repository e che creano un nuovo repository sono provati su repository giocattolo in una cartella temporanea; nessuno ha ancora preparato uno spazio di lavoro reale né creato un repository reale. |
 | Mappa e matrice delle capacità | 🟡 | La mappa della suite, le note di architettura e la matrice delle capacità coprono i quarantaquattro repository: i quarantuno pubblicati con la versione di ciascuno (nove sono librerie e strumenti iniziali con codice e test) e tre previsti (un ambito scritto e nessun codice); sono scritte a mano e possono restare indietro rispetto ai repository. |
@@ -140,7 +140,7 @@ Per leggere i documenti, parti da [la mappa della suite](docs/SUITE_MAP.md).
 
 ## 🧪 Test
 
-Gli strumenti hanno 718 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano. La CI esegue il controllo del repository (`tools/ci_validate.py`), quello dei link tra i documenti (`tools/check_links.py`), i controlli delle due immagini e questi test; un workflow giornaliero esegue il contratto della suite. I documenti non hanno altri test: ciò che affermano è tenuto onesto dalla matrice delle capacità e dalla lettura. La CI misura inoltre quanta parte del codice degli strumenti eseguono questi test e fallisce sotto l'85 %.
+Gli strumenti hanno 720 test (`python -I -m unittest discover -s tools -p "test_*.py"`), e passano. La CI esegue il controllo del repository (`tools/ci_validate.py`), quello dei link tra i documenti (`tools/check_links.py`), i controlli delle due immagini e questi test; il contratto della suite ha un workflow proprio, avviato a mano. I documenti non hanno altri test: ciò che affermano è tenuto onesto dalla matrice delle capacità e dalla lettura. La CI misura inoltre quanta parte del codice degli strumenti eseguono questi test e fallisce sotto l'85 %.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -211,13 +211,13 @@ EH3D-DOCS/
 * Solo i repository pubblicati sono descritti in dettaglio; i programmi iniziati e quelli previsti sono una riga della mappa ciascuno, segnata come tale.
 * I documenti non hanno test propri oltre al controllo del repository e a quello dei link.
 * Gli script di rilascio, di spazio di lavoro e di nuovo repository sono stati provati solo su repository giocattolo; nessuno è stato ancora usato per un rilascio reale né per creare un repository reale.
-* Il contratto della suite si limita ad avvisare, e diversi repository hanno ancora una copia più vecchia del validatore condiviso.
+* Niente avvia da solo il contratto della suite, la maggior parte dei suoi rilievi sono solo avvisi, e diversi repository hanno ancora una copia più vecchia del validatore condiviso.
 
 **Prossimi passi**
 
 * Tenere la mappa e la matrice delle capacità al passo con ogni repository quando viene pubblicato o cambia.
 * Confrontare la mappa con i manifesti dei repository, in modo che un nuovo repository non possa mancarvi.
-* Usare gli script per il prossimo rilascio reale, adottare il workflow riutilizzabile nei repository e rendere bloccante il contratto della suite quando i rilievi noti saranno spariti.
+* Usare gli script per il prossimo rilascio reale, adottare il workflow riutilizzabile nei repository e far fallire anche gli avvisi del contratto della suite quando quelli noti saranno spariti.
 
 ## 🌍 Lingue
 

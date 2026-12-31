@@ -43,17 +43,19 @@ Before a settings file goes into a project the program asks `suiteview::sets_key
 | EH3D-PHOENIX-CNC, EH3D-PHOENIX-LASER | their branch, from the command line and from the File menu of the window | released in 0.2.4 and 0.1.7 |
 | EH3D-PHOENIX-PNP | the branch `pnp/`, from the command line; its window opens the project for the attachments | released in 0.1.5 |
 | EH3D-ISOCAM, EH3D-ROUTEPRO | read the layers of the job and keep their results in their branch | released in 0.1.7 and 0.1.9 |
-| EH3D-PHOENIX-3DP, EH3D-SERVER and its clients | nothing yet | not done |
+| EH3D-PHOENIX-3DP | the branch `3dp/`, from the command line and from the Project panel of the window | released in 0.1.0 |
+| EH3D-SERVER, with EH3D-STUDIO and the phone applications | lists the project files of one folder of the server and their branches, read only (below) | released in EH3D-SERVER 0.3.6 |
+| EH3D-SERVER with EH3D-STUDIO | reads and writes the branches of manufacture of a project kept in the server, off by default ([fabrication guide](guides/FABRICATION.md)) | released in EH3D-SERVER 0.4.7 |
 
 The box round the board has only been tried with boards made up by tests. The windows of the programs have been seen on a screen; what they do with a project was not checked item by item there.
 
 ## The list of projects and branches for the server and the clients
 
-The module `projectlist` of `eh3d-project` (EH3D-COMMON, not released yet) writes the answer that the server is to give and the clients to draw; the server and the clients do not use it yet.
+The module `projectlist` of `eh3d-project` (EH3D-COMMON, since 0.5.0) writes the answer that EH3D-SERVER gives and that EH3D-STUDIO and the phone applications draw. It has been tried with test files only.
 
-* **Two calls, read only:** `GET /api/v1/projects` (the `.eh3d` files that are directly in the folder of projects of the server, by name, at most 500, then `truncated`) and `GET /api/v1/projects/{id}/branches`. No write goes through the list and no content of any file is in the answer.
+* **Two calls, read only:** `GET /api/v1/folder-projects` (the `.eh3d` files that are directly in the folder that the setting `project_folder` of `server.cfg` names, by name, at most 500, then `truncated`) and `GET /api/v1/folder-projects/{id}/branches`. With the setting empty the list is off (`409 project_folder_off`). A login needs the role of viewer and the scope `projects:read`, and every such login sees the whole folder. No write goes through the list and no content of any file is in the answer.
 * **The shape:** the schema `eh3d.project-list/1`. A project is `file`, `name`, `id`, `branches` (`id`, `app`, `format`, `app_version`, `files`, `hash`, `codes`) and `warnings`, or `file` and `error` (`code`, `message`) when it could not be read; one project that cannot be read never stops the list. A client refuses a schema it does not know.
-* **The notes are codes**, not words: `unknown`, `sealed`, `encrypted`, `signed` and `out_of_date`. Each client says them in its own eight languages, so a new note does not need a new text in the server. A branch that is encrypted is listed without its key and the server holds no password.
+* **The notes are codes**, not words: `unknown`, `sealed`, `encrypted`, `signed` and `out_of_date`. Each client says them in its own eight languages, so a new note does not need a new text in the server. A branch that is encrypted is listed without being opened: the list asks for no password.
 * **Names are text:** they come from files, are cut and carry no control character, and are shown as text, never as markup or as a path.
 
 ## Attachments
@@ -86,6 +88,6 @@ The crate `eh3d-viewer` ([`docs/VIEWER.md`](https://github.com/JuanenRac/EH3D-CO
 
 Integrity (SHA-256 of every file, and of every branch) is always there. It detects damage; it does not say who wrote the file. Everything else is optional and off by default.
 
-* **Signatures** of a branch or of the project with Ed25519 (since EH3D-COMMON 0.3.2): `eh3d-project keygen` and `sign`, and `verify --pubkey`. Keys are always files outside the project, are never written into it and have no password. Whoever can change a file can also remove a signature, so a program that depends on signatures requires them.
+* **Signatures** of a branch or of the project with Ed25519 (since EH3D-COMMON 0.3.2): `eh3d-project keygen` and `sign`, and `verify --pubkey`. Keys are always files outside the project and are never written into it. `keygen` puts a new secret key under a password of at least 12 characters, asked twice at the terminal or read with `--password-stdin`; `--no-password` makes one without, and `eh3d-project protect-key KEYFILE` puts a password on a file that has none. Whoever can change a file can also remove a signature, so a program that depends on signatures requires them.
 * **Seal** read-only and **audit log**: done.
-* **Encryption** of a branch: the record and the refusal exist; the cipher is not written.
+* **Encryption** of a branch (since EH3D-COMMON 0.5.0): `eh3d-project encrypt-branch FILE BRANCH` seals the content of every file of the branch under a password of at least 12 characters (XChaCha20-Poly1305 with a key made by Argon2id), and `decrypt-branch FILE BRANCH (--out DIR | --in-place)` opens it. The names and sizes of the files stay visible, and so does the preview picture of the project unless `--remove-preview` is given (`encrypt-branch` says so). A password is never taken from the command line, and a lost one cannot be recovered. No independent review has been made.

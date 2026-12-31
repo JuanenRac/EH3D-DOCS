@@ -86,7 +86,7 @@ The check is `tools/test_requirements.py`: it reads this table, finds each test 
 |---|---|---|---|---|---|---|
 | DOCS-031 | A repository publishes a release with the release tools. | planned | blocked | none | `planned:real_release::a_repository_publishes_a_release_with_the_tools` | Needs a repository that is ready to release. |
 | DOCS-032 | The workspace script sets up a real workspace and the new-repository script makes a real repository. | planned | blocked | none | `planned:real_workspace::a_real_workspace_is_set_up_and_a_real_repository_is_made` | Needs a clean computer and a new project of the suite. |
-| DOCS-033 | The daily contract check reports no warning. | planned | blocked | none | `planned:contract_clean::the_suite_contract_has_no_warning` | Waits for the repositories it names to be brought up to date. |
+| DOCS-033 | The contract check of the suite reports no warning. | planned | blocked | none | `planned:contract_clean::the_suite_contract_has_no_warning` | Waits for the repositories it names to be brought up to date. |
 
 ## Releases without GitHub
 

@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.2` |
 | Maturité | Fonctionnel |
-| Tests | 718 |
+| Tests | 720 |
 | Pile technique | Markdown, avec des outils en Python 3.10+ |
 | Sur du matériel réel | Sans objet : documentation |
 
@@ -51,8 +51,8 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des liens entre les documents et les tests des outils tournent dans la CI et réussissent. |
-| Tests | 🟠 | 718 tests des outils réussissent sur un ordinateur, certains sur de petits dépôts jouets ; les documents et les affirmations qu'ils contiennent sont lus et vérifiés à la main et par les scripts. |
-| Contrat de la suite | 🟡 | Le contrat entre les dépôts lit chaque manifeste avec l'analyseur de l'Updater et signale les dérives (ports, langues du README, outils partagés, formulaires de tickets) ; il tourne chaque jour dans la CI : une carte en retard sur une release publiée fait échouer l'exécution, le reste ne sont que des avertissements, et les dépôts qu'il nomme sont remis à jour un par un. |
+| Tests | 🟠 | 720 tests des outils réussissent sur un ordinateur, certains sur de petits dépôts jouets ; les documents et les affirmations qu'ils contiennent sont lus et vérifiés à la main et par les scripts. |
+| Contrat de la suite | 🟡 | Le contrat entre les dépôts lit chaque manifeste avec l'analyseur de l'Updater et signale les dérives (ports, langues du README, outils partagés, formulaires de tickets) ; il se lance à la main, sur un ordinateur ou en démarrant son workflow : une carte en retard sur une release publiée le fait échouer, le reste ne sont que des avertissements, et les dépôts qu'il nomme sont remis à jour un par un. |
 | Outils de version et de publication | 🟠 | Les scripts qui montent une version, écrivent les notes et vérifient une publication, ainsi que le workflow de validation réutilisable, sont testés sur des dépôts jouets ; aucun dépôt n'a encore publié de version avec eux. |
 | Espace de travail et nouveaux dépôts | 🟠 | Les scripts qui listent et clonent ce dont un dépôt a besoin et qui créent un nouveau dépôt sont testés sur des dépôts jouets dans un dossier temporaire ; aucun n'a encore préparé un vrai espace de travail ni créé un vrai dépôt. |
 | Carte et matrice des capacités | 🟡 | La carte de la suite, les notes d'architecture et la matrice des capacités couvrent les quarante-quatre dépôts : les quarante et un publiés avec la version de chacun (neuf d'entre eux sont des bibliothèques et outils précoces avec du code et des tests) et trois prévus (un périmètre écrit et pas de code) ; elles sont écrites à la main et peuvent prendre du retard sur les dépôts. |
@@ -140,7 +140,7 @@ Pour lire les documents, commence par [la carte de la suite](docs/SUITE_MAP.md).
 
 ## 🧪 Tests
 
-Les outils ont 718 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), et ils réussissent. La CI exécute le contrôle du dépôt (`tools/ci_validate.py`), celui des liens entre les documents (`tools/check_links.py`), les contrôles des deux images et ces tests ; un workflow quotidien exécute le contrat de la suite. Les documents n'ont pas d'autre test : ce qu'ils affirment est tenu honnête par la matrice des capacités et par leur relecture. La CI mesure en plus la part du code des outils que ces tests exécutent et échoue en dessous de 85 %.
+Les outils ont 720 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), et ils réussissent. La CI exécute le contrôle du dépôt (`tools/ci_validate.py`), celui des liens entre les documents (`tools/check_links.py`), les contrôles des deux images et ces tests ; le contrat de la suite a son propre workflow, lancé à la main. Les documents n'ont pas d'autre test : ce qu'ils affirment est tenu honnête par la matrice des capacités et par leur relecture. La CI mesure en plus la part du code des outils que ces tests exécutent et échoue en dessous de 85 %.
 
 ## 🏗️ Compilation et publication
 
@@ -211,13 +211,13 @@ EH3D-DOCS/
 * Seuls les dépôts publiés sont décrits en détail ; les programmes commencés et les programmes prévus sont chacun une ligne de la carte, marquée comme telle.
 * Les documents n'ont pas de test propre au-delà du contrôle du dépôt et du contrôle des liens.
 * Les scripts de publication, d'espace de travail et de nouveau dépôt n'ont été essayés que sur des dépôts jouets ; aucun n'a encore servi pour une vraie publication ni pour créer un vrai dépôt.
-* Le contrat de la suite ne fait qu'avertir, et plusieurs dépôts gardent encore une copie plus ancienne du validateur partagé.
+* Rien ne lance le contrat de la suite tout seul, la plupart de ses constats ne sont que des avertissements, et plusieurs dépôts gardent encore une copie plus ancienne du validateur partagé.
 
 **Ensuite**
 
 * Garder la carte et la matrice des capacités au rythme de chaque dépôt quand il est publié ou change.
 * Comparer la carte aux manifestes des dépôts, pour qu'un nouveau dépôt ne puisse pas y manquer.
-* Utiliser les scripts pour la prochaine vraie publication, adopter le workflow réutilisable dans les dépôts et rendre le contrat de la suite bloquant une fois ses constats connus disparus.
+* Utiliser les scripts pour la prochaine vraie publication, adopter le workflow réutilisable dans les dépôts et faire échouer aussi les avertissements du contrat de la suite une fois ceux qui sont connus disparus.
 
 ## 🌍 Langues
 

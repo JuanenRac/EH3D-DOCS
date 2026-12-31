@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.2` |
 | Maturity | Functional |
-| Tests | 718 |
+| Tests | 720 |
 | Stack | Markdown, with Python 3.10+ tools |
 | On real hardware | Not applicable: documentation |
 
@@ -51,8 +51,8 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the links between the documents and the tests of the tools run in CI and pass. |
-| Tests | 🟠 | 718 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
-| Suite contract | 🟡 | The contract between the repositories reads every manifest with the parser of the Updater and warns about drift (ports, README languages, shared tools, issue forms); it runs every day in CI: a map behind a published release turns the run red, the rest are warnings, and the repositories it names are brought up to date one by one. |
+| Tests | 🟠 | 720 tests of the tools pass on a computer, some of them on small toy repositories; the documents and the claims in them are read and checked by hand and by the scripts. |
+| Suite contract | 🟡 | The contract between the repositories reads every manifest with the parser of the Updater and warns about drift (ports, README languages, shared tools, issue forms); it is run by hand, on a computer or by starting its workflow: a map behind a published release makes it fail, the rest are warnings, and the repositories it names are brought up to date one by one. |
 | Version and release tools | 🟠 | The scripts that raise a version, write the notes and check a release, and the reusable validation workflow, are tested on toy repositories; no repository has published a release with them yet. |
 | Workspace and new repositories | 🟠 | The scripts that list and clone what a repository needs and that make a new repository are tested on toy repositories in a temporary folder; neither has set up a real workspace or created a real repository yet. |
 | Map and capability matrix | 🟡 | The suite map, the architecture notes and the capability matrix cover the forty-four repositories: the forty-one published ones with the release of each (nine of them early libraries and tools with code and tests) and three planned ones (a written scope and no code); they are written by hand and can fall behind the repositories. |
@@ -140,7 +140,7 @@ To read the documents, start with [the map of the suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testing
 
-The tools have 718 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; a daily workflow runs the suite contract. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
+The tools have 720 tests (`python -I -m unittest discover -s tools -p "test_*.py"`), and they pass. The CI runs the repository check (`tools/ci_validate.py`), the check of the links between the documents (`tools/check_links.py`), the checks of the two pictures and those tests; the suite contract has a workflow of its own, started by hand. The documents themselves have no test beyond that: what they claim is kept honest by the capability matrix and by reading them. The CI also measures how much of the code of the tools these tests run and fails when it falls below 85 %.
 
 ## 🏗️ Build & Release
 
@@ -211,13 +211,13 @@ EH3D-DOCS/
 * Only the published repositories are described in detail; the programs that have started and the planned ones are a line of the map each, marked as such.
 * The documents have no test of their own beyond the repository check and the link check.
 * The release, workspace and new-repository scripts have been tried on toy repositories only; none has been used for a real release or to create a real repository yet.
-* The suite contract only warns, and several repositories still hold an older copy of the shared validator.
+* Nothing starts the suite contract by itself, most of its findings are only warnings, and several repositories still hold an older copy of the shared validator.
 
 **Next**
 
 * Keep the map and the capability matrix in step with each repository as it is published or changes.
 * Check the map against the manifests of the repositories, so that a new repository cannot be missing from it.
-* Use the scripts for the next real release, adopt the reusable workflow in the repositories, and make the suite contract blocking once its known findings are gone.
+* Use the scripts for the next real release, adopt the reusable workflow in the repositories, and make the warnings of the suite contract fail too once the known ones are gone.
 
 ## 🌍 Languages
 

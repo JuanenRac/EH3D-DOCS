@@ -313,6 +313,22 @@ class GuideClaimTests(unittest.TestCase):
         for named in ("`/api/v1/printers", "`printer3d`", "`bambu_write_enabled`", "`compat_api`", "`compat_write`"):
             self.assertIn(named, section)
 
+    def test_the_project_page_tells_of_the_protections_and_the_lists_that_exist(self) -> None:
+        page = text("docs/PROJECT_FILE.md")
+        for outdated in ("the cipher is not written", "and have no password", "not released yet", "do not use it yet", "| nothing yet |"):
+            self.assertNotIn(outdated, page)
+        for named in ("`encrypt-branch", "`decrypt-branch", "protect-key KEYFILE`", "`--no-password`", "`GET /api/v1/folder-projects`", "`project_folder`"):
+            self.assertIn(named, page)
+
+    def test_no_document_promises_a_daily_contract_check_that_is_not_scheduled(self) -> None:
+        if "schedule:" in text(".github/workflows/suite-contract.yml"):
+            self.skipTest("the contract is scheduled")
+        daily = re.compile("(?i)every day|daily|täglich|chaque jour|quotidien|ogni giorno|giornalier|cada día|diario|todos os dias|diário|毎日|每天|每日")
+        pages = [*LANGUAGE_FILES, "docs/STATUS.md", "docs/NOT_YET.md", "docs/REQUIREMENTS.md", "docs/SCOPE.md", "docs/RELEASE_CHAIN.md"]
+        for name in pages:
+            with self.subTest(name=name):
+                self.assertEqual([line[:80] for line in text(name).split("\n") if daily.search(line)], [])
+
 
 class VendoredLockTests(unittest.TestCase):
     def lock(self) -> dict:

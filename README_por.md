@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.2.2` |
 | Maturidade | Funcional |
-| Testes | 718 |
+| Testes | 720 |
 | Tecnologias | Markdown, com ferramentas em Python 3.10+ |
 | Em hardware real | Não se aplica: documentação |
 
@@ -51,8 +51,8 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das ligações entre os documentos e os testes das ferramentas correm na CI e passam. |
-| Testes | 🟠 | 718 testes das ferramentas passam num computador, alguns sobre pequenos repositórios de brincar; os documentos e as afirmações que contêm são lidos e verificados à mão e pelos scripts. |
-| Contrato da suite | 🟡 | O contrato entre os repositórios lê cada manifesto com o analisador do Updater e avisa dos desvios (portas, idiomas do README, ferramentas partilhadas, formulários de problemas); corre todos os dias na CI: um mapa atrasado face a uma release publicada faz falhar a execução, o resto são avisos, e os repositórios que nomeia são postos em dia um a um. |
+| Testes | 🟠 | 720 testes das ferramentas passam num computador, alguns sobre pequenos repositórios de brincar; os documentos e as afirmações que contêm são lidos e verificados à mão e pelos scripts. |
+| Contrato da suite | 🟡 | O contrato entre os repositórios lê cada manifesto com o analisador do Updater e avisa dos desvios (portas, idiomas do README, ferramentas partilhadas, formulários de problemas); é lançado à mão, num computador ou iniciando o seu fluxo: um mapa atrasado face a uma release publicada fá-lo falhar, o resto são avisos, e os repositórios que nomeia são postos em dia um a um. |
 | Ferramentas de versão e publicação | 🟠 | Os scripts que sobem uma versão, escrevem as notas e verificam uma publicação, e o fluxo de validação reutilizável, estão testados em repositórios de brincar; nenhum repositório publicou ainda uma versão com eles. |
 | Espaço de trabalho e repositórios novos | 🟠 | Os scripts que listam e clonam o que um repositório precisa e que criam um repositório novo estão testados em repositórios de brincar numa pasta temporária; nenhum preparou ainda um espaço de trabalho real nem criou um repositório real. |
 | Mapa e matriz de capacidades | 🟡 | O mapa da suite, as notas de arquitetura e a matriz de capacidades cobrem os quarenta e quatro repositórios: os quarenta e um publicados com a versão de cada um (nove deles são bibliotecas e ferramentas iniciais com código e testes) e três previstos (um âmbito escrito e nenhum código); são escritos à mão e podem ficar atrás dos repositórios. |
@@ -140,7 +140,7 @@ Para ler os documentos, comece pelo [mapa da suite](docs/SUITE_MAP.md).
 
 ## 🧪 Testes
 
-As ferramentas têm 718 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório (`tools/ci_validate.py`), a das ligações entre os documentos (`tools/check_links.py`), as verificações das duas imagens e esses testes; um fluxo diário executa o contrato da suite. Os documentos não têm mais testes do que esses: o que afirmam é mantido honesto pela matriz de capacidades e pela leitura. A CI mede ainda quanto do código das ferramentas é executado por esses testes e falha abaixo de 85 %.
+As ferramentas têm 720 testes (`python -I -m unittest discover -s tools -p "test_*.py"`), e passam. A CI executa a verificação do repositório (`tools/ci_validate.py`), a das ligações entre os documentos (`tools/check_links.py`), as verificações das duas imagens e esses testes; o contrato da suite tem um fluxo próprio, iniciado à mão. Os documentos não têm mais testes do que esses: o que afirmam é mantido honesto pela matriz de capacidades e pela leitura. A CI mede ainda quanto do código das ferramentas é executado por esses testes e falha abaixo de 85 %.
 
 ## 🏗️ Compilação e publicação
 
@@ -211,13 +211,13 @@ EH3D-DOCS/
 * Só os repositórios publicados são descritos em pormenor; os programas começados e os previstos são uma linha do mapa cada um, marcada como tal.
 * Os documentos não têm testes próprios além da verificação do repositório e da das ligações.
 * Os scripts de publicação, de espaço de trabalho e de repositório novo só foram experimentados em repositórios de brincar; nenhum foi ainda usado numa publicação real nem para criar um repositório real.
-* O contrato da suite só avisa, e vários repositórios ainda têm uma cópia mais antiga do validador partilhado.
+* Nada inicia o contrato da suite por si, a maioria das suas ocorrências são só avisos, e vários repositórios ainda têm uma cópia mais antiga do validador partilhado.
 
 **A seguir**
 
 * Manter o mapa e a matriz de capacidades ao passo de cada repositório quando é publicado ou muda.
 * Verificar o mapa contra os manifestos dos repositórios, para que um repositório novo não possa faltar nele.
-* Usar os scripts na próxima publicação real, adotar o fluxo reutilizável nos repositórios e tornar o contrato da suite bloqueante quando os achados conhecidos desaparecerem.
+* Usar os scripts na próxima publicação real, adotar o fluxo reutilizável nos repositórios e fazer falhar também os avisos do contrato da suite quando os conhecidos desaparecerem.
 
 ## 🌍 Idiomas
 
