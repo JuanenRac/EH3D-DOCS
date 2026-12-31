@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -81,7 +82,7 @@ class SyncSharedToolsTests(unittest.TestCase):
             make(root, "EH3D-DOCS", "print(1)\n")
             other = make(root, "EH3D-SERVER", "print(2)\n")
             self.assertEqual(SYNC.main(["--workspace", str(root), "--write"]), 2)
-            self.assertEqual(SYNC.main(["--workspace", str(root), "--write", "--only", "ci_validate.py", "--repo", "EH3D-SERVER"]), 0)
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--write", "--only", "ci_validate.py", "--repo", "EH3D-SERVER", "--force"]), 0)
             text = other.read_text(encoding="utf-8")
             self.assertIn("# EH3D-SERVER - tools/ci_validate.py", text)
             self.assertTrue(text.endswith("print(1)\n"))
@@ -94,7 +95,7 @@ class SyncSharedToolsTests(unittest.TestCase):
             docs.write_text(docs.read_text(encoding="utf-8").replace("# ====\nprint", "# ====\n# canonical: EH3D-DOCS tools 4\nprint"), encoding="utf-8")
             other = make(root, "EH3D-SERVER", "print(2)\n")
             self.assertEqual(len(SYNC.canonical_problems(root)), 1)
-            SYNC.write_copy(root, "ci_validate.py", "EH3D-SERVER")
+            SYNC.write_copy(root, "ci_validate.py", "EH3D-SERVER", force=True)
             text = other.read_text(encoding="utf-8")
             self.assertEqual(text.count("# canonical:"), 1)
             self.assertIn("# canonical: EH3D-DOCS tools 4\nprint(1)", text)
@@ -102,7 +103,7 @@ class SyncSharedToolsTests(unittest.TestCase):
             # raising the version in EH3D-DOCS replaces the line, it does not add another
             docs.write_text(docs.read_text(encoding="utf-8").replace("tools 4", "tools 5"), encoding="utf-8")
             self.assertEqual(len(SYNC.canonical_problems(root)), 1)
-            SYNC.write_copy(root, "ci_validate.py", "EH3D-SERVER")
+            SYNC.write_copy(root, "ci_validate.py", "EH3D-SERVER", force=True)
             self.assertEqual(other.read_text(encoding="utf-8").count("# canonical:"), 1)
             self.assertEqual(SYNC.canonical_problems(root), [])
 
@@ -151,6 +152,66 @@ class SyncSharedToolsTests(unittest.TestCase):
             make(root, "EH3D-DOCS", "print(1)\n")
             make(root, "ARMOR-STUDIO", "print(9)\n")
             self.assertEqual(list(SYNC.report(root)["ci_validate.py"].values()), [["EH3D-DOCS"]])
+
+
+def git(repo: Path, *args: str) -> None:
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "core.autocrlf=false", *args], cwd=repo, check=True, capture_output=True, timeout=60)
+
+
+def committed_copy(root: Path) -> Path:
+    make(root, "EH3D-DOCS", "print(1)\n")
+    other = make(root, "EH3D-SERVER", "print(2)\n")
+    repo = root / "EH3D-SERVER"
+    git(repo, "init", "-q")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "copy")
+    return other
+
+
+WRITE = ["--write", "--only", "ci_validate.py", "--repo", "EH3D-SERVER"]
+
+
+class SafeWriteTests(unittest.TestCase):
+    def test_a_check_together_with_a_write_or_a_lock_is_a_wrong_use_and_writes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            other = committed_copy(root)
+            before = other.read_bytes()
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--check", *WRITE]), 2)
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--check", "--lock"]), 2)
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--lock", *WRITE]), 2)
+            self.assertEqual(other.read_bytes(), before)
+            self.assertFalse(SYNC.lock_path(root).exists())
+
+    def test_a_copy_with_changes_not_committed_is_not_overwritten_unless_forced(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            other = committed_copy(root)
+            other.write_text(other.read_text(encoding="utf-8") + "print('local')\n", encoding="utf-8")
+            before = other.read_bytes()
+            with self.assertRaises(SystemExit):
+                SYNC.main(["--workspace", str(root), *WRITE])
+            self.assertEqual(other.read_bytes(), before)
+            self.assertEqual(SYNC.main(["--workspace", str(root), *WRITE, "--force"]), 0)
+            self.assertTrue(other.read_text(encoding="utf-8").endswith("print(1)\n"))
+
+    def test_a_folder_where_git_cannot_tell_is_not_written_unless_forced(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make(root, "EH3D-DOCS", "print(1)\n")
+            other = make(root, "EH3D-SERVER", "print(2)\n")
+            before = other.read_bytes()
+            with self.assertRaises(SystemExit):
+                SYNC.main(["--workspace", str(root), *WRITE])
+            self.assertEqual(other.read_bytes(), before)
+
+    def test_a_committed_copy_is_written_whole_and_leaves_no_temporary_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            other = committed_copy(root)
+            self.assertEqual(SYNC.main(["--workspace", str(root), *WRITE]), 0)
+            self.assertTrue(other.read_text(encoding="utf-8").endswith("print(1)\n"))
+            self.assertEqual([f.name for f in other.parent.iterdir()], ["ci_validate.py"])
 
 
 class OwnCopyTests(unittest.TestCase):

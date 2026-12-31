@@ -4,12 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A check of the shared tools never writes, and a copy with local changes is not overwritten** (`tools/sync_shared_tools.py`): `--check` together with `--write` or `--lock` is a wrong use (exit code 2). `--write` refuses a copy that has changes not committed, or that git cannot vouch for, unless `--force` is given, and replaces the file whole.
+- **The header tool no longer removes the authorship of other people** (`tools/headers.py`): a file whose comments name another holder or licence is listed and left as it was, and the check fails until a person decides; files of third parties can be listed in `third_party_files` of `tools/ci_config.json`.
+- **Writing the headers no longer breaks a script that starts with a byte order mark** (`tools/headers.py`): the mark stays first, and so do a `#!` line of any language and `// swift-tools-version`. A file that is not UTF-8 is now listed as not checked.
+
 ### Security
 
 - **The check of a release no longer passes a changed package whose `.sha256` was removed** (`tools/verify_release.py`): every file of the folder has to be vouched for by its `.sha256` and `.sig` or by the signed record, and one that nothing vouches for, or a folder inside it, is named and fails. `SHA256SUMS` is compared with the files. A file that the record names and is not there is a warning with `--dir` and a failure with `--repo` and `--all`. The installing guide says so in the eight languages.
 
 ### Changed
 
+- **Three warnings in the registry of container codes:** `EH3D-PKG-031` (an encryption that this version cannot open), `032` (an attachment inside whose identifier is not that of its content) and `033` (bytes after the end of the compressed data of an entry), as in version 1.2 of the specification of the file.
 - **The suite map, the capability matrix and the guide of nodes and safety are up to date with the releases of the repositories:** the versions of the map, the firmware images of the pick-and-place nodes, the Wear OS application, manufacture, the firmware update of the nodes, the check and outputs of a pick-and-place head the files of a Bambu printer and a row for the specification of the `.eh3d` file. Nothing of it has been tried on a machine or a board.
 
 ## [0.2.2] - Docs: package warning codes and suite documentation

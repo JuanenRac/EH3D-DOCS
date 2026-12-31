@@ -6,7 +6,13 @@
 """tools/headers.py: which files need the header of authorship and how it is written."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 import headers as h
 
@@ -49,6 +55,97 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(h.style("tools/a.py"), "#")
         self.assertIsNone(h.style("README.md"))
         self.assertIsNone(h.style("data.json"))
+
+
+def toy(root: Path, files: dict[str, bytes]) -> None:
+    for name, data in files.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    for args in (["init", "-q"], ["-c", "core.autocrlf=false", "add", "."]):
+        subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, timeout=60)
+
+
+def run(*args: str) -> tuple[int, str]:
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = h.main(list(args))
+    return code, out.getvalue()
+
+
+ALICE = b"# Copyright (c) 2019 Alice Example\nprint(1)\n"
+
+
+class ForeignNoticeTests(unittest.TestCase):
+    def test_a_file_of_another_holder_or_licence_is_listed_and_left_as_it_was(self) -> None:
+        rule = h.RULE.encode()
+        files = {
+            "a.py": ALICE,
+            "b.rs": b"// " + rule + b"\n// Copyright (c) 2019 Alice Example\n// MIT licence\n// " + rule + b"\nfn b() {}\n",
+            "c.js": b"/*\n * Copyright Bob Example\n */\nlet c = 1;\n",
+            "d.py": b"#!/usr/bin/env python3\n# SPDX-License-Identifier: MIT\nprint(1)\n",
+            "e.ts": b"// Licensed under the Apache License, Version 2.0\nexport const e = 1;\n",
+            "f.c": b"#pragma once\n// (C) 2020 Carol Example. All rights reserved.\n",
+            "g.py": b'"""Parser.\n\nCopyright (c) 2018 Dan Example\n"""\n',
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            toy(root, files)
+            code, out = run("--write", "--root", tmp)
+            for name, data in files.items():
+                self.assertEqual((root / name).read_bytes(), data, name)
+                self.assertIn(name, out)
+            self.assertEqual(code, 1)
+            self.assertEqual(run("--root", tmp)[0], 1)
+            self.assertEqual(len(h.run_in_ci(root)), len(files))
+
+    def test_a_file_listed_as_of_a_third_party_is_not_asked_for_a_header(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            toy(root, {"ext/a.py": ALICE, "tools/ci_config.json": json.dumps({"third_party_files": ["ext/*"]}).encode()})
+            self.assertEqual(run("--write", "--root", tmp)[0], 0)
+            self.assertEqual((root / "ext/a.py").read_bytes(), ALICE)
+            self.assertEqual(h.run_in_ci(root), [])
+
+    def test_our_own_notice_without_the_mail_is_still_completed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            toy(root, {"a.rs": b"// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)\n// GPL-3.0-or-later - see LICENSE\nfn a() {}\n",
+                       "b.py": b'NOTE = "Copyright (c) of others is kept"\n'})
+            self.assertEqual(run("--write", "--root", tmp)[0], 0)
+            self.assertEqual(h.missing(root), [])
+
+
+class FirstLineTests(unittest.TestCase):
+    def test_the_byte_order_mark_stays_first_in_the_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            toy(root, {"a.ps1": b"\xef\xbb\xbfparam([string]$Name)\r\nWrite-Output $Name\r\n"})
+            self.assertEqual(run("--write", "--root", tmp)[0], 0)
+            data = (root / "a.ps1").read_bytes()
+            self.assertTrue(data.startswith(b"\xef\xbb\xbf# ="), data[:20])
+            self.assertEqual(data.count(b"\xef\xbb\xbf"), 1)
+            self.assertTrue(data.endswith(b"\r\nparam([string]$Name)\r\nWrite-Output $Name\r\n"))
+            self.assertEqual(h.missing(root), [])
+
+    def test_the_first_line_a_format_needs_stays_first(self) -> None:
+        for name, first in (("Package.swift", "// swift-tools-version:5.9"), ("cli.mjs", "#!/usr/bin/env node"), ("run.kts", "#!/usr/bin/env kotlin")):
+            out = h.with_header(first + "\nlet a = 1\n", "EH3D-X", name, "//")
+            lines = out.splitlines()
+            self.assertEqual(lines[0], first, name)
+            self.assertEqual(lines[2], f"// EH3D-X - {name}")
+            self.assertEqual(lines[-1], "let a = 1")
+
+    def test_a_file_that_is_not_utf_8_is_listed_as_not_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = "param()\n".encode("utf-16")
+            toy(root, {"a.ps1": data})
+            for args in (["--root", tmp], ["--write", "--root", tmp]):
+                code, out = run(*args)
+                self.assertIn("not UTF-8, not checked: a.ps1", out)
+                self.assertEqual(code, 0)
+            self.assertEqual((root / "a.ps1").read_bytes(), data)
 
 
 if __name__ == "__main__":

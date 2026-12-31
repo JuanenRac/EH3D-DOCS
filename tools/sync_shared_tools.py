@@ -13,16 +13,22 @@ says how many different versions there are and who holds which.
     python tools/sync_shared_tools.py                  # the report: for each tool, the repositories that differ from the one of EH3D-DOCS
     python tools/sync_shared_tools.py --check          # the same, and exit 1 when any copy differs
     python tools/sync_shared_tools.py --write --only ci_validate.py --repo EH3D-ISOCAM
-                                                       # puts the canonical copy in that repository (its own header stays); never done without --repo
+                                                       # puts the canonical copy in that repository (its own header stays); never done without --repo,
+                                                       # and not over changes that are not committed there, unless --force is given
     python tools/sync_shared_tools.py --lock           # writes docs/vendored.lock: the origin and the digest of every shared tool, as this hub holds them
     python tools/sync_shared_tools.py --check          # also fails when docs/vendored.lock does not describe the canonical copies
+
+--check never writes: with --write or --lock it is a wrong use (exit code 2).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -174,7 +180,33 @@ def canonical_problems(workspace: Path) -> list[str]:
     return out
 
 
-def write_copy(workspace: Path, tool: str, repo: str) -> None:
+def unsaved(path: Path) -> str | None:
+    """Why the file cannot be overwritten without losing something: it has changes that are not committed, or git cannot tell. None when it is safe."""
+    try:
+        done = subprocess.run(["git", "status", "--porcelain", "--ignored", "--", path.name], cwd=path.parent, capture_output=True, timeout=60,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.TimeoutExpired):
+        return "git could not be run to see whether it has changes that are not committed"
+    if done.returncode != 0:
+        return "it is not in a git repository, so nothing could bring it back"
+    return "it has changes that are not committed" if done.stdout.strip() else None
+
+
+def replace_file(path: Path, data: bytes) -> None:
+    """Writes next to the file and renames over it, so that the file is never left half written."""
+    mode = path.stat().st_mode
+    handle, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(handle, "wb") as out:
+            out.write(data)
+        os.chmod(name, mode)
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def write_copy(workspace: Path, tool: str, repo: str, force: bool = False) -> None:
     """Puts the body of the canonical copy in the file of a repository, whose header (its own name) stays."""
     src = workspace / CANONICAL / "tools" / tool
     dst = workspace / repo / "tools" / tool
@@ -184,13 +216,16 @@ def write_copy(workspace: Path, tool: str, repo: str) -> None:
         raise SystemExit(f"{tool} in {repo} is a copy that the repository keeps on purpose")
     if not src.is_file() or not dst.is_file():
         raise SystemExit(f"{tool}: there is no copy to write in {repo} or no canonical one")
+    reason = None if force else unsaved(dst)
+    if reason:
+        raise SystemExit(f"{tool} in {repo} was not written: {reason}. Commit or discard first, or repeat with --force")
     raw = dst.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     head, _ = split_header(raw)
     src_head, body = split_header(src.read_text(encoding="utf-8"))
     head = with_canonical_line(head, canonical_line(src_head))
     text = head + "\n" + body
-    dst.write_bytes((text.replace("\n", "\r\n") if crlf else text).encode("utf-8"))
+    replace_file(dst, (text.replace("\n", "\r\n") if crlf else text).encode("utf-8"))
 
 
 class UsageParser(argparse.ArgumentParser):
@@ -209,12 +244,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--write", action="store_true", help="put the canonical copy in the repository given with --repo")
     p.add_argument("--lock", action="store_true", help="write docs/vendored.lock from the canonical copies")
     p.add_argument("--repo", help="with --write: the repository to write")
+    p.add_argument("--force", action="store_true", help="with --write: overwrite a copy that has changes not committed, or that is not in a git repository")
     a = p.parse_args(argv)
+    if sum((a.check, a.write, a.lock)) > 1:
+        print("--check, --write and --lock cannot be given together: a check never writes", file=sys.stderr)
+        return 2
     if a.write:
         if not (a.only and a.repo):
             print("--write needs --only TOOL and --repo REPOSITORY: it never rewrites the whole suite at once", file=sys.stderr)
             return 2
-        write_copy(a.workspace, a.only, a.repo)
+        write_copy(a.workspace, a.only, a.repo, a.force)
         print(f"{a.only}: written in {a.repo}")
         return 0
     if a.lock:
