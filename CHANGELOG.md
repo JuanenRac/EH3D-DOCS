@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.4] - Checks of the suite that fail when they cannot check
+
+**Checks:** the shared tools fail when they find nothing to look at or break inside, and release, header and link checks cover more cases.
+
+**Documents:** the guides, the map of the suite and the templates say again what the programs do.
+
 ### Fixed
 
 - The server guide (eight languages) and the map of the suite say again who the phone apps offer the stop to: every login, except cancelling the job of a plugin machine with no stop route.
