@@ -98,7 +98,10 @@ def check_git(root: Path, runner: Runner) -> list[Result]:
         results.append(("FAIL", "git", "the branch has no remote branch to compare with"))
     elif out.strip() != "0":
         results.append(("FAIL", "git", f"{out.strip()} commits are not on the remote"))
-    return results or [("OK", "git", "clean tree, nothing left to push")]
+    code, out = runner(["git", "rev-list", "--count", "HEAD..@{upstream}"], root)
+    if code == 0 and out.strip() != "0":
+        results.append(("FAIL", "git", f"the branch is behind the remote branch by {out.strip()} commits: bring them first"))
+    return results or [("OK", "git", "clean tree, nothing left to push or to bring")]
 
 
 def check_tag(root: Path, runner: Runner) -> list[Result]:

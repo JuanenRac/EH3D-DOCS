@@ -4,6 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
+# canonical: EH3D-DOCS tools 1
 """Static rules that turn recurring CI failures into checks (read only, standard library only).
 
 Usage (on ONE repository, under 15 seconds):

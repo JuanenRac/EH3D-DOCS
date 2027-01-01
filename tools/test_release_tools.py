@@ -208,5 +208,20 @@ class PrereleaseTests(unittest.TestCase):
         self.assertEqual(verdicts(lines)["changelog"], "OK")
 
 
+class BehindTheRemoteTests(unittest.TestCase):
+    def test_a_branch_that_is_behind_the_remote_is_not_ready(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = release_ready(Path(tmp), cargo=True)
+            with_remote(Path(tmp), repo)
+            (repo / "more.txt").write_text("x", encoding="utf-8")
+            toy.git(repo, "add", "-A")
+            toy.git(repo, "commit", "-m", "more")
+            toy.git(repo, "push")
+            toy.git(repo, "reset", "--hard", "HEAD~1")
+            found = pc.check_git(repo, pc.run)
+            self.assertEqual([line[0] for line in found], ["FAIL"], found)
+            self.assertIn("behind", found[0][2])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -161,5 +161,25 @@ class UsageTests(unittest.TestCase):
             self.assertIn("NEW_REPO=PASS", text)
 
 
+class SafeCreationTests(unittest.TestCase):
+    def test_a_family_with_quotes_still_gives_a_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = NEW.create(Path(tmp), "EH3D-QUOTED", family='A "quoted" family')
+            manifest = json.loads((repo / "eh3d.project.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["family"], 'A "quoted" family')
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["EH3D-QUOTED"])
+
+    def test_a_creation_that_fails_leaves_nothing_behind(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            real = NEW.run_tool
+            NEW.run_tool = lambda repo, *args: NEW.subprocess.CompletedProcess(args, 1, "", "broken")
+            try:
+                with self.assertRaises(NEW.NewRepoError):
+                    NEW.create(Path(tmp), "EH3D-HALF")
+            finally:
+                NEW.run_tool = real
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

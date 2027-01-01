@@ -108,5 +108,13 @@ class Glossary(unittest.TestCase):
         self.assertEqual(len(english), len(set(english)))
 
 
+class NothingLookedAtTests(unittest.TestCase):
+    def test_a_workspace_without_a_repository_is_a_wrong_use(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as stop:
+                i18n_parity.main(["--workspace", tmp])
+            self.assertEqual(stop.exception.code, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

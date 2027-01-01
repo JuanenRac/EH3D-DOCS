@@ -106,12 +106,15 @@ def lock_path(workspace: Path) -> Path:
 
 def lock_data(workspace: Path) -> dict:
     """What docs/vendored.lock must say: where the shared tools come from and the digest of the body of each canonical copy."""
-    tools = {}
+    tools, versions = {}, {}
     for tool in SHARED:
         f = workspace / CANONICAL / "tools" / tool
         if f.is_file():
             tools[tool] = digest(f)
-    return {"origin": CANONICAL, "tools": tools}
+            number = number_of(canonical_line(split_header(f.read_text(encoding="utf-8"))[0]))
+            if number:
+                versions[tool] = number
+    return {"origin": CANONICAL, "tools": tools, "versions": versions}
 
 
 def lock_problems(workspace: Path) -> list[str]:
@@ -135,6 +138,10 @@ def lock_problems(workspace: Path) -> list[str]:
     for tool, value in wanted["tools"].items():
         if have.get(tool) != value:
             out.append(f"{tool} changed since docs/{LOCK_NAME} was written: run tools/sync_shared_tools.py --lock")
+    numbers = stored.get("versions", {})
+    for tool, value in wanted["versions"].items():
+        if not isinstance(numbers, dict) or numbers.get(tool) != value:
+            out.append(f"{tool} is number {value} and docs/{LOCK_NAME} does not say so: run tools/sync_shared_tools.py --lock")
     for tool in have:
         if tool not in wanted["tools"]:
             out.append(f"docs/{LOCK_NAME} lists {tool}, which this hub does not hold")
@@ -148,7 +155,16 @@ def missing_canonical(workspace: Path) -> list[str]:
 
 def write_lock(workspace: Path) -> None:
     lock_path(workspace).parent.mkdir(parents=True, exist_ok=True)
-    lock_path(workspace).write_text(json.dumps(lock_data(workspace), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    data = lock_data(workspace)
+    try:
+        stored = json.loads(lock_path(workspace).read_text(encoding="utf-8"))
+        old_numbers, old_tools = dict(stored["versions"]), dict(stored["tools"])
+    except (OSError, ValueError, KeyError, TypeError):
+        old_numbers, old_tools = {}, {}  # no lock with numbers yet: nothing to compare with
+    same = [tool for tool, number in data["versions"].items() if old_numbers.get(tool) == number and old_tools.get(tool) != data["tools"][tool]]
+    if same:
+        raise SystemExit(f"docs/{LOCK_NAME} not written: {', '.join(same)} changed and kept the number; raise the `# canonical:` line of the header")
+    lock_path(workspace).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 CANONICAL_LINE = "# canonical: "
@@ -167,16 +183,28 @@ def with_canonical_line(head: str, line: str | None) -> str:
     return "\n".join(lines + [line])
 
 
-def canonical_problems(workspace: Path) -> list[str]:
-    """The copies of ci_validate.py whose header does not state the tools version of EH3D-DOCS (a repository that has not been synchronised yet)."""
-    wanted = canonical_line(split_header((workspace / CANONICAL / "tools" / "ci_validate.py").read_text(encoding="utf-8"))[0])
+def number_of(line: str | None) -> str | None:
+    """The N of a `# canonical: EH3D-DOCS tools N` line."""
+    return line.split("tools ")[-1].strip() if line else None
+
+
+def canonical_problems(workspace: Path, only: str | None = None) -> list[str]:
+    """The copies whose header does not state the number that the tool has in EH3D-DOCS (a repository that has not been synchronised yet). ci_validate.py must state
+    one; another tool is told only when its copy states a different one."""
     out = []
-    for repo in repos(workspace):
-        path = repo / "tools" / "ci_validate.py"
-        if path.is_file() and repo.name != CANONICAL and (repo.name, "ci_validate.py") not in OWN_COPIES:
-            stated = canonical_line(split_header(path.read_text(encoding="utf-8"))[0])
-            if stated != wanted:
-                out.append(f"{repo.name}: ci_validate.py declares {stated.split('tools ')[-1] if stated else 'no canonical version'}, the suite is at {wanted.split('tools ')[-1] if wanted else '?'}")
+    for tool in (only,) if only else SHARED:
+        source = workspace / CANONICAL / "tools" / tool
+        if not source.is_file():
+            continue
+        wanted = number_of(canonical_line(split_header(source.read_text(encoding="utf-8"))[0]))
+        if wanted is None:
+            continue
+        for repo in repos(workspace):
+            path = repo / "tools" / tool
+            if path.is_file() and repo.name != CANONICAL and (repo.name, tool) not in OWN_COPIES:
+                stated = number_of(canonical_line(split_header(path.read_text(encoding="utf-8"))[0]))
+                if stated != wanted and (stated is not None or tool == "ci_validate.py"):
+                    out.append(f"{repo.name}: {tool} declares {stated or 'no canonical version'}, the suite is at {wanted}")
     return out
 
 
@@ -261,7 +289,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"docs/{LOCK_NAME}: written")
         return 0
     diff = differing(a.workspace, a.only)
-    lock = (lock_problems(a.workspace) + missing_canonical(a.workspace)) if not a.only else []
+    if a.only:
+        lock = [line for line in lock_problems(a.workspace) if line.startswith((a.only, "docs/"))]
+    else:
+        lock = lock_problems(a.workspace) + missing_canonical(a.workspace)
+    numbers = canonical_problems(a.workspace, a.only)
+    for line in numbers:
+        print("  NUMBER", line)
     for line in lock:
         print("  LOCK", line)
     for tool, variants in report(a.workspace, a.only).items():
@@ -271,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
             shown = ", ".join(names[:6]) + (f" (+{len(names) - 6})" if len(names) > 6 else "")
             print(f"    {mark:<9} {shown}")
     total = sum(len(v) for v in diff.values())
-    failing = bool(diff or lock) and a.check
+    failing = bool(diff or lock or numbers) and a.check
     print(f"SHARED_TOOLS={'FAIL' if failing else 'REPORT'} tools={len(report(a.workspace, a.only))} differing_copies={total} lock={'STALE' if lock else 'OK'}")
     return 1 if failing else 0
 

@@ -56,8 +56,11 @@ def style(path: str) -> str | None:
 
 
 def tracked(root: Path) -> list[str]:
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True, timeout=60,
-                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True, timeout=60,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"the headers cannot be checked: {root} is not a git repository, or git does not answer ({type(error).__name__})") from error
     return [p.decode("utf-8", "replace") for p in out.split(b"\0") if p]
 
 

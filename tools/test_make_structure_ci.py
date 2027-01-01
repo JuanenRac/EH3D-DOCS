@@ -66,5 +66,27 @@ class RunInCiTests(unittest.TestCase):
             self.assertTrue(any("repository-structure.svg does not match" in p for p in STRUCTURE.run_in_ci(root)))
 
 
+class OnlyWhatGitHoldsTests(unittest.TestCase):
+    def test_a_file_that_is_only_on_the_disk_cannot_be_listed(self) -> None:
+        import subprocess
+
+        real = STRUCTURE.tree_names
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True, capture_output=True, timeout=60)
+            (root / "kept.txt").write_text("x", encoding="utf-8")
+            subprocess.run(["git", "add", "kept.txt"], cwd=root, check=True, capture_output=True, timeout=60)
+            (root / "loose.txt").write_text("x", encoding="utf-8")
+            (root / "sub").mkdir()
+            (root / "sub" / "loose.txt").write_text("x", encoding="utf-8")
+            STRUCTURE.tree_names = lambda spec: ({"kept.txt", "loose.txt", "sub"}, ["sub/loose.txt"], ["kept.txt", "loose.txt"])
+            try:
+                found = "\n".join(STRUCTURE.check_disk({"cards": []}, root))
+            finally:
+                STRUCTURE.tree_names = real
+        self.assertIn("the tree lists entries that are not in the repository: loose.txt", found)
+        self.assertIn("the tree lists files that are not in the repository: sub/loose.txt", found)
+
+
 if __name__ == "__main__":
     unittest.main()

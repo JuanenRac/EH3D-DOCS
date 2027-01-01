@@ -41,7 +41,7 @@ Descompacte o pacote do Studio numa pasta, defina `studio_dir` em `server.cfg` c
 
 ## 5. Postos: quem pode arrancar uma máquina
 
-Com `auth_start_needs_station` ligado (a predefinição), só uma sessão iniciada num **posto registado** arranca, confirma, retoma ou autoriza um trabalho de uma máquina que se move; qualquer outra sessão é tratada como um telemóvel. Um administrador regista um posto no cartão Stations da página Security do Studio (ou com `POST /api/v1/auth/stations`); a sua chave, que começa por `eh3dst_`, é mostrada uma só vez. **Qualquer sessão pode parar uma máquina**, seja qual for a sua função ou posto. É isso que o servidor aceita: as aplicações de telemóvel só oferecem o botão de paragem aos operadores (e administradores), por isso um visualizador não pode contar com o telemóvel para parar uma máquina.
+Com `auth_start_needs_station` ligado (a predefinição), só uma sessão iniciada num **posto registado** arranca, confirma, retoma ou autoriza um trabalho de uma máquina que se move; qualquer outra sessão é tratada como um telemóvel. Um administrador regista um posto no cartão Stations da página Security do Studio (ou com `POST /api/v1/auth/stations`); a sua chave, que começa por `eh3dst_`, é mostrada uma só vez. **Qualquer sessão pode parar uma máquina**, seja qual for a sua função ou posto. As aplicações de telemóvel também oferecem a paragem a qualquer sessão: o botão que para todas as máquinas e a paragem de uma máquina ou do seu trabalho. A única exceção é uma máquina de um suplemento sem rota de paragem própria, cujo trabalho só um operador pode cancelar; a aplicação encaminha então o visualizador para a paragem de todas as máquinas.
 
 ## 6. Programas do computador
 
@@ -60,7 +60,7 @@ Os outros programas (ISOCAM, STENCILCAM, AUTOLEVEL, CAM-DEBUGGER, programas PHOE
 
 ## 7. Telemóveis e ecrãs táteis
 
-* **EH3D-ANDROID-CONTROL**: escreva o endereço do servidor e a porta 18200 e inicie sessão. Mostra as máquinas e os trabalhos, para um trabalho (pergunta duas vezes, operators), prepara trabalhos e responde a perguntas. Uma versão inicial foi instalada e experimentada num telemóvel; nenhuma versão foi experimentada contra um servidor real.
+* **EH3D-ANDROID-CONTROL**: escreva o endereço do servidor e a porta 18200 e inicie sessão. Mostra as máquinas e os trabalhos, para um trabalho (pergunta duas vezes), prepara trabalhos e responde a perguntas. Uma versão inicial foi instalada e experimentada num telemóvel; nenhuma versão foi experimentada contra um servidor real.
 * **EH3D-IOS-CONTROL**: as mesmas regras, transpostas; a aplicação não foi compilada nem executada.
 * **EH3D-NODE-BUNGARD-HMI e EH3D-NODE-HMI-GUI**: ecrãs táteis que são clientes do servidor; o seu firmware não correu num módulo.
 

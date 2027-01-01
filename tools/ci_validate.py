@@ -4,7 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# canonical: EH3D-DOCS tools 6
+# canonical: EH3D-DOCS tools 7
 """The repository checks that CI runs besides cargo: manifest, versions, licence, changelog, the eight README files
 and the words that must never appear in public files. Prints CI_VALIDATION=PASS or FAIL with the reasons."""
 from __future__ import annotations
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS_VERSION = "6"  # raise it with every change of this file; the header of every copy says which one it holds
+TOOLS_VERSION = "7"  # raise it with every change of this file; the header of every copy says which one it holds
 DEFAULT_SKIP_DIRS = {"target", ".git"}  # folders the scan for forbidden words never enters; a repository adds its own in tools/ci_config.json
 MANIFEST_NAMES = ("eh3d.project.json", "electro-hobby-3d.project.json")  # the second one belongs to the updater of the whole family
 REQUIRED = ["schema_version", "ecosystem", "name", "version", "role", "stack", "technologies", "deployment_target",
@@ -240,16 +240,18 @@ def _hygiene_ci(root: Path) -> list[str]:
 
 
 def scan_files() -> list[Path]:
-    """The files the scan for forbidden words reads: the ones git tracks (what CI sees), so .venv, node_modules or dist never give a false alarm.
+    """The files the scan for forbidden words reads: the ones git tracks and the new ones it does not ignore (what the next commit can carry), so an ignored .venv,
+    node_modules or dist never gives a false alarm.
 
     Outside a git checkout (a downloaded archive) it falls back to every file under the folder."""
     import subprocess
 
     try:
-        out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+        never = [f"--exclude={folder}/" for folder in sorted(BUILD_FOLDERS)]  # only for the files not tracked yet: these folders are never committed
+        out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", *never], cwd=ROOT, capture_output=True, check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return sorted(p for p in ROOT.rglob("*") if p.is_file())
-    names = [raw.decode("utf-8", "replace") for raw in out.split(b"\0") if raw]
+    names = {raw.decode("utf-8", "replace") for raw in out.split(b"\0") if raw}
     return sorted(p for p in (ROOT / name for name in names) if p.is_file())
 
 
@@ -406,7 +408,10 @@ def _main() -> int:
         for other in LANGUAGES:
             if other != name and other not in text:
                 problems.append(f"{name} does not link to {other} in its language bar")
-    for path in scan_files():
+    scanned = scan_files()
+    if not scanned:
+        problems.append("there is no file to scan for forbidden words: a check that looked at nothing does not pass")
+    for path in scanned:
         if skipped & set(path.relative_to(ROOT).parts) or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         if path.name == "ci_validate.py":

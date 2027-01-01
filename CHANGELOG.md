@@ -6,7 +6,20 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
-- **Documents brought up to date:** the READMEs count the watch app as published, the tests of the repository check and what compares the map; the translated tutorials no longer call the translated guides English; the Spanish fabrication guide addresses the reader as the others do; the server guide says that the phone apps offer the stop only to operators; the reusable workflows are shown pinned by a full commit; the migration, security, glossary and updating pages say what the programs do now.
+- The server guide (eight languages) and the map of the suite say again who the phone apps offer the stop to: every login, except cancelling the job of a plugin machine with no stop route.
+- `suite_contract.py`, `i18n_parity.py` and `workflow_hygiene.py` end with code 2 when they find no repository to look at (or a name that is not there).
+- The workflow of the suite contract fails when a repository of the map cannot be cloned.
+- `ci_validate.py` (number 7) scans the new files that git does not track yet and fails when there is no file to scan.
+- `new_repo.py` escapes the values it puts in JSON and SVG and makes the folder aside, so a failure leaves nothing behind.
+- A fault inside `universal_readme_check.py` fails the check instead of passing it; `--run` says it counts only Python tests.
+- `verify_release.py --all` checks the eighteen programs that publish binaries and prints them; a folder that does not exist is a message.
+- Every shared tool has a number; the lock records it and is not written for new code under an old number; `--check` tells a copy with another number, also with `--only`.
+- `prerelease_check.py` fails when the branch is behind its remote branch.
+- `headers.py` outside a git repository gives a message instead of a traceback.
+- `check_links.py` reads HTML links and pictures, the outer link of a linked picture and anchors.
+- `status_lights.py` tells a manifest without `maturity`; the `.gitattributes` finding of the workflow check names the right file; `make_structure.py` does not accept in the tree a file that git does not hold.
+
+- **Documents brought up to date:** the READMEs count the watch app as published, the tests of the repository check and what compares the map; the translated tutorials no longer call the translated guides English; the Spanish fabrication guide addresses the reader as the others do; the reusable workflows are shown pinned by a full commit; the migration, security, glossary and updating pages say what the programs do now.
 - **The exit code of a release section with fewer than 5 entries is written as 3,** the one `release_notes.py` returns.
 - The issue and pull request templates name the licence file that exists.
 

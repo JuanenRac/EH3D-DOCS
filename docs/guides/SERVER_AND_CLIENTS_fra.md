@@ -41,7 +41,7 @@ Décompressez le paquet de Studio dans un dossier, mettez ce dossier dans `studi
 
 ## 5. Postes : qui peut démarrer une machine
 
-Avec `auth_start_needs_station` activé (par défaut), seule une session ouverte sur un **poste enregistré** démarre, confirme, reprend ou autorise un travail d'une machine qui bouge ; toute autre session est traitée comme un téléphone. Un administrateur enregistre un poste dans la carte Stations de la page Security de Studio (ou avec `POST /api/v1/auth/stations`) ; sa clé, qui commence par `eh3dst_`, n'est montrée qu'une fois. **Toute session peut arrêter une machine**, quels que soient son rôle ou son poste. C'est ce que le serveur accepte : les applications mobiles ne proposent leur bouton d'arrêt qu'aux opérateurs (et administrateurs), un lecteur ne peut donc pas compter sur le téléphone pour arrêter une machine.
+Avec `auth_start_needs_station` activé (par défaut), seule une session ouverte sur un **poste enregistré** démarre, confirme, reprend ou autorise un travail d'une machine qui bouge ; toute autre session est traitée comme un téléphone. Un administrateur enregistre un poste dans la carte Stations de la page Security de Studio (ou avec `POST /api/v1/auth/stations`) ; sa clé, qui commence par `eh3dst_`, n'est montrée qu'une fois. **Toute session peut arrêter une machine**, quels que soient son rôle ou son poste. Les applications mobiles proposent elles aussi l'arrêt à toute session : le bouton qui arrête toutes les machines et l'arrêt d'une machine ou de son travail. La seule exception est une machine d'un greffon sans route d'arrêt propre, dont seul un opérateur peut annuler le travail ; l'application renvoie alors le lecteur à l'arrêt de toutes les machines.
 
 ## 6. Les programmes de l'ordinateur
 
@@ -60,7 +60,7 @@ Les autres programmes (ISOCAM, STENCILCAM, AUTOLEVEL, CAM-DEBUGGER, programmes P
 
 ## 7. Téléphones et écrans tactiles
 
-* **EH3D-ANDROID-CONTROL** : saisissez l'adresse du serveur et le port 18200, puis connectez-vous. Il montre les machines et les travaux, arrête un travail (demandé deux fois, operators), prépare des travaux et répond aux questions. Une version précoce a été installée et essayée sur un téléphone ; aucune version n'a été essayée contre un vrai serveur.
+* **EH3D-ANDROID-CONTROL** : saisissez l'adresse du serveur et le port 18200, puis connectez-vous. Il montre les machines et les travaux, arrête un travail (demandé deux fois), prépare des travaux et répond aux questions. Une version précoce a été installée et essayée sur un téléphone ; aucune version n'a été essayée contre un vrai serveur.
 * **EH3D-IOS-CONTROL** : les mêmes règles, portées ; l'application n'a été ni compilée ni exécutée.
 * **EH3D-NODE-BUNGARD-HMI et EH3D-NODE-HMI-GUI** : des écrans tactiles qui sont des clients du serveur ; leur firmware n'a pas tourné sur un module.
 

@@ -39,7 +39,7 @@ Unpack the Studio package into a folder, set `studio_dir` in `server.cfg` to tha
 
 ## 5. Stations: who may start a machine
 
-With `auth_start_needs_station` on (the default), only a login made at a **registered station** starts, confirms, resumes or authorizes a job of a machine that moves; every other login is treated as a phone. An administrator registers a station in the Stations card of the Security page of Studio (or with `POST /api/v1/auth/stations`); its key, which begins `eh3dst_`, is shown once. **Every login may stop a machine**, whatever its role or station. That is what the server accepts: the phone apps offer their stop button only to operators (and administrators), so a viewer cannot count on the phone to stop a machine.
+With `auth_start_needs_station` on (the default), only a login made at a **registered station** starts, confirms, resumes or authorizes a job of a machine that moves; every other login is treated as a phone. An administrator registers a station in the Stations card of the Security page of Studio (or with `POST /api/v1/auth/stations`); its key, which begins `eh3dst_`, is shown once. **Every login may stop a machine**, whatever its role or station. The phone apps offer the stop to every login too: the button that stops every machine and the stop of a machine or of its job. The one exception is a machine of a plugin with no stop route of its own, whose job only an operator can cancel; the app then sends a viewer to the stop of every machine.
 
 ## 6. Programs of the computer
 
@@ -58,7 +58,7 @@ Other programs (ISOCAM, STENCILCAM, AUTOLEVEL, CAM-DEBUGGER, PHOENIX programs) h
 
 ## 7. Phones and touch screens
 
-* **EH3D-ANDROID-CONTROL**: type the server's address and port 18200 and sign in. It shows the machines and jobs, stops a job (asked twice, operators), prepares jobs and answers questions. An early version was installed and tried on one phone; no version has been tried against a real server.
+* **EH3D-ANDROID-CONTROL**: type the server's address and port 18200 and sign in. It shows the machines and jobs, stops a job (asked twice), prepares jobs and answers questions. An early version was installed and tried on one phone; no version has been tried against a real server.
 * **EH3D-IOS-CONTROL**: the same rules, ported; the app has not been built or run.
 * **EH3D-NODE-BUNGARD-HMI and EH3D-NODE-HMI-GUI**: touch screens that are clients of the server; their firmware has not run on a module.
 

@@ -193,10 +193,10 @@ class VerdictTests(unittest.TestCase):
                 found = urc.run_in_ci(root)
         self.assertEqual(len(found), 1)
 
-    def test_a_fault_of_the_check_never_fails_the_ci(self) -> None:
+    def test_a_fault_of_the_check_fails_the_ci(self) -> None:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.assertEqual(urc.run_in_ci(None), [])   # type: ignore[arg-type]
+            self.assertEqual(len(urc.run_in_ci(None)), 1)   # type: ignore[arg-type]
         self.assertIn("UNIVERSAL_README=ERROR", out.getvalue())
 
     def test_main_prints_the_verdict_for_a_repository(self) -> None:

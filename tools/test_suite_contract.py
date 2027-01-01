@@ -519,5 +519,29 @@ class ClientAndNodeTests(unittest.TestCase):
                 self.assertIn(expected, said)
 
 
+class NothingLookedAtTests(unittest.TestCase):
+    def test_a_workspace_without_a_repository_is_a_wrong_use(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(CONTRACT.main(["--workspace", tmp]), 2)
+
+    def test_a_repository_that_cannot_be_cloned_turns_the_contract_red(self) -> None:
+        import shutil
+        import subprocess
+
+        bash = shutil.which("bash")
+        if not bash or "system32" in bash.lower():
+            self.skipTest("no bash to run the step of the workflow")
+        workflow = (TOOLS.parent / ".github" / "workflows" / "suite-contract.yml").read_text(encoding="utf-8")
+        step = workflow.split("- name: Bring the repositories of the suite")[1].split("- name: Run the checks")[0]
+        script = "\n".join(line.strip() for line in step.split("run: |")[1].splitlines())
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "EH3D-DOCS" / "docs"
+            docs.mkdir(parents=True)
+            (docs / "SUITE_MAP.md").write_text("| [EH3D-GONE](https://github.com/JuanenRac/EH3D-GONE) | Tool |\n", encoding="utf-8")
+            done = subprocess.run([bash, "-eo", "pipefail", "-s"], cwd=tmp, input=("git() { return 128; }\n" + script + "\n").encode("utf-8"), capture_output=True, timeout=60, check=False)
+            self.assertNotEqual(done.returncode, 0, done.stdout)
+            self.assertIn(b"EH3D-GONE", done.stdout + done.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

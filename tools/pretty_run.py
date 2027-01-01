@@ -4,6 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
+# canonical: EH3D-DOCS tools 1
 """A live panel for the build and test scripts: a banner, one line per step with its time, the output of the step folded away (it appears only when the step fails), the number
 of tests that ran, and a summary at the end. Standard library only, so every project can carry a copy.
 

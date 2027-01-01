@@ -93,5 +93,17 @@ class GuidesInEightLanguages(unittest.TestCase):
                     self.assertEqual(wrong, [])
 
 
+class PhoneStopTests(unittest.TestCase):
+    def test_no_guide_says_that_only_an_operator_can_stop_a_machine_from_the_phone(self) -> None:
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        guides = sorted((docs / "guides").glob("SERVER_AND_CLIENTS*.md"))
+        self.assertEqual(len(guides), 8)
+        for guide in guides:
+            bullet = next(line for line in guide.read_text(encoding="utf-8").splitlines() if line.startswith("* **EH3D-ANDROID-CONTROL**"))
+            self.assertNotIn("operator", bullet, guide.name)
+        self.assertNotIn("operators only", (docs / "SUITE_MAP.md").read_text(encoding="utf-8"))
+        self.assertIn("offer the stop to every login too", (docs / "guides" / "SERVER_AND_CLIENTS.md").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -448,5 +448,12 @@ class MaturityTests(unittest.TestCase):
             self.assertEqual(sl.maturity_problems(root, {}), [])
 
 
+class NoMaturityTests(unittest.TestCase):
+    def test_a_manifest_without_maturity_is_a_problem(self) -> None:
+        state = {"manifest": {"evidence": "host-test"}, "items": [], "ci": "unknown"}
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(any("maturity" in line for line in sl.problems_of(Path(tmp), state)))
+
+
 if __name__ == "__main__":
     unittest.main()

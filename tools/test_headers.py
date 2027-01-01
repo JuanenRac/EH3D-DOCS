@@ -148,5 +148,15 @@ class FirstLineTests(unittest.TestCase):
             self.assertEqual((root / "a.ps1").read_bytes(), data)
 
 
+class OutsideGitTests(unittest.TestCase):
+    def test_a_folder_that_is_not_a_repository_is_a_message_and_not_a_traceback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            if subprocess.run(["git", "rev-parse"], cwd=tmp, capture_output=True, timeout=60, check=False).returncode == 0:
+                self.skipTest("the temporary folder is inside a git repository")
+            self.assertEqual(len(h.run_in_ci(Path(tmp))), 1)
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(h.main(["--root", tmp]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

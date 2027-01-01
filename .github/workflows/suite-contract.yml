@@ -30,12 +30,14 @@ jobs:
           python-version: "3.12"
       - name: Bring the repositories of the suite
         run: |
-          # the repositories named in the map of the suite; one that is not published yet is skipped. The clones are whole (no --depth): with a single
+          # the repositories that the map of the suite links are on GitHub: one that cannot be cloned fails the step. The clones are whole (no --depth): with a single
           # commit every line has the same date and the check of the translations never warns. The tags come with them: they are the newest releases.
+          failed=""
           for name in $(grep -o '^| \[EH3D-[A-Z0-9-]*\]' EH3D-DOCS/docs/SUITE_MAP.md | grep -o 'EH3D-[A-Z0-9-]*' | sort -u); do
             [ "$name" = "EH3D-DOCS" ] && continue
-            git clone --quiet "https://github.com/JuanenRac/$name.git" "$name" || echo "not published: $name"
+            git clone --quiet "https://github.com/JuanenRac/$name.git" "$name" || failed="$failed $name"
           done
+          if [ -n "$failed" ]; then echo "could not be cloned:$failed"; exit 1; fi
       - name: Run the checks
         run: |
           # the result of the check is the result of the step: the pipe to tee must not hide it, and the summary is written first

@@ -41,7 +41,7 @@ Entpacken Sie das Studio-Paket in einen Ordner, setzen Sie `studio_dir` in `serv
 
 ## 5. Stationen: wer eine Maschine starten darf
 
-Mit eingeschaltetem `auth_start_needs_station` (Vorgabe) startet, bestätigt, setzt fort oder genehmigt nur eine Anmeldung an einer **registrierten Station** den Auftrag einer Maschine, die sich bewegt; jede andere Anmeldung wird wie ein Telefon behandelt. Ein Administrator registriert eine Station in der Karte Stations der Seite Security in Studio (oder mit `POST /api/v1/auth/stations`); ihr Schlüssel, der mit `eh3dst_` beginnt, wird einmal angezeigt. **Jede Anmeldung darf eine Maschine anhalten**, unabhängig von Rolle oder Station. Das nimmt der Server an: die Handy-Apps bieten ihre Stopptaste nur Bedienern (und Administratoren) an, ein Betrachter kann sich also nicht darauf verlassen, mit dem Handy eine Maschine zu stoppen.
+Mit eingeschaltetem `auth_start_needs_station` (Vorgabe) startet, bestätigt, setzt fort oder genehmigt nur eine Anmeldung an einer **registrierten Station** den Auftrag einer Maschine, die sich bewegt; jede andere Anmeldung wird wie ein Telefon behandelt. Ein Administrator registriert eine Station in der Karte Stations der Seite Security in Studio (oder mit `POST /api/v1/auth/stations`); ihr Schlüssel, der mit `eh3dst_` beginnt, wird einmal angezeigt. **Jede Anmeldung darf eine Maschine anhalten**, unabhängig von Rolle oder Station. Auch die Handy-Apps bieten das Anhalten jeder Anmeldung an: die Taste, die alle Maschinen anhält, und das Anhalten einer Maschine oder ihres Auftrags. Die einzige Ausnahme ist eine Maschine eines Plugins ohne eigenen Stopp-Weg, deren Auftrag nur ein Bediener abbrechen kann; die App verweist einen Betrachter dann auf das Anhalten aller Maschinen.
 
 ## 6. Programme des Rechners
 
@@ -60,7 +60,7 @@ Die anderen Programme (ISOCAM, STENCILCAM, AUTOLEVEL, CAM-DEBUGGER, PHOENIX-Prog
 
 ## 7. Telefone und Touchscreens
 
-* **EH3D-ANDROID-CONTROL**: Geben Sie die Adresse des Servers und den Port 18200 ein und melden Sie sich an. Es zeigt Maschinen und Aufträge, hält einen Auftrag an (zweimal nachgefragt, operators), bereitet Aufträge vor und beantwortet Fragen. Eine frühe Version wurde auf einem Telefon installiert und ausprobiert; keine Version wurde gegen einen echten Server ausprobiert.
+* **EH3D-ANDROID-CONTROL**: Geben Sie die Adresse des Servers und den Port 18200 ein und melden Sie sich an. Es zeigt Maschinen und Aufträge, hält einen Auftrag an (zweimal nachgefragt), bereitet Aufträge vor und beantwortet Fragen. Eine frühe Version wurde auf einem Telefon installiert und ausprobiert; keine Version wurde gegen einen echten Server ausprobiert.
 * **EH3D-IOS-CONTROL**: dieselben Regeln, portiert; die App wurde weder gebaut noch ausgeführt.
 * **EH3D-NODE-BUNGARD-HMI und EH3D-NODE-HMI-GUI**: Touchscreens, die Clients des Servers sind; ihre Firmware ist auf keinem Modul gelaufen.
 
