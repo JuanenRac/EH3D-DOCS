@@ -41,7 +41,7 @@ Descompacte o pacote do Studio numa pasta, defina `studio_dir` em `server.cfg` c
 
 ## 5. Postos: quem pode arrancar uma máquina
 
-Com `auth_start_needs_station` ligado (a predefinição), só uma sessão iniciada num **posto registado** arranca, confirma, retoma ou autoriza um trabalho de uma máquina que se move; qualquer outra sessão é tratada como um telemóvel. Um administrador regista um posto no cartão Stations da página Security do Studio (ou com `POST /api/v1/auth/stations`); a sua chave, que começa por `eh3dst_`, é mostrada uma só vez. **Qualquer sessão pode parar uma máquina**, seja qual for a sua função ou posto.
+Com `auth_start_needs_station` ligado (a predefinição), só uma sessão iniciada num **posto registado** arranca, confirma, retoma ou autoriza um trabalho de uma máquina que se move; qualquer outra sessão é tratada como um telemóvel. Um administrador regista um posto no cartão Stations da página Security do Studio (ou com `POST /api/v1/auth/stations`); a sua chave, que começa por `eh3dst_`, é mostrada uma só vez. **Qualquer sessão pode parar uma máquina**, seja qual for a sua função ou posto. É isso que o servidor aceita: as aplicações de telemóvel só oferecem o botão de paragem aos operadores (e administradores), por isso um visualizador não pode contar com o telemóvel para parar uma máquina.
 
 ## 6. Programas do computador
 

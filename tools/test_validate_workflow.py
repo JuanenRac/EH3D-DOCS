@@ -63,8 +63,8 @@ class ReusableWorkflowTests(unittest.TestCase):
         for name in inputs(self.text):
             self.assertIn(f"inputs.{name}", self.text, name)
 
-    def test_the_guide_shows_how_to_call_it_with_a_tag(self) -> None:
-        self.assertIn("uses: JuanenRac/EH3D-DOCS/.github/workflows/validate.yml@<tag>", self.guide)
+    def test_the_guide_shows_how_to_call_it_by_a_full_commit(self) -> None:
+        self.assertIn("uses: JuanenRac/EH3D-DOCS/.github/workflows/validate.yml@<full commit>  # vX.Y.Z", self.guide)
 
     def test_the_ci_of_this_repository_calls_the_reusable_workflow_with_all_its_checks(self) -> None:
         ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")

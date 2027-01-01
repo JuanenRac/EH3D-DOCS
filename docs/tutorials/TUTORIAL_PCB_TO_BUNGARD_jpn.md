@@ -8,7 +8,7 @@
 
 ## 始める前に
 
-* パッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_jpn.md)（英語）。展開したフォルダーから実行するか、フルパスを指定します。Windows PowerShell では現在のフォルダーのプログラムを `.\name` と書きます。
+* パッケージをダウンロードして検証します: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_jpn.md)。展開したフォルダーから実行するか、フルパスを指定します。Windows PowerShell では現在のフォルダーのプログラムを `.\name` と書きます。
 * サンプル基板は EH3D-PHOENIX-PCB リポジトリの `examples/tutorials/kicad/demo.kicad_pcb`、ルールファイルは `examples/tutorials/rules_relaxed.json` です。どちらも配布パッケージには含まれないので、リポジトリから取得してください。以下のコマンドは作業フォルダーにある前提です。
 
 ## 1. 基板を検査して製造ファイルを書き出す

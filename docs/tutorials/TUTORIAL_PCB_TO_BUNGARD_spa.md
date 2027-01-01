@@ -8,7 +8,7 @@ Lleva una placa pequeña (30 mm por 20 mm, dos resistencias, una vía) desde el 
 
 ## Antes de empezar
 
-* Descargue los paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_spa.md) (en inglés). Ejecute cada programa desde la carpeta donde lo descomprimió o dé la ruta completa. En Windows PowerShell un programa de la carpeta actual se escribe `.\nombre`.
+* Descargue los paquetes y compruébelos: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_spa.md). Ejecute cada programa desde la carpeta donde lo descomprimió o dé la ruta completa. En Windows PowerShell un programa de la carpeta actual se escribe `.\nombre`.
 * La placa de ejemplo es `examples/tutorials/kicad/demo.kicad_pcb` del repositorio EH3D-PHOENIX-PCB, con el archivo de reglas `examples/tutorials/rules_relaxed.json`. No van dentro del paquete publicado: cójalos del repositorio. Las órdenes suponen que están en la carpeta de trabajo.
 
 ## 1. Comprobar la placa y escribir los archivos de fabricación

@@ -29,7 +29,7 @@ The names as they are today, one line each. The word that each program of the su
 | EH3D-DRILLPRO, EH3D-ROUTEPRO | The classic screens of the drilling and the routing programs of the Bungard CCD machines, in Rust. |
 | EH3D-BUNGARD-GUI | The modern interface of the Bungard machines. |
 | EH3D-PHOENIX-CNC | Machine control: position, jog, zeros, a G-code program with pause and stop, over a simulated controller or a serial link to a GRBL controller. |
-| EH3D-PHOENIX-LASER | Laser engraving from an image. |
+| EH3D-PHOENIX-LASER | Laser engraving and cutting from images and drawings. |
 | EH3D-PHOENIX-PNP | Pick and place assembly of printed boards. |
 | EH3D-PHOENIX-3DP | Slicing for 3D printing. |
 | EH3D-PHOENIX-PCB | The environment of electronic design: schematic, board, rules, simulation, manufacturing export. The main project of the PHOENIX family. |

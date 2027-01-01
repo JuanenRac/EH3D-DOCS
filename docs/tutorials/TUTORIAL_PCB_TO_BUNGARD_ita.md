@@ -8,7 +8,7 @@ Porta una piccola scheda (30 mm per 20 mm, due resistenze, un via) dal file di p
 
 ## Prima di cominciare
 
-* Scarica i pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_ita.md) (in inglese). Avvia ogni programma dalla cartella in cui l'hai decompresso o indica il percorso completo. In Windows PowerShell un programma nella cartella corrente si scrive `.\nome`.
+* Scarica i pacchetti e controllali: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_ita.md). Avvia ogni programma dalla cartella in cui l'hai decompresso o indica il percorso completo. In Windows PowerShell un programma nella cartella corrente si scrive `.\nome`.
 * La scheda di esempio è `examples/tutorials/kicad/demo.kicad_pcb` del repository EH3D-PHOENIX-PCB, con il file di regole `examples/tutorials/rules_relaxed.json`. Non sono nel pacchetto pubblicato: prendili dal repository. I comandi presumono che siano nella cartella di lavoro.
 
 ## 1. Controllare la scheda e scrivere i file di produzione

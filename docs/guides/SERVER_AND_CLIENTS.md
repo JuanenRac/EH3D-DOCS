@@ -39,7 +39,7 @@ Unpack the Studio package into a folder, set `studio_dir` in `server.cfg` to tha
 
 ## 5. Stations: who may start a machine
 
-With `auth_start_needs_station` on (the default), only a login made at a **registered station** starts, confirms, resumes or authorizes a job of a machine that moves; every other login is treated as a phone. An administrator registers a station in the Stations card of the Security page of Studio (or with `POST /api/v1/auth/stations`); its key, which begins `eh3dst_`, is shown once. **Every login may stop a machine**, whatever its role or station.
+With `auth_start_needs_station` on (the default), only a login made at a **registered station** starts, confirms, resumes or authorizes a job of a machine that moves; every other login is treated as a phone. An administrator registers a station in the Stations card of the Security page of Studio (or with `POST /api/v1/auth/stations`); its key, which begins `eh3dst_`, is shown once. **Every login may stop a machine**, whatever its role or station. That is what the server accepts: the phone apps offer their stop button only to operators (and administrators), so a viewer cannot count on the phone to stop a machine.
 
 ## 6. Programs of the computer
 

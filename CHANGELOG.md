@@ -6,6 +6,12 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Documents brought up to date:** the READMEs count the watch app as published, the tests of the repository check and what compares the map; the translated tutorials no longer call the translated guides English; the Spanish fabrication guide addresses the reader as the others do; the server guide says that the phone apps offer the stop only to operators; the reusable workflows are shown pinned by a full commit; the migration, security, glossary and updating pages say what the programs do now.
+- **The exit code of a release section with fewer than 5 entries is written as 3,** the one `release_notes.py` returns.
+- The issue and pull request templates name the licence file that exists.
+
+### Fixed
+
 - **A check can no longer accept the findings it is looking for** (`tools/workflow_hygiene.py`): `--check` together with `--write-baseline` is a wrong use (exit code 2), a baseline is written for one repository only (`--root` a repository, or `--repo`), and the number of findings it silences is printed.
 - **The guide of nodes and safety tells of the physical stop input of the Bungard node** (`docs/guides/NODES_AND_SAFETY.md`, eight languages): it said there was none. There is one, turned off from the factory; the guide says how to turn it on, wire it and try it, and that it does not replace the stop circuit of the machine.
 - **The board guide no longer leads to compensating the cutter of the outline twice** (`docs/guides/WORKFLOW_PCB.md`, eight languages): with the plot of `eh3d-isocam route`, `cutter_mm` is left out of the machine file.

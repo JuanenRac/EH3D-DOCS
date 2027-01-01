@@ -48,7 +48,7 @@ permissions:
 
 jobs:
   validate:
-    uses: JuanenRac/EH3D-DOCS/.github/workflows/validate.yml@<tag>
+    uses: JuanenRac/EH3D-DOCS/.github/workflows/validate.yml@<full commit>  # vX.Y.Z
     with:
       check-links: true
       run-tool-tests: true
@@ -61,7 +61,7 @@ jobs:
       # the repository's own steps: cargo fmt, clippy, test; npm; gradle
 ```
 
-Replace `<tag>` with a tag or a commit SHA of this repository. A tag moves only when someone moves it, so a repository that wants a change to arrive only when it chooses should name a tag; a repository that wants every change at once could name `main`, but then a change here can turn the CI of every repository red at once, so use a tag.
+Replace `<full commit>` with the full commit of a release of this repository and write its tag in the comment. A tag can be moved and a branch moves by itself; a commit does not, so a change arrives only when the repository chooses it.
 
 ## Skipping an expensive job: `changed-paths.yml`
 
@@ -82,7 +82,7 @@ When it cannot find what the change is compared with (a push of several commits 
 ```yaml
 jobs:
   changes:
-    uses: JuanenRac/EH3D-DOCS/.github/workflows/changed-paths.yml@<tag>
+    uses: JuanenRac/EH3D-DOCS/.github/workflows/changed-paths.yml@<full commit>  # vX.Y.Z
     with:
       label: full-ci
       paths: |

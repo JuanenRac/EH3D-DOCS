@@ -12,7 +12,7 @@ VERSION is the one of the manifest when it is not given. Without options it prin
 and then the notes (the section of that version of CHANGELOG.md), which is what `gh release create --notes-file` takes.
 --check publishes nothing and prints nothing but the verdict: it fails (exit 1) when the CHANGELOG has no section for the
 version of the manifest or when [Unreleased] still holds entries that were not promoted; a section with fewer than
-5 entries is only a warning (exit 2), and --allow-short accepts it (exit 0)."""
+5 entries is only a warning (exit 3), and --allow-short accepts it (exit 0)."""
 from __future__ import annotations
 
 import argparse
@@ -45,7 +45,7 @@ def release_text(root: Path, version: str | None = None) -> tuple[str, str, str,
 
 
 def check(root: Path) -> tuple[int, list[str]]:
-    """The verdict for the version of the manifest: (0 fine | 1 error | 2 only a warning, lines)."""
+    """The verdict for the version of the manifest: (0 fine | 1 error | 3 only a warning, lines)."""
     repo = vp.Repo(root)
     version = vp.manifest_version(repo)
     text = repo.read("CHANGELOG.md")

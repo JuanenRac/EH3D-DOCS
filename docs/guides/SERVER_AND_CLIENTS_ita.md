@@ -41,7 +41,7 @@ Decomprimete il pacchetto di Studio in una cartella, impostate `studio_dir` in `
 
 ## 5. Postazioni: chi può avviare una macchina
 
-Con `auth_start_needs_station` attivo (predefinito), solo un accesso fatto da una **postazione registrata** avvia, conferma, riprende o autorizza un lavoro di una macchina che si muove; ogni altro accesso è trattato come un telefono. Un amministratore registra una postazione nella scheda Stations della pagina Security di Studio (o con `POST /api/v1/auth/stations`); la sua chiave, che inizia con `eh3dst_`, viene mostrata una sola volta. **Ogni accesso può fermare una macchina**, qualunque sia il suo ruolo o la sua postazione.
+Con `auth_start_needs_station` attivo (predefinito), solo un accesso fatto da una **postazione registrata** avvia, conferma, riprende o autorizza un lavoro di una macchina che si muove; ogni altro accesso è trattato come un telefono. Un amministratore registra una postazione nella scheda Stations della pagina Security di Studio (o con `POST /api/v1/auth/stations`); la sua chiave, che inizia con `eh3dst_`, viene mostrata una sola volta. **Ogni accesso può fermare una macchina**, qualunque sia il suo ruolo o la sua postazione. Questo è ciò che il server accetta: le app per telefono offrono il pulsante di arresto solo agli operatori (e amministratori), quindi un osservatore non può contare sul telefono per fermare una macchina.
 
 ## 6. Programmi del computer
 

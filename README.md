@@ -24,7 +24,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Honesty check - what actually runs today:** documents and the tools of the suite, which run on a computer and nowhere else (the repository check and the drawers of the pictures that every repository carries, the contract between the repositories, the scripts that raise a version and prepare a release, the script that sets up a workspace and the one that makes a new repository). The suite is at its first steps: forty-one repositories are published (the libraries, the Bungard programs, the server and Studio, the nodes and touch screens, the phone apps, the CAM and utility programs, the updaters, this one and nine early libraries and tools of the electronic design project, each with a first release and early code) and three are only planned (the pendant for small touch screens, the adapter to HYDRA-UMC and the watch app, which has only its README so far). Everything published has been tested on a computer, and the interfaces speak the eight languages of the suite; of the whole suite only the serial protocol of EH3D-DRILLPRO has moved a real machine (the reference run and the moves of each axis on one Bungard CCD MTC), and no whole job has run on a machine yet. 14 tests cover the repository check.
+**Honesty check - what actually runs today:** documents and the tools of the suite, which run on a computer and nowhere else (the repository check and the drawers of the pictures that every repository carries, the contract between the repositories, the scripts that raise a version and prepare a release, the script that sets up a workspace and the one that makes a new repository). The suite is at its first steps: forty-two repositories are published (the libraries, the Bungard programs, the server and Studio, the nodes and touch screens, the phone apps, the CAM and utility programs, the updaters, this one, the watch app and nine early libraries and tools of the electronic design project, each with a first release and early code) and two are only planned (the pendant for small touch screens and the adapter to HYDRA-UMC). Everything published has been tested on a computer, and the interfaces speak the eight languages of the suite; of the whole suite only the serial protocol of EH3D-DRILLPRO has moved a real machine (the reference run and the moves of each axis on one Bungard CCD MTC), and no whole job has run on a machine yet. 68 tests cover the repository check.
 
 ---
 
@@ -55,7 +55,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Suite contract | 🟡 | The contract between the repositories reads every manifest with the parser of the Updater and warns about drift (ports, README languages, shared tools, issue forms); it is run by hand, on a computer or by starting its workflow: a map behind a published release makes it fail, the rest are warnings, and the repositories it names are brought up to date one by one. |
 | Version and release tools | 🟠 | The scripts that raise a version, write the notes and check a release, and the reusable validation workflow, are tested on toy repositories; no repository has published a release with them yet. |
 | Workspace and new repositories | 🟠 | The scripts that list and clone what a repository needs and that make a new repository are tested on toy repositories in a temporary folder; neither has set up a real workspace or created a real repository yet. |
-| Map and capability matrix | 🟡 | The suite map, the architecture notes and the capability matrix cover the forty-four repositories: the forty-one published ones with the release of each (nine of them early libraries and tools with code and tests) and three planned ones (a written scope and no code); they are written by hand and can fall behind the repositories. |
+| Map and capability matrix | 🟡 | The suite map, the architecture notes and the capability matrix cover the forty-four repositories: the forty-two published ones with the release of each (nine of them early libraries and tools with code and tests) and two planned ones (a written scope and no code); they are written by hand and can fall behind the repositories. |
 | Real hardware | 🟡 | Not applicable: documentation, nothing here runs on hardware. |
 | Documentation | 🟡 | README in eight languages, checked against the manifest and the changelog on every change. |
 
@@ -207,7 +207,7 @@ EH3D-DOCS/
 
 **Known limits today**
 
-* The map, the architecture notes and the capability matrix are written by hand; nothing checks them against the manifests of the repositories, so they can fall behind.
+* The map, the architecture notes and the capability matrix are written by hand; `tools/suite_contract.py`, run by hand, compares the versions of the map with the repositories; nothing checks the rest of the words, so they can fall behind.
 * Only the published repositories are described in detail; the programs that have started and the planned ones are a line of the map each, marked as such.
 * The documents have no test of their own beyond the repository check and the link check.
 * The release, workspace and new-repository scripts have been tried on toy repositories only; none has been used for a real release or to create a real repository yet.

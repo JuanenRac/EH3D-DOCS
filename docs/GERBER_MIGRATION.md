@@ -22,7 +22,7 @@ The suite once read the same Gerber and Excellon files with several readers: the
 |---|---|
 | EH3D-ISOCAM, EH3D-STENCILCAM | already read with the reader of EH3D-CORE-LIBS |
 | EH3D-PHOENIX-PCB | an adapter reads a file with both readers and compares them; the old reader is still there |
-| EH3D-GERBERVIEWER | not moved yet |
+| EH3D-GERBERVIEWER | already reads with the reader of EH3D-CORE-LIBS |
 | The Bungard formats crate (EH3D-DRILLPRO, EH3D-ROUTEPRO, EH3D-BUNGARD-GUI) | stays as it is for the machine's own units and DOS files; its Gerber and Excellon input is to come from the reader of CORE-LIBS through an adapter |
 
 ## Rules that do not move
