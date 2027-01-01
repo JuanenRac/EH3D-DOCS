@@ -8,7 +8,7 @@ Sie bringen eine kleine Platine (30 mm mal 20 mm, zwei Widerstände, eine Durchk
 
 ## Vorbereitung
 
-* Laden Sie die Pakete herunter und prüfen Sie sie: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_deu.md) (englisch). Starten Sie jedes Programm aus dem entpackten Ordner oder geben Sie den vollen Pfad an. In Windows PowerShell schreibt man ein Programm im aktuellen Ordner als `.\name`.
+* Laden Sie die Pakete herunter und prüfen Sie sie: [INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_deu.md). Starten Sie jedes Programm aus dem entpackten Ordner oder geben Sie den vollen Pfad an. In Windows PowerShell schreibt man ein Programm im aktuellen Ordner als `.\name`.
 * Die Beispielplatine ist `examples/tutorials/kicad/demo.kicad_pcb` im Repository EH3D-PHOENIX-PCB, mit der Regeldatei `examples/tutorials/rules_relaxed.json`. Beide sind nicht im Release-Paket: holen Sie sie aus dem Repository. Die Befehle setzen voraus, dass sie im Arbeitsordner liegen.
 
 ## 1. Platine prüfen und Fertigungsdateien schreiben

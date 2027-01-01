@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Documents brought up to date:** the READMEs count the watch app as published, the tests of the repository check and what compares the map; the translated tutorials no longer call the translated guides English; the Spanish fabrication guide addresses the reader as the others do; the server guide says that the phone apps offer the stop only to operators; the reusable workflows are shown pinned by a full commit; the migration, security, glossary and updating pages say what the programs do now.
+- **The exit code of a release section with fewer than 5 entries is written as 3,** the one `release_notes.py` returns.
+- The issue and pull request templates name the licence file that exists.
+
 ## [0.2.3] - Safer shared tools and guides that match the suite
 
 ### Fixed

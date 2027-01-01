@@ -4,7 +4,7 @@
 
 Un proyecto `.eh3d` puede llevar lo que otra persona necesita para fabricar el producto, y traer de vuelta lo fabricado. Esta guía dice qué entra, quién puede verlo y qué sale. El trabajo con todas las órdenes está en el [tutorial](../tutorials/TUTORIAL_FABRICATION_spa.md), con un ejemplo inventado.
 
-**Probado solo en ordenadores.** No ha participado ninguna fábrica, montador, programador de chips ni instrumento, y no ha vuelto ningún lote real. El formato es la versión 1.1 de [EH3D-SPEC](https://github.com/JuanenRac/EH3D-SPEC). Los programas descritos aquí pueden ser más nuevos que su última release: mira el CHANGELOG de cada uno.
+**Probado solo en ordenadores.** No ha participado ninguna fábrica, montador, programador de chips ni instrumento, y no ha vuelto ningún lote real. El formato es la versión 1.1 de [EH3D-SPEC](https://github.com/JuanenRac/EH3D-SPEC). Los programas descritos aquí pueden ser más nuevos que su última release: mire el CHANGELOG de cada uno.
 
 ## Las ramas
 
@@ -45,26 +45,26 @@ Un token necesita además los permisos `projects:read` o `projects:write`, y la 
 ## Fuentes, secretos y licencias
 
 * **Fuentes** son `code`, el diseño de `cad` y los originales importados bajo `origin/`. Solo salen con el perfil `developer`, o cuando una persona las marca a mano para esa exportación.
-* **Secretos:** se rechazan al escribir una rama y al hacer un paquete: claves privadas, contraseñas y tokens guardados. Una comprobación de nombres y texto no encuentra todos los secretos; mira la lista de archivos antes de enviarlo.
-* **Licencias:** `firmware` no puede salir sin su inventario. Un componente copyleft o de licencia desconocida se nombra en un aviso. El programa no decide si tienes que ofrecer las fuentes.
-* **Cifrado:** los nombres, tamaños y la lista de ramas siguen legibles. Envía la contraseña por otra vía que el archivo. El servidor no cifra `common`, `firmware` ni `production`.
-* **Datos personales:** no se admiten en `production`: operarios y puestos son códigos. Una nota es texto libre, así que lee las que recibas.
+* **Secretos:** se rechazan al escribir una rama y al hacer un paquete: claves privadas, contraseñas y tokens guardados. Una comprobación de nombres y texto no encuentra todos los secretos; mire la lista de archivos antes de enviarlo.
+* **Licencias:** `firmware` no puede salir sin su inventario. Un componente copyleft o de licencia desconocida se nombra en un aviso. El programa no decide si usted tiene que ofrecer las fuentes.
+* **Cifrado:** los nombres, tamaños y la lista de ramas siguen legibles. Envíe la contraseña por otra vía que el archivo. El servidor no cifra `common`, `firmware` ni `production`.
+* **Datos personales:** no se admiten en `production`: operarios y puestos son códigos. Una nota es texto libre, así que lea las que reciba.
 
 ## El paquete para la fábrica
 
 | Perfil | Ramas que toma |
 |---|---|
-| `pcb-fab` | `manufacturing`, y `pcb` si la añades |
-| `assembly` | `manufacturing`, `pnp`, `assembly`, y `pcb` si la añades |
+| `pcb-fab` | `manufacturing`, y `pcb` si la añade |
+| `assembly` | `manufacturing`, `pnp`, `assembly`, y `pcb` si la añade |
 | `ems` | `manufacturing`, `pcb`, `pnp`, `assembly`, `3dp`, `cnc`, `laser`, `firmware`, `test`, `product` |
 | `developer` | todas las ramas, fuentes incluidas |
 | `return` | solo `production` (lo que devuelve la fábrica) |
 
-Un perfil toma solo las ramas que tiene el proyecto. El paquete es un archivo nuevo; el proyecto no cambia. Se muestra antes de escribirlo y se firma con la clave Ed25519 del propietario, en su ordenador. La clave secreta nunca se envía al servidor y el navegador nunca la pide. Entrega a la fábrica la clave pública (el archivo `.pub`) por una vía distinta del paquete.
+Un perfil toma solo las ramas que tiene el proyecto. El paquete es un archivo nuevo; el proyecto no cambia. Se muestra antes de escribirlo y se firma con la clave Ed25519 del propietario, en su ordenador. La clave secreta nunca se envía al servidor y el navegador nunca la pide. Entregue a la fábrica la clave pública (el archivo `.pub`) por una vía distinta del paquete.
 
 ## Lotes y resultados
 
-La fábrica devuelve un archivo por lote, firmado con su propia clave. El propietario lo importa: un lote de otro proyecto se rechaza, una devolución sin firma que verifique con la clave que das se rechaza, y un lote que ya está con otro contenido solo se sustituye si lo dices. Importar quita la firma del proyecto: vuelve a firmarlo.
+La fábrica devuelve un archivo por lote, firmado con su propia clave. El propietario lo importa: un lote de otro proyecto se rechaza, una devolución sin firma que verifique con la clave que usted da se rechaza, y un lote que ya está con otro contenido solo se sustituye si usted lo indica. Importar quita la firma del proyecto: vuelva a firmarlo.
 
 ## Lo que no hace
 

@@ -41,7 +41,7 @@ Décompressez le paquet de Studio dans un dossier, mettez ce dossier dans `studi
 
 ## 5. Postes : qui peut démarrer une machine
 
-Avec `auth_start_needs_station` activé (par défaut), seule une session ouverte sur un **poste enregistré** démarre, confirme, reprend ou autorise un travail d'une machine qui bouge ; toute autre session est traitée comme un téléphone. Un administrateur enregistre un poste dans la carte Stations de la page Security de Studio (ou avec `POST /api/v1/auth/stations`) ; sa clé, qui commence par `eh3dst_`, n'est montrée qu'une fois. **Toute session peut arrêter une machine**, quels que soient son rôle ou son poste.
+Avec `auth_start_needs_station` activé (par défaut), seule une session ouverte sur un **poste enregistré** démarre, confirme, reprend ou autorise un travail d'une machine qui bouge ; toute autre session est traitée comme un téléphone. Un administrateur enregistre un poste dans la carte Stations de la page Security de Studio (ou avec `POST /api/v1/auth/stations`) ; sa clé, qui commence par `eh3dst_`, n'est montrée qu'une fois. **Toute session peut arrêter une machine**, quels que soient son rôle ou son poste. C'est ce que le serveur accepte : les applications mobiles ne proposent leur bouton d'arrêt qu'aux opérateurs (et administrateurs), un lecteur ne peut donc pas compter sur le téléphone pour arrêter une machine.
 
 ## 6. Les programmes de l'ordinateur
 

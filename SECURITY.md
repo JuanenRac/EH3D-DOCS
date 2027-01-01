@@ -1,6 +1,6 @@
 # Security policy
 
-This repository holds documentation and two small checks; it installs nothing and runs nothing on a machine. A document that tells somebody to do something unsafe (for example to run a program on a machine without its limits) is a defect: please report it.
+This repository holds documentation and the tools of the suite (checks, drawers of pictures and the scripts of versions and releases). Nothing here runs on a machine; some of the tools write into other repositories of the workspace when a person runs them. A document that tells somebody to do something unsafe (for example to run a program on a machine without its limits) is a defect: please report it.
 
 ## Reporting a problem
 

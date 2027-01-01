@@ -41,7 +41,7 @@ curl -X POST http://127.0.0.1:18200/api/v1/setup -H "content-type: application/j
 
 ## 5. 工作站：谁能启动机器
 
-当 `auth_start_needs_station` 开启（默认）时，只有在**已注册工作站**上进行的登录才能启动、确认、恢复或授权会运动的机器的作业；其他任何登录都按手机对待。管理员在 Studio 的 Security 页面的 Stations 卡片中注册工作站（或用 `POST /api/v1/auth/stations`）；其以 `eh3dst_` 开头的密钥只显示一次。**任何登录都可以停止机器**，无论角色或工作站。
+当 `auth_start_needs_station` 开启（默认）时，只有在**已注册工作站**上进行的登录才能启动、确认、恢复或授权会运动的机器的作业；其他任何登录都按手机对待。管理员在 Studio 的 Security 页面的 Stations 卡片中注册工作站（或用 `POST /api/v1/auth/stations`）；其以 `eh3dst_` 开头的密钥只显示一次。**任何登录都可以停止机器**，无论角色或工作站。这是服务器接受的范围：手机应用只向操作员（和管理员）提供停止按钮，因此查看者不能指望用手机停止机器。
 
 ## 6. 电脑上的程序
 

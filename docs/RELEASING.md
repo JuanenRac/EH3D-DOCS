@@ -43,7 +43,7 @@ Every number of the version goes from 0 to 9 and carries to the one before it: `
    python tools/release_notes.py EH3D-SERVER --title
    ```
 
-   `--check` fails when the CHANGELOG has no section for the version of the manifest or `[Unreleased]` still holds entries. Fewer than 5 entries exits with 2 and a warning (`--allow-short` accepts it). Then publish with `gh release create vX.Y.Z --title "<the title>" --notes-file notes.md <files>`; the scripts do not publish.
+   `--check` fails when the CHANGELOG has no section for the version of the manifest or `[Unreleased]` still holds entries. Fewer than 5 entries exits with 3 and a warning (`--allow-short` accepts it). Then publish with `gh release create vX.Y.Z --title "<the title>" --notes-file notes.md <files>`; the scripts do not publish.
 
 ## The packages of the services, and signing them
 
@@ -75,7 +75,7 @@ The workflow `release-binaries.yml` of every desktop program publishes each file
 
 ## When to publish
 
-A release is meant to hold **at least 5 entries** under `[Unreleased]`; `release_notes.py --check` exits with 2 when there are fewer, and `--allow-short` accepts it for an emergency. Raise the version by batches, not for each change: the odometer carries (`0.0.9` becomes `0.1.0`), and every release is a GitHub release with its notes, not only a tag. The documents (README files in eight languages, the changelog, the counts of tests and the status table) are brought up to date in the same step as the version.
+A release is meant to hold **at least 5 entries** under `[Unreleased]`; `release_notes.py --check` exits with 3 when there are fewer, and `--allow-short` accepts it for an emergency. Raise the version by batches, not for each change: the odometer carries (`0.0.9` becomes `0.1.0`), and every release is a GitHub release with its notes, not only a tag. The documents (README files in eight languages, the changelog, the counts of tests and the status table) are brought up to date in the same step as the version.
 
 ## Other reports
 

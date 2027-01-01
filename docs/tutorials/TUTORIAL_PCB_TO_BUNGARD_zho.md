@@ -8,7 +8,7 @@
 
 ## 开始之前
 
-* 下载安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_zho.md)（英文）。在解压目录中运行程序，或给出完整路径。在 Windows PowerShell 中，当前目录下的程序写作 `.\name`。
+* 下载安装包并校验：[INSTALL_AND_VERIFY.md](../guides/INSTALL_AND_VERIFY_zho.md)。在解压目录中运行程序，或给出完整路径。在 Windows PowerShell 中，当前目录下的程序写作 `.\name`。
 * 示例电路板是 EH3D-PHOENIX-PCB 仓库中的 `examples/tutorials/kicad/demo.kicad_pcb`，规则文件是 `examples/tutorials/rules_relaxed.json`。两者都不在发布包里，请从仓库获取。下面的命令假定它们在工作目录中。
 
 ## 1. 检查电路板并输出制造文件

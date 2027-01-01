@@ -41,7 +41,7 @@ Entpacken Sie das Studio-Paket in einen Ordner, setzen Sie `studio_dir` in `serv
 
 ## 5. Stationen: wer eine Maschine starten darf
 
-Mit eingeschaltetem `auth_start_needs_station` (Vorgabe) startet, bestätigt, setzt fort oder genehmigt nur eine Anmeldung an einer **registrierten Station** den Auftrag einer Maschine, die sich bewegt; jede andere Anmeldung wird wie ein Telefon behandelt. Ein Administrator registriert eine Station in der Karte Stations der Seite Security in Studio (oder mit `POST /api/v1/auth/stations`); ihr Schlüssel, der mit `eh3dst_` beginnt, wird einmal angezeigt. **Jede Anmeldung darf eine Maschine anhalten**, unabhängig von Rolle oder Station.
+Mit eingeschaltetem `auth_start_needs_station` (Vorgabe) startet, bestätigt, setzt fort oder genehmigt nur eine Anmeldung an einer **registrierten Station** den Auftrag einer Maschine, die sich bewegt; jede andere Anmeldung wird wie ein Telefon behandelt. Ein Administrator registriert eine Station in der Karte Stations der Seite Security in Studio (oder mit `POST /api/v1/auth/stations`); ihr Schlüssel, der mit `eh3dst_` beginnt, wird einmal angezeigt. **Jede Anmeldung darf eine Maschine anhalten**, unabhängig von Rolle oder Station. Das nimmt der Server an: die Handy-Apps bieten ihre Stopptaste nur Bedienern (und Administratoren) an, ein Betrachter kann sich also nicht darauf verlassen, mit dem Handy eine Maschine zu stoppen.
 
 ## 6. Programme des Rechners
 

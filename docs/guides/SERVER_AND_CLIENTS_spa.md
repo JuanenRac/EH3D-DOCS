@@ -41,7 +41,7 @@ Descomprima el paquete de Studio en una carpeta, ponga `studio_dir` en `server.c
 
 ## 5. Puestos: quién puede arrancar una máquina
 
-Con `auth_start_needs_station` activado (por defecto), solo una sesión iniciada en un **puesto registrado** arranca, confirma, reanuda o autoriza un trabajo de una máquina que se mueve; cualquier otra sesión se trata como un teléfono. Un administrador registra un puesto en la tarjeta Stations de la página Security de Studio (o con `POST /api/v1/auth/stations`); su clave, que empieza por `eh3dst_`, se muestra una sola vez. **Cualquier sesión puede parar una máquina**, sea cual sea su rol o su puesto.
+Con `auth_start_needs_station` activado (por defecto), solo una sesión iniciada en un **puesto registrado** arranca, confirma, reanuda o autoriza un trabajo de una máquina que se mueve; cualquier otra sesión se trata como un teléfono. Un administrador registra un puesto en la tarjeta Stations de la página Security de Studio (o con `POST /api/v1/auth/stations`); su clave, que empieza por `eh3dst_`, se muestra una sola vez. **Cualquier sesión puede parar una máquina**, sea cual sea su rol o su puesto. Eso es lo que acepta el servidor: las apps del móvil solo ofrecen su botón de parada a los operadores (y administradores), así que un visor no puede contar con el móvil para parar una máquina.
 
 ## 6. Programas del ordenador
 
