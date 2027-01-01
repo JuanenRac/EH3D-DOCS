@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 - **The exit code of a release section with fewer than 5 entries is written as 3,** the one `release_notes.py` returns.
 - The issue and pull request templates name the licence file that exists.
 
+## [0.2.3] - Safer shared tools and guides that match the suite
+
 ### Fixed
 
 - **A check can no longer accept the findings it is looking for** (`tools/workflow_hygiene.py`): `--check` together with `--write-baseline` is a wrong use (exit code 2), a baseline is written for one repository only (`--root` a repository, or `--repo`), and the number of findings it silences is printed.
