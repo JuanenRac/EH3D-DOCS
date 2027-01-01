@@ -139,7 +139,7 @@ class CanonicalTests(unittest.TestCase):
         out = subprocess.run([sys.executable, "-I", str(TOOLS / "ci_validate.py")], capture_output=True, text=True, cwd=TOOLS.parent).stdout.strip().splitlines()[-1]
         self.assertRegex(out, r"^CI_VALIDATION=PASS project=EH3D-DOCS version=\d+(\.\d+){2,3} tools=" + VALIDATE.TOOLS_VERSION + "$")
 
-    def test_the_scan_for_forbidden_words_reads_only_the_files_git_tracks(self):
+    def test_the_scan_for_forbidden_words_reads_what_a_commit_can_carry(self):
         import subprocess
 
         with tempfile.TemporaryDirectory() as folder:
@@ -154,7 +154,9 @@ class CanonicalTests(unittest.TestCase):
             try:
                 self.assertEqual([p.name for p in VALIDATE.scan_files()], ["kept.md"])
                 subprocess.run(["git", "rm", "-q", "--cached", "kept.md"], cwd=root, check=True)
-                self.assertEqual(VALIDATE.scan_files(), [])
+                self.assertEqual([p.name for p in VALIDATE.scan_files()], ["kept.md"])  # not tracked and not ignored: the next commit can carry it
+                (root / ".gitignore").write_text("kept.md\n", encoding="utf-8")
+                self.assertEqual([p.name for p in VALIDATE.scan_files()], [".gitignore"])
             finally:
                 VALIDATE.ROOT = old
 
@@ -226,6 +228,41 @@ class HardeningTests(unittest.TestCase):
                     self.assertIn("CI_VALIDATION=FAIL", out.getvalue())
             finally:
                 VALIDATE.ROOT = old
+
+
+class NothingLookedAtTests(unittest.TestCase):
+    def load(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("eh3d_ci_validate_scan", TOOLS / "ci_validate.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_a_file_that_git_does_not_track_yet_is_scanned(self) -> None:
+        import subprocess
+        import tempfile
+
+        module = self.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            module.ROOT = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=tmp, check=True, capture_output=True, timeout=60)
+            (Path(tmp) / "new.md").write_text("x", encoding="utf-8")
+            (Path(tmp) / ".gitignore").write_text("local/\n", encoding="utf-8")
+            (Path(tmp) / "local").mkdir()
+            (Path(tmp) / "local" / "note.md").write_text("x", encoding="utf-8")
+            self.assertEqual(sorted(p.name for p in module.scan_files()), [".gitignore", "new.md"])
+
+    def test_a_scan_of_no_file_fails(self) -> None:
+        import contextlib
+        import io
+
+        module = self.load()
+        module.scan_files = lambda: []
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(module.main(), 1)
+        self.assertIn("no file to scan", out.getvalue())
 
 
 if __name__ == "__main__":

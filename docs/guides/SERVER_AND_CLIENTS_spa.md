@@ -41,7 +41,7 @@ Descomprima el paquete de Studio en una carpeta, ponga `studio_dir` en `server.c
 
 ## 5. Puestos: quién puede arrancar una máquina
 
-Con `auth_start_needs_station` activado (por defecto), solo una sesión iniciada en un **puesto registrado** arranca, confirma, reanuda o autoriza un trabajo de una máquina que se mueve; cualquier otra sesión se trata como un teléfono. Un administrador registra un puesto en la tarjeta Stations de la página Security de Studio (o con `POST /api/v1/auth/stations`); su clave, que empieza por `eh3dst_`, se muestra una sola vez. **Cualquier sesión puede parar una máquina**, sea cual sea su rol o su puesto. Eso es lo que acepta el servidor: las apps del móvil solo ofrecen su botón de parada a los operadores (y administradores), así que un visor no puede contar con el móvil para parar una máquina.
+Con `auth_start_needs_station` activado (por defecto), solo una sesión iniciada en un **puesto registrado** arranca, confirma, reanuda o autoriza un trabajo de una máquina que se mueve; cualquier otra sesión se trata como un teléfono. Un administrador registra un puesto en la tarjeta Stations de la página Security de Studio (o con `POST /api/v1/auth/stations`); su clave, que empieza por `eh3dst_`, se muestra una sola vez. **Cualquier sesión puede parar una máquina**, sea cual sea su rol o su puesto. Las apps del móvil también ofrecen la parada a cualquier sesión: el botón que para todas las máquinas y la parada de una máquina o de su trabajo. La única excepción es una máquina de un complemento sin ruta de parada propia, cuyo trabajo solo puede cancelar un operador; la app envía entonces al visor a la parada de todas las máquinas.
 
 ## 6. Programas del ordenador
 
@@ -60,7 +60,7 @@ Los demás programas (ISOCAM, STENCILCAM, AUTOLEVEL, CAM-DEBUGGER, los programas
 
 ## 7. Teléfonos y pantallas táctiles
 
-* **EH3D-ANDROID-CONTROL**: escriba la dirección del servidor y el puerto 18200 e inicie sesión. Muestra las máquinas y los trabajos, detiene un trabajo (pregunta dos veces, operators), prepara trabajos y contesta preguntas. Una versión temprana se instaló y se probó en un teléfono; ninguna versión se ha probado contra un servidor real.
+* **EH3D-ANDROID-CONTROL**: escriba la dirección del servidor y el puerto 18200 e inicie sesión. Muestra las máquinas y los trabajos, detiene un trabajo (pregunta dos veces), prepara trabajos y contesta preguntas. Una versión temprana se instaló y se probó en un teléfono; ninguna versión se ha probado contra un servidor real.
 * **EH3D-IOS-CONTROL**: las mismas reglas, portadas; la aplicación no se ha compilado ni ejecutado.
 * **EH3D-NODE-BUNGARD-HMI y EH3D-NODE-HMI-GUI**: pantallas táctiles que son clientes del servidor; su firmware no se ha ejecutado en un módulo.
 

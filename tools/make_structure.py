@@ -4,7 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# canonical: EH3D-DOCS tools 3
+# canonical: EH3D-DOCS tools 4
 """Draws the Repository Structure of a repository from `docs/structure.json`.
 
     python tools/make_structure.py                  # writes images/repository-structure.svg (and the other languages when "svg": "all")
@@ -224,10 +224,10 @@ def check_disk(spec: dict, root: Path) -> list[str]:
                      if not NEVER_LISTED.match(n) and not any(fnmatch.fnmatchcase(n, pat) for pat in first | set(exempt)))
     if missing:
         problems.append("versioned entries the tree does not list: " + ", ".join(missing))
-    phantom = sorted(n for n in full if "*" not in n and not (root / n).exists() and n not in first_level)
+    phantom = sorted(n for n in full if "*" not in n and not present(n))  # with git, only what git holds: the CI sees nothing else
     if phantom:
         problems.append("the tree lists entries that are not in the repository: " + ", ".join(phantom))
-    gone = sorted(p for p in second if not present(p) and not (root / p).exists() and "*" not in p)
+    gone = sorted(p for p in second if "*" not in p and not present(p))
     if gone:
         problems.append("the tree lists files that are not in the repository: " + ", ".join(gone))
     for card in spec["cards"]:

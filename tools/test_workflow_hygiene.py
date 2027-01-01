@@ -583,5 +583,31 @@ class SpeedRuleTests(unittest.TestCase):
             self.assertIn("always()", template.read_text(encoding="utf-8"))
 
 
+class NothingLookedAtTests(unittest.TestCase):
+    def run_main(self, *argv: str) -> int:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return wh.main(list(argv))
+
+    def test_a_folder_without_workflows_and_an_unknown_name_are_a_wrong_use(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self.run_main("--root", tmp, "--check"), 2)
+            (Path(tmp) / "EH3D-A" / ".github" / "workflows").mkdir(parents=True)
+            self.assertEqual(self.run_main("--root", tmp, "--check"), 0)
+            self.assertEqual(self.run_main("--root", tmp, "--repo", "EH3D-NOEXISTE", "--check"), 2)
+            self.assertEqual(self.run_main("--root", tmp, "--repo", "EH3D-A", "--repo", "EH3D-NOEXISTE"), 2)
+
+    def test_the_finding_about_gitattributes_names_the_file_of_the_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "EH3D-A"
+            (repo / ".github" / "workflows").mkdir(parents=True)
+            (repo / ".github" / "workflows" / "ci.yml").write_text("on: push\n", encoding="utf-8")
+            (repo / "CHANGELOG.md").write_text("# Changelog\n", encoding="utf-8")
+            (repo / "tools").mkdir()
+            (repo / "tools" / "hygiene_config.json").write_text(json.dumps({"workflow_hygiene": {"speed": True}}), encoding="utf-8")
+            found = wh.run_in_ci(repo)
+            self.assertTrue(any(line.startswith(".gitattributes:1 changelog-union") for line in found), found)
+            self.assertTrue(any(line.startswith(".github/workflows/ci.yml:") for line in found), found)
+
+
 if __name__ == "__main__":
     unittest.main()

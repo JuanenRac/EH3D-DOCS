@@ -8,7 +8,7 @@
 
     python tools/verify_release.py --dir DOWNLOADS --signers allowed_signers      # every package in a folder
     python tools/verify_release.py --repo EH3D-AUTOLEVEL --signers allowed_signers  # download the newest release of one repository and check it
-    python tools/verify_release.py --all --signers allowed_signers                # the same for the desktop programs of the suite
+    python tools/verify_release.py --all --signers allowed_signers                # the same for the programs that publish binaries
     python tools/verify_release.py --all --dist .. --signers allowed_signers      # without GitHub: the newest release of every repository in the folder of releases
 
 Every file of the folder has to be vouched for, and each one that nothing vouches for is named and fails. A `.sha256` next to a file must match it and a `.sig` must be a
@@ -68,16 +68,22 @@ LAST_WITHOUT_RECORD = {
     "EH3D-TOOL-MANAGER": "0.1.2",
     "EH3D-VISION-STUDIO": "0.1.4",
 }
-# the desktop programs of the suite whose releases carry binaries
+# the programs of the suite whose releases carry binaries (the repositories with a release-binaries.yml)
 DESKTOP_TOOLS = (
     "EH3D-AUTOLEVEL",
+    "EH3D-BUNGARD-GUI",
     "EH3D-CAM-DEBUGGER",
     "EH3D-DRILLPRO",
     "EH3D-GERBERVIEWER",
     "EH3D-ISOCAM",
+    "EH3D-PHOENIX-3DP",
+    "EH3D-PHOENIX-CAD",
     "EH3D-PHOENIX-CNC",
     "EH3D-PHOENIX-LASER",
+    "EH3D-PHOENIX-PCB",
+    "EH3D-PHOENIX-PNP",
     "EH3D-ROUTEPRO",
+    "EH3D-SERVER",
     "EH3D-STENCILCAM",
     "EH3D-SUITE-LAUNCHER",
     "EH3D-TOOL-MANAGER",
@@ -299,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dir", help="a folder with the downloaded packages")
     group.add_argument("--repo", help="download the newest release of this repository and check it")
-    group.add_argument("--all", action="store_true", help="the desktop programs of the suite, one after the other")
+    group.add_argument("--all", action="store_true", help="the programs of the suite that publish binaries, one after the other")
     parser.add_argument("--version", help="the version the packages have to be (with --repo the release must also be tagged with it); not with --all")
     parser.add_argument("--dist", metavar="FOLDER", help="with --repo or --all: check the newest release in this folder of releases (the repositories with their dist folder, or a copy on a share) instead of asking GitHub; --all is then every repository that has a release there")
     args = parser.parse_args(argv)
@@ -312,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"VERIFY_RELEASE=FAIL no signers file {signers}", file=sys.stderr)
         return 2
     problems: list[str] = []
+    if args.dir and not Path(args.dir).is_dir():
+        print(f"VERIFY_RELEASE=FAIL no folder {args.dir}", file=sys.stderr)
+        return 2
     if args.dir:
         absent: list[str] = []
         problems = verify_folder(Path(args.dir), signers, version=args.version, absent=absent)
@@ -337,6 +346,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{repo} {version}: {'FAIL' if of_this else 'ok'}")
             problems.extend(of_this)
     else:
+        if args.all:
+            print("checking: " + ", ".join(DESKTOP_TOOLS))
         for repo in (DESKTOP_TOOLS if args.all else (args.repo,)):
             with tempfile.TemporaryDirectory() as tmp:
                 try:

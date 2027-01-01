@@ -226,5 +226,57 @@ class OwnCopyTests(unittest.TestCase):
                 SYNC.write_copy(root, "ci_validate.py", "ELECTRO-HOBBY-3D-UPDATER")
 
 
+def numbered(root: Path, name: str, body: str, number: str) -> Path:
+    tools = root / name / "tools"
+    tools.mkdir(parents=True, exist_ok=True)
+    f = tools / "ci_validate.py"
+    f.write_text(f"# ====\n# {name} - tools/ci_validate.py\n# ====\n# canonical: EH3D-DOCS tools {number}\n{body}", encoding="utf-8")
+    return f
+
+
+class NumberTests(unittest.TestCase):
+    def test_a_copy_with_another_number_fails_the_check_also_with_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            full_hub(root)
+            numbered(root, "EH3D-DOCS", "print(1)\n", "2")
+            numbered(root, "EH3D-ISOCAM", "print(1)\n", "1")
+            SYNC.write_lock(root)
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--check"]), 1)
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--check", "--only", "ci_validate.py"]), 1)
+            numbered(root, "EH3D-ISOCAM", "print(1)\n", "2")
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--check"]), 0)
+
+    def test_a_check_of_one_tool_looks_at_its_lock(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            full_hub(root)
+            SYNC.write_lock(root)
+            make(root, "EH3D-DOCS", "print(3)\n")
+            self.assertEqual(SYNC.main(["--workspace", str(root), "--check", "--only", "ci_validate.py"]), 1)
+
+    def test_the_lock_is_not_written_for_new_code_with_an_old_number(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            numbered(root, "EH3D-DOCS", "print(1)\n", "2")
+            SYNC.write_lock(root)
+            numbered(root, "EH3D-DOCS", "print(2)\n", "2")
+            with self.assertRaises(SystemExit):
+                SYNC.write_lock(root)
+            numbered(root, "EH3D-DOCS", "print(2)\n", "3")
+            SYNC.write_lock(root)
+            self.assertEqual(json.loads(SYNC.lock_path(root).read_text(encoding="utf-8"))["versions"], {"ci_validate.py": "3"})
+
+    def test_every_shared_tool_of_this_hub_has_a_number_and_the_lock_holds_it(self) -> None:
+        stored = json.loads((TOOLS.parent / "docs" / "vendored.lock").read_text(encoding="utf-8"))
+        for tool in SYNC.SHARED:
+            with self.subTest(tool=tool):
+                head = SYNC.split_header((TOOLS / tool).read_text(encoding="utf-8"))[0]
+                line = SYNC.canonical_line(head)
+                self.assertIsNotNone(line)
+                self.assertEqual(stored["versions"][tool], line.split("tools ")[-1])
+                self.assertEqual(stored["tools"][tool], SYNC.digest(TOOLS / tool))
+
+
 if __name__ == "__main__":
     unittest.main()

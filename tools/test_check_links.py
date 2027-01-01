@@ -77,5 +77,34 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class MoreLinkTests(unittest.TestCase):
+    def broken(self, files: dict[str, str]) -> str:
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, body in files.items():
+                (Path(tmp) / name).write_text(body, encoding="utf-8")
+            old, LINKS.ROOT = LINKS.ROOT, Path(tmp)
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    LINKS.main()
+            finally:
+                LINKS.ROOT = old
+            return out.getvalue()
+
+    def test_html_links_pictures_and_the_outer_link_of_a_linked_picture_are_read(self) -> None:
+        found = self.broken({"a.md": '<a href="no-a.md">x</a>\n<img width="3" src="no-b.svg">\n[![p](ok.svg)](no-c.md)\n', "ok.svg": "<svg/>"})
+        for name in ("no-a.md", "no-b.svg", "no-c.md"):
+            self.assertIn(name, found)
+        self.assertNotIn("ok.svg", found)
+
+    def test_an_anchor_that_no_heading_makes_is_broken(self) -> None:
+        target = "# Top\n## 🚦 Project status\n## 🛠️ Build `it` [now](a.md)\n## Twice\n## Twice\n<a id=\"own\"></a>\n```\n# not a heading\n```\n"
+        good = "[a](b.md#top) [b](b.md#-project-status) [c](b.md#️-build-it-now) [d](b.md#twice-1) [e](b.md#own) [f](#here)\n# Here\n"
+        self.assertIn("LINKS=PASS", self.broken({"a.md": good, "b.md": target}))
+        bad = self.broken({"a.md": "[a](b.md#nothing) [b](#missing) [c](b.md#not-a-heading)\n", "b.md": target})
+        for anchor in ("#nothing", "#missing", "#not-a-heading"):
+            self.assertIn(anchor, bad)
+
+
 if __name__ == "__main__":
     unittest.main()

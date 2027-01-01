@@ -4,6 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
+# canonical: EH3D-DOCS tools 2
 """Static hygiene check of GitHub Actions workflows (read only, standard library only).
 
 It walks <root>/<repo>/.github/workflows/*.yml|yaml (or <root>/.github/workflows when root is a repository) and reports, per repository:
@@ -538,6 +539,10 @@ def main(argv=None) -> int:
     if args.write_baseline and len(repos) != 1:
         print(f"--write-baseline writes the baseline of one repository and {len(repos)} were found: name it with --repo, or give it as --root", file=sys.stderr)
         return 2
+    unknown = sorted(set(args.repo or []) - set(repos))
+    if unknown or not repos:  # a wrong name or folder must not look like a clean one
+        print("no repository with workflows " + ("named " + ", ".join(unknown) + " " if unknown else "") + f"in {root}", file=sys.stderr)
+        return 2
     cfg = None if args.config == "none" else args.config
     apply_config_and_baseline(repos, cfg, args.baseline)
     filter_findings(repos, rules, args.min_severity)
@@ -579,7 +584,8 @@ def run_in_ci(root: Path) -> list[str]:
     new = [f for r in repos.values() for f in r["findings"] if f.get("new", True)]
     if len(new) > threshold:
         for f in new[:20]:
-            problems.append(f".github/workflows/{f['file']}:{f['line']} {f['rule']}: {f['message']}")
+            where = f["file"] if f["file"] == ".gitattributes" else f".github/workflows/{f['file']}"  # that one is at the root
+            problems.append(f"{where}:{f['line']} {f['rule']}: {f['message']}")
         problems.append(f"workflow hygiene: {len(new)} new finding(s), threshold {threshold} (python tools/workflow_hygiene.py --root . --detail)")
     return problems
 

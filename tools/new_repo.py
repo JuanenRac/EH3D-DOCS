@@ -14,12 +14,13 @@ What is made, from the template in docs/templates/new_repo/ and from the files o
     eh3d.project.json, VERSION, CHANGELOG.md          the manifest (scaffolding), the version file and a first changelog entry
     README.md and the seven translations              the universal layout, in the eight languages, with the project status in honest lights
     LICENSE, CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md, SUPPORT.md, .gitignore, .gitattributes
-    .github/                                          the CI workflow, the dashboard notice, the issue forms and the pull-request template
+    .github/                                          the CI workflow, the issue forms and the pull-request template
     tools/                                            the shared tools of this hub (the same code as here) and a test of the base
     docs/architecture.json, docs/structure.json       the data of the two pictures, which are drawn into images/ together with a banner
 
-When it has finished it runs the repository check (`tools/ci_validate.py`) and the two picture checks in the new folder and tells the result. It does not run git, so the
-folder is not a repository yet: `git init`, a first commit and the creation of the repository on GitHub are yours. It refuses to write into a folder that exists.
+When it has finished it runs `git init` in the new folder (the checks ask git), then the repository check (`tools/ci_validate.py`) and the two picture checks, and tells
+the result. It adds and commits nothing: the first commit and the creation of the repository on GitHub are yours. The folder is made aside and renamed at the end, so a
+failure leaves nothing behind, and it refuses to write into a folder that exists.
 Exit codes (docs/CONVENTIONS.md): 0 made and the checks pass, 1 made but a check fails, or it could not be made, 2 wrong use.
 """
 from __future__ import annotations
@@ -31,7 +32,9 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -153,15 +156,20 @@ def create(dest: Path, name: str, *, role: str = "tool", stack: str = "scaffold"
         raise NewRepoError(f"the role is one of {', '.join(ROLES)}")
     if not VERSION.match(version):
         raise NewRepoError("the version is MAJOR.MINOR.PATCH")
-    repo = dest / name
-    if repo.exists():
-        raise NewRepoError(f"{repo} exists: nothing was written")
+    final = dest / name
+    if final.exists():
+        raise NewRepoError(f"{final} exists: nothing was written")
     texts = json.loads((TEMPLATE / "readme_texts.json").read_text(encoding="utf-8"))
     tests = len(re.findall(r"(?m)^\s+def test_", (TEMPLATE / "test_repository.py").read_text(encoding="utf-8")))
     banner = name.replace("-", "_") + "_BANNER.svg"
     values = {"name": name, "version": version, "role": role, "stack": stack, "family": family}
+    in_json = {key: json.dumps(value, ensure_ascii=False)[1:-1] for key, value in values.items()}
+    staging = None
     try:
-        repo.mkdir(parents=True)
+        dest.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=".new-", dir=dest))
+        repo = staging / name  # the checks and the headers read the name of the folder
+        repo.mkdir()
         for rel in COPIED:
             if (ROOT / rel).is_file():
                 write(repo / rel, (ROOT / rel).read_text(encoding="utf-8"))
@@ -172,11 +180,11 @@ def create(dest: Path, name: str, *, role: str = "tool", stack: str = "scaffold"
         write(repo / ".github" / "workflows" / "ci.yml", (TEMPLATE / "ci.yml").read_text(encoding="utf-8"))
         write(repo / "VERSION", version + "\n")
         for rel in ("eh3d.project.json", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md"):
-            write(repo / rel, fill((TEMPLATE / rel).read_text(encoding="utf-8"), values))
-        write(repo / "docs" / "architecture.json", fill((TEMPLATE / "architecture.json").read_text(encoding="utf-8"), values))
-        write(repo / "docs" / "structure.json", fill((TEMPLATE / "structure.json").read_text(encoding="utf-8"), values))
+            write(repo / rel, fill((TEMPLATE / rel).read_text(encoding="utf-8"), in_json if rel.endswith(".json") else values))
+        write(repo / "docs" / "architecture.json", fill((TEMPLATE / "architecture.json").read_text(encoding="utf-8"), in_json))
+        write(repo / "docs" / "structure.json", fill((TEMPLATE / "structure.json").read_text(encoding="utf-8"), in_json))
         font = max(30, min(72, int(1040 / (len(name) * 0.62))))
-        write(repo / "images" / banner, fill((TEMPLATE / "banner.svg").read_text(encoding="utf-8"), {**values, "font_size": str(font)}))
+        write(repo / "images" / banner, fill((TEMPLATE / "banner.svg").read_text(encoding="utf-8"), {**{key: escape(value) for key, value in values.items()}, "font_size": str(font)}))
         write(repo / "tools" / "test_repository.py", fill((TEMPLATE / "test_repository.py").read_text(encoding="utf-8"), values))
         copy_shared_tools(repo)
         trees = {}
@@ -191,11 +199,13 @@ def create(dest: Path, name: str, *, role: str = "tool", stack: str = "scaffold"
             result = run_tool(repo, script)
             if result.returncode != 0:
                 raise NewRepoError(f"{script} failed: {(result.stdout + result.stderr).strip()}")
-    except NewRepoError:
-        raise
+        repo.rename(final)
     except OSError as error:
-        raise NewRepoError(f"could not write {repo}: {error}") from error
-    return repo
+        raise NewRepoError(f"could not write {final}: {error}") from error
+    finally:
+        if staging is not None:
+            shutil.rmtree(staging, ignore_errors=True)
+    return final
 
 
 def check(repo: Path) -> list[str]:

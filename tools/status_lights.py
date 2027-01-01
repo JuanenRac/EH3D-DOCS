@@ -5,6 +5,7 @@
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 # CANONICAL in ARMOR-COMMON/tools. Vendored byte-for-byte into the repositories of the families by the sync script of each family, next to its ci_validate.
+# canonical: EH3D-DOCS tools 2
 """Keeps the traffic lights of the "Project status" table inside what the manifest of the repository allows.
 
 The manifest (``*.project.json``) says how mature the repository is (``maturity``) and how far it has been shown to work (``evidence``):
@@ -217,6 +218,8 @@ def problems_of(root: Path, state: dict) -> list[str]:
         problems.append(f"{root.name}: the manifest has no 'evidence' (one of {', '.join(EVIDENCE_LEVELS)})")
     elif evidence not in EVIDENCE_LEVELS:
         problems.append(f"{root.name}: manifest evidence {evidence!r} is not one of {', '.join(EVIDENCE_LEVELS)}")
+    if not manifest.get("maturity"):  # without it the ceiling of a low maturity could never apply
+        problems.append(f"{root.name}: the manifest has no 'maturity'")
     problems.extend(hydra_problems(root, manifest))
     problems.extend(maturity_problems(root, manifest))
     for item in state["items"]:

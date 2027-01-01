@@ -4,7 +4,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# canonical: EH3D-DOCS tools 2
+# canonical: EH3D-DOCS tools 3
 """Checks, for a pull request, that the CHANGELOG gets a line under "## [Unreleased]" when the code changes.
 
     python tools/changelog_pr_check.py --base origin/main      # compares HEAD with the merge base of origin/main

@@ -587,6 +587,9 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    if not repos(args.workspace):  # a wrong or empty folder must not look like a healthy suite
+        print(f"no repository of the suite (an EH3D-* folder with eh3d.project.json) in {args.workspace}", file=sys.stderr)
+        return 2
     if args.write_map:
         changed = write_map(args.workspace)
         for line in changed:

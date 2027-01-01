@@ -461,6 +461,8 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"not in the workspace: {', '.join(absent)}")
     else:
         folders = sorted(folder for folder in args.workspace.iterdir() if folder.is_dir() and folder.name.startswith("EH3D-"))
+    if not folders:
+        parser.error(f"no EH3D-* folder in {args.workspace}: nothing would be looked at")
     try:
         settings = load_settings(args.settings)
         findings = [finding for folder in folders for finding in check_repository(folder, settings)]

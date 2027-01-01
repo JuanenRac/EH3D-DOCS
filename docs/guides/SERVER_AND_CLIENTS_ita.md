@@ -41,7 +41,7 @@ Decomprimete il pacchetto di Studio in una cartella, impostate `studio_dir` in `
 
 ## 5. Postazioni: chi può avviare una macchina
 
-Con `auth_start_needs_station` attivo (predefinito), solo un accesso fatto da una **postazione registrata** avvia, conferma, riprende o autorizza un lavoro di una macchina che si muove; ogni altro accesso è trattato come un telefono. Un amministratore registra una postazione nella scheda Stations della pagina Security di Studio (o con `POST /api/v1/auth/stations`); la sua chiave, che inizia con `eh3dst_`, viene mostrata una sola volta. **Ogni accesso può fermare una macchina**, qualunque sia il suo ruolo o la sua postazione. Questo è ciò che il server accetta: le app per telefono offrono il pulsante di arresto solo agli operatori (e amministratori), quindi un osservatore non può contare sul telefono per fermare una macchina.
+Con `auth_start_needs_station` attivo (predefinito), solo un accesso fatto da una **postazione registrata** avvia, conferma, riprende o autorizza un lavoro di una macchina che si muove; ogni altro accesso è trattato come un telefono. Un amministratore registra una postazione nella scheda Stations della pagina Security di Studio (o con `POST /api/v1/auth/stations`); la sua chiave, che inizia con `eh3dst_`, viene mostrata una sola volta. **Ogni accesso può fermare una macchina**, qualunque sia il suo ruolo o la sua postazione. Anche le app per telefono offrono l'arresto a ogni accesso: il pulsante che ferma tutte le macchine e l'arresto di una macchina o del suo lavoro. L'unica eccezione è una macchina di un plugin senza un proprio percorso di arresto, il cui lavoro può annullarlo solo un operatore; l'app rimanda allora l'osservatore all'arresto di tutte le macchine.
 
 ## 6. Programmi del computer
 
@@ -60,7 +60,7 @@ Gli altri programmi (ISOCAM, STENCILCAM, AUTOLEVEL, CAM-DEBUGGER, programmi PHOE
 
 ## 7. Telefoni e schermi tattili
 
-* **EH3D-ANDROID-CONTROL**: scrivete l'indirizzo del server e la porta 18200 e accedete. Mostra macchine e lavori, ferma un lavoro (chiesto due volte, operators), prepara lavori e risponde alle domande. Una versione iniziale è stata installata e provata su un telefono; nessuna versione è stata provata contro un server reale.
+* **EH3D-ANDROID-CONTROL**: scrivete l'indirizzo del server e la porta 18200 e accedete. Mostra macchine e lavori, ferma un lavoro (chiesto due volte), prepara lavori e risponde alle domande. Una versione iniziale è stata installata e provata su un telefono; nessuna versione è stata provata contro un server reale.
 * **EH3D-IOS-CONTROL**: le stesse regole, trasposte; l'app non è stata compilata né eseguita.
 * **EH3D-NODE-BUNGARD-HMI ed EH3D-NODE-HMI-GUI**: schermi tattili che sono client del server; il loro firmware non è stato eseguito su un modulo.
 

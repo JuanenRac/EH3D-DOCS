@@ -2,15 +2,28 @@
   "origin": "EH3D-DOCS",
   "tools": {
     "_readme_svg.py": "5662a6805b",
-    "banner_check.py": "f1066ba136",
-    "changelog_pr_check.py": "d32b3c36ff",
-    "ci_validate.py": "1f9e0cb5c6",
+    "banner_check.py": "4684911e09",
+    "changelog_pr_check.py": "308190efe1",
+    "ci_validate.py": "d1712af540",
     "lessons_lint.py": "10c06a6303",
     "make_architecture.py": "34ab83b324",
-    "make_structure.py": "354cdbb9b1",
+    "make_structure.py": "0c49d5ff6b",
     "pretty_run.py": "51a38eb42a",
-    "status_lights.py": "139d4d72c0",
-    "universal_readme_check.py": "27b5d13d42",
-    "workflow_hygiene.py": "7001337e06"
+    "status_lights.py": "dc1d75d896",
+    "universal_readme_check.py": "dad213ac89",
+    "workflow_hygiene.py": "ddca5269a5"
+  },
+  "versions": {
+    "_readme_svg.py": "1",
+    "banner_check.py": "1",
+    "changelog_pr_check.py": "3",
+    "ci_validate.py": "7",
+    "lessons_lint.py": "1",
+    "make_architecture.py": "2",
+    "make_structure.py": "4",
+    "pretty_run.py": "1",
+    "status_lights.py": "2",
+    "universal_readme_check.py": "2",
+    "workflow_hygiene.py": "2"
   }
 }

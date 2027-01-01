@@ -71,8 +71,8 @@ class SumTests(unittest.TestCase):
         self.assertTrue(vr.needs_record("EH3D-SERVER", "nightly"))
         self.assertTrue(set(vr.DESKTOP_TOOLS) <= set(vr.LAST_WITHOUT_RECORD))
 
-    def test_a_wrong_use_exits_with_64_and_the_list_has_twelve_programs(self) -> None:
-        self.assertEqual(len(vr.DESKTOP_TOOLS), 12)
+    def test_a_wrong_use_exits_with_64_and_the_list_has_eighteen_programs(self) -> None:
+        self.assertEqual(len(vr.DESKTOP_TOOLS), 18)
         self.assertEqual(vr.main(["--dir", ".", "--signers", "no-such-file"]), 2)
 
 
@@ -290,6 +290,19 @@ class RecordTests(unittest.TestCase):
         self._record(path, repository="JuanenRac/EH3D-ANDROID-CONTROL", version="0.1.8", arch="android")
         self.assertEqual(self._problems(repo="EH3D-ANDROID-CONTROL", version="0.1.8"), "")
         self.assertIn("not of 0.1.9", self._problems(repo="EH3D-ANDROID-CONTROL", version="0.1.9"))
+
+
+class CoverageTests(unittest.TestCase):
+    def test_every_program_with_released_binaries_is_in_the_list(self) -> None:
+        for repo in ("EH3D-PHOENIX-PCB", "EH3D-PHOENIX-CAD", "EH3D-PHOENIX-PNP", "EH3D-PHOENIX-3DP", "EH3D-BUNGARD-GUI", "EH3D-SERVER"):
+            self.assertIn(repo, vr.DESKTOP_TOOLS)
+
+    def test_a_folder_that_does_not_exist_is_a_message_and_not_a_traceback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+            signers = Path(tmp) / "allowed_signers"
+            signers.write_text("x", encoding="utf-8")
+            self.assertEqual(vr.main(["--dir", str(Path(tmp) / "nothing"), "--signers", str(signers)]), 2)
+            self.assertIn("no folder", err.getvalue())
 
 
 if __name__ == "__main__":

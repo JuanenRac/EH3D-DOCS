@@ -6,6 +6,7 @@
 # =============================================================================
 # CANONICAL in ARMOR-COMMON/tools. Vendored byte-for-byte into the repositories of the four families (A.R.M.O.R., URTC, HYDRA-UMC, EH3D) by the sync script of each
 # family, next to its ci_validate. Edit the rule here and run the sync again.
+# canonical: EH3D-DOCS tools 2
 """Checks that the README of a repository follows the universal layout of the four families.
 
 The layout is 22 sections with a fixed name, a fixed icon and a fixed order, in the eight languages (en, es, fr, it, de, zh, ja, pt). Fourteen of them are required in
@@ -496,13 +497,15 @@ def family_of(root: Path) -> str:
 
 
 def run_in_ci(root: Path) -> list[str]:
-    """What a ci_validate calls: prints the verdict and returns the reasons to fail (none while the family only warns). A fault of this check never fails the CI."""
+    """What a ci_validate calls: prints the verdict and returns the reasons to fail (no reason for a README while the family only warns). A fault of this check is a
+    failure: a check that could not look must not pass."""
     try:
         problems = check_repository(root)
         if report(problems, strict=strict_requested(FAMILY_STRICT.get(family_of(root), False))):
             return ["the README does not follow the universal layout (tools/universal_readme_check.py lists what to change)"]
-    except Exception as error:   # noqa: BLE001 - a bug in a warning must not turn the CI red
+    except Exception as error:   # noqa: BLE001 - whatever breaks, it is reported as a failure
         print(f"UNIVERSAL_README=ERROR {type(error).__name__}: {error}")
+        return [f"tools/universal_readme_check.py failed ({type(error).__name__}: {error}), so the README layout was not checked"]
     return []
 
 
@@ -510,7 +513,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--strict", action="store_true")
-    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--run", action="store_true", help="run the Python tests of tests/ and compare their number with the README (tests of other languages are not counted)")
     parser.add_argument("--all", action="store_true", help="print every problem, not only the first ones")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
