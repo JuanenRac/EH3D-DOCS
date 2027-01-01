@@ -19,7 +19,7 @@ All notable changes to this project are documented here.
 - `check_links.py` reads HTML links and pictures, the outer link of a linked picture and anchors.
 - `status_lights.py` tells a manifest without `maturity`; the `.gitattributes` finding of the workflow check names the right file; `make_structure.py` does not accept in the tree a file that git does not hold.
 
-- **Documents brought up to date:** the READMEs count the watch app as published, the tests of the repository check and what compares the map; the translated tutorials no longer call the translated guides English; the Spanish fabrication guide addresses the reader as the others do; the server guide says that the phone apps offer the stop only to operators; the reusable workflows are shown pinned by a full commit; the migration, security, glossary and updating pages say what the programs do now.
+- **Documents brought up to date:** the READMEs count the watch app as published, the tests of the repository check and what compares the map; the translated tutorials no longer call the translated guides English; the Spanish fabrication guide addresses the reader as the others do; the reusable workflows are shown pinned by a full commit; the migration, security, glossary and updating pages say what the programs do now.
 - **The exit code of a release section with fewer than 5 entries is written as 3,** the one `release_notes.py` returns.
 - The issue and pull request templates name the licence file that exists.
 
